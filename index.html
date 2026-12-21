@@ -77,26 +77,75 @@
         inset 0 0 22px var(--accent-glow);
     }
 
-    .temple-arch-bg {
-      background:
-        radial-gradient(circle at 30% 40%, rgba(212,166,70,0.18), transparent 60%),
-        linear-gradient(180deg, #1b283d 0%, #0d1626 100%);
-      border: 2px solid #d4a646;
-      box-shadow: inset 0 8px 24px rgba(0,0,0,0.65), 0 6px 18px rgba(0,0,0,0.5);
+    /* === NEUE GRAFIK-ASSETS === */
+    .mentor-niche-wrap {
+      background: url('./assets/card-mentor-marcus.png') no-repeat center center;
+      background-size: 100% 100%;
+      min-height: 168px;
+      padding: 36px 46px 22px 46px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
     }
 
-    .temple-pillar {
-      width: 12px;
-      background: repeating-linear-gradient(90deg, #8b6a24 0px, #d4a646 3px, #f6d57a 6px, #a57d2b 9px, #5d4514 12px);
-      border-radius: 2px;
-      opacity: 0.9;
+    @media (max-width: 420px) {
+      .mentor-niche-wrap {
+        padding: 32px 34px 20px 34px;
+        gap: 10px;
+        min-height: 152px;
+      }
     }
 
-    .ribbon-banner {
-      background: linear-gradient(90deg, #9a7022 0%, #e7be62 50%, #9a7022 100%);
-      color: #1c1304;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-      border: 1px solid #fce29f;
+    .training-banner-asset {
+      background: url('./assets/banner-heutiges-training.png') no-repeat center center;
+      background-size: 100% 100%;
+      min-width: 240px;
+      height: 52px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f7d070;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+    }
+
+    .training-banner-asset.small {
+      min-width: 210px;
+      height: 44px;
+      padding: 0 24px;
+    }
+
+    .progress-wreath-wrapper {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      background: url('./assets/laurel-progress-wreath.png') no-repeat center center;
+      background-size: contain;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .btn-arena-asset {
+      background: url('./assets/button-arena-starten.png') no-repeat center center;
+      background-size: 100% 100%;
+      min-height: 68px;
+      border: none;
+      color: #fde68a;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.85);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+      transition: transform 0.12s ease, filter 0.2s ease;
+    }
+
+    .btn-arena-asset:hover {
+      filter: brightness(1.1) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7));
+    }
+
+    .btn-arena-asset:active:not(:disabled) {
+      transform: translateY(3px) scale(0.985);
     }
 
     .btn-3d {
@@ -122,13 +171,6 @@
       pointer-events: none; z-index: 100;
     }
 
-    .meander-strip {
-      height: 8px;
-      background-image: repeating-linear-gradient(90deg, rgba(212,166,70,0.85) 0 10px, transparent 10px 14px);
-      border-radius: 999px;
-      opacity: 0.78;
-    }
-
     .progress-ring-track {
       stroke: rgba(212, 166, 70, 0.18);
     }
@@ -136,7 +178,7 @@
       stroke: #eab308;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.5s ease;
-      filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.55));
+      filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6));
     }
   </style>
 </head>
@@ -174,7 +216,7 @@
   </header>
 
   <!-- MAIN CONTENT AREA -->
-  <main id="app-content" class="flex-1 max-w-lg w-full mx-auto px-3.5 pt-3.5"></main>
+  <main id="app-content" class="flex-1 max-w-lg w-full mx-auto px-3.5 pt-3.5 pb-6"></main>
 
   <!-- BOTTOM NAVIGATION -->
   <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 card-surface border-t border-b-0 border-l-0 border-r-0 px-2 py-2">
@@ -383,13 +425,11 @@
       { id: 'theme_torchlight', name: 'Torchlight / Graphit', desc: 'Obsidian & Fackellicht', class: 'theme-torchlight' }
     ];
 
-    // NUR sichtbar, wenn state.familyModeEnabled === true!
     const STREAK_MILESTONES = [
       { id: 'streak_ranzen_7', title: '1× Ranzen-Packen-Gutschein', desc: 'Exklusive Streak-Belohnung: Mama oder Papa packen deinen Schulranzen komplett für dich!', reqStreak: 7, icon: '🎒' },
       { id: 'streak_roblox_21', title: '5-€-Roblox-Gutschein', desc: 'Großer 21-Tage-Meilenstein: 5 € Guthaben für Robux!', reqStreak: 21, icon: '💎' }
     ];
 
-    // Erhöhte Denare-Preise (Doppelter Hebel für langfristige Motivation)
     const DEFAULT_DENARE_VOUCHERS = [
       { id: 'v_duel', title: '1-gegen-1-Duell gegen Mama/Papa', desc: 'Du wählst ein Brett-, Karten- oder Sportspiel aus! (Kein Ranzen-Packen!)', costDenare: 900, icon: '⚔️' },
       { id: 'v_chauffeur', title: 'Chauffeur-Service zur Schule / zum Training', desc: 'Einmal bequem direkt vor die Tür gefahren oder abgeholt werden. (Ranzen-Packen ausgeschlossen!)', costDenare: 1100, icon: '🚗' },
@@ -397,18 +437,13 @@
       { id: 'v_weekend', title: 'Wochenend-Aktivitäts-Wahl', desc: 'Du bestimmst allein, was am Wochenende unternommen wird! (Ranzen-Packen ausgeschlossen!)', costDenare: 2400, icon: '🎢' }
     ];
 
-    // Upgrades & Skins für ALLE 4 SPIELE (erhöhte Preise)
     const ARCADE_UPGRADES = [
-      // Spiel 1: Wagenrennen
       { id: 'upg_horses', gameId: 'race', gameLabel: 'Spiel 1 • Wagenrennen', name: 'Zwei weiße Hengste', desc: '+20 % Tempobonus & goldene Spur', price: 650, icon: '🐎' },
       { id: 'upg_quadriga', gameId: 'race', gameLabel: 'Spiel 1 • Wagenrennen', name: 'Goldene Quadriga (Skin + Boost)', desc: 'Doppelte Denare im Wagenrennen!', price: 1400, icon: '👑' },
-      // Spiel 2: Amphoren-Fänger
       { id: 'upg_amphora_net', gameId: 'amphora', gameLabel: 'Spiel 2 • Amphoren-Fänger', name: 'Seiden-Fangnetz', desc: '+10 Bonuspunkte & +5 Denare je Runde', price: 700, icon: '🕸️' },
       { id: 'upg_amphora_skin', gameId: 'amphora', gameLabel: 'Spiel 2 • Amphoren-Fänger', name: 'Kaiserliche Gold-Amphore', desc: 'Edler Gold-Skin & 1,5× Denare im Spiel 2', price: 1350, icon: '🏺' },
-      // Spiel 3: Katapult
       { id: 'upg_catapult_sight', gameId: 'catapult', gameLabel: 'Spiel 3 • Katapult', name: 'Präzisions-Zielvisier', desc: 'Mehr Treffsicherheit & +5 Denare Bonus', price: 750, icon: '🎯' },
       { id: 'upg_catapult_fire', gameId: 'catapult', gameLabel: 'Spiel 3 • Katapult', name: 'Feuergeschoss-Skin', desc: 'Spektakulärer Effekt & 1,5× Denare im Spiel 3', price: 1450, icon: '🔥' },
-      // Spiel 4: Tempel-Sprung
       { id: 'upg_temple_sandals', gameId: 'temple', gameLabel: 'Spiel 4 • Tempel-Sprung', name: 'Hermes-Flügelsandalen', desc: 'Höherer Sprung & +5 Denare Bonus', price: 800, icon: '🪽' },
       { id: 'upg_temple_shield', gameId: 'temple', gameLabel: 'Spiel 4 • Tempel-Sprung', name: 'Vergoldeter Aegis-Schild', desc: 'Schützt vor 1 Stolperer & 1,5× Denare im Spiel 4', price: 1500, icon: '🛡️' }
     ];
@@ -431,10 +466,9 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // Woche startet MONTAG 00:00 und endet SONNTAG 23:59
     function getMondayWeekKey() {
       const d = new Date();
-      const day = d.getDay(); // 0=So, 1=Mo, ...
+      const day = d.getDay();
       const diff = d.getDate() - day + (day === 0 ? -6 : 1);
       const monday = new Date(d.setDate(diff));
       return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
@@ -457,7 +491,7 @@
         userName: userName,
         familyModeEnabled: false,
         cycleStartDate: getTodayStr(),
-        manualGameWeek: null, // null = Auto ab Woche 1!
+        manualGameWeek: null,
         denare: 100,
         xp: 0,
         streak: 0,
@@ -465,7 +499,7 @@
         lastActiveDate: null,
         activeTheme: 'theme_schiefer',
         vocabProgress: {},
-        verbMastery: {}, // speichert je Verb, wie oft der Konjugationstypus richtig zugeordnet wurde (>=2 blendet Hilfe aus)
+        verbMastery: {},
         weekKey: getMondayWeekKey(),
         weeklyStats: { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] },
         dailyStats: { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 },
@@ -500,12 +534,10 @@
           arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0, ...(parsed.arcadeHighscores || {}) }
         };
 
-        // Wöchentlicher Reset (Montag bis Sonntag)
         if (merged.weekKey !== getMondayWeekKey()) {
           merged.weekKey = getMondayWeekKey();
           merged.weeklyStats = { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] };
         }
-        // Täglicher Reset
         if (merged.dailyStats.date !== getTodayStr()) {
           merged.dailyStats = { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 };
         }
@@ -520,7 +552,6 @@
       updateHeaderUI();
     }
 
-    // Startet ab Woche 1 (nicht mehr erzwungen auf Woche 2!)
     function getCurrentGameRotationInfo() {
       if (state.manualGameWeek >= 1 && state.manualGameWeek <= 4) {
         return { game: WEEKLY_GAMES[state.manualGameWeek - 1], daysLeft: 7, isManual: true };
@@ -528,7 +559,7 @@
       const start = new Date(state.cycleStartDate || getTodayStr());
       const today = new Date(getTodayStr());
       const diffDays = Math.max(0, Math.floor((today - start) / 86400000));
-      const weekIndex = Math.floor(diffDays / 7) % 4; // 0 = Woche 1 (Wagenrennen)
+      const weekIndex = Math.floor(diffDays / 7) % 4;
       return { game: WEEKLY_GAMES[weekIndex], daysLeft: 7 - (diffDays % 7), isManual: false };
     }
 
@@ -640,7 +671,6 @@
         return { category: 'vocab', subType: 'input', vocabId: v.id, lesson: v.lesson, promptTitle: 'Schreibe die deutsche Übersetzung', promptMain: v.displayLa, acceptedAnswers: [v.de, ...(v.altDe || [])], explanation: `${v.displayLa} = ${v.de}` };
       });
 
-      // 6 ZWEISTUFIGE KONJUGATIONSAUFGABEN
       const grammars = [];
       for (let i = 0; i < 6; i++) {
         const grp = shuffle(['a', 'e', 'i', 'kons', 'gem', 'sonder'])[0];
@@ -651,7 +681,7 @@
         grammars.push({
           category: 'grammar',
           grammarSubType: 'two_step',
-          step: 1, // 1 = Konjugationstypus bestimmen, 2 = konkrete Form
+          step: 1,
           verb: verb,
           pIdx: pIdx,
           badge: 'Konjugation (2 Stufen)',
@@ -663,7 +693,6 @@
         });
       }
 
-      // 2 Pronomen-Aufgaben
       shuffle(PRONOUN_TASKS).slice(0, 2).forEach(p => {
         grammars.push({ category: 'grammar', grammarSubType: p.inputMode ? 'input' : 'mc', badge: p.badge, question: p.question, options: p.options ? shuffle(p.options) : [], correct: p.correct, explanation: p.explanation });
       });
@@ -706,7 +735,7 @@
         }
       } else if (t.category === 'grammar' && t.grammarSubType === 'two_step') {
         const masteryCount = state.verbMastery[t.verb.inf] || 0;
-        const showHelp = masteryCount < 2; // Hilfe bleibt bis man je Verb 2x richtig zugeordnet hat!
+        const showHelp = masteryCount < 2;
         const grpObj = CONJUGATION_GROUPS.find(g => g.id === t.verb.group);
 
         if (t.step === 1) {
@@ -828,7 +857,6 @@
         currentSession.correctCount++;
         state.dailyStats.dailyCorrect = (state.dailyStats.dailyCorrect || 0) + 1;
         state.xp += 15;
-        // Gedrosselte Denare-Vergabe: 1. Runde am Tag = 3 Denare/Aufgabe, ab 2. Runde = 1 Denar/Aufgabe
         state.denare += currentSession.isBonusRound ? 1 : 3;
       }
       saveState();
@@ -867,7 +895,6 @@
       state.dailyStats.sessionsCompleted++;
       if (acc > (state.dailyStats.bestAccuracyToday || 0)) state.dailyStats.bestAccuracyToday = acc;
 
-      // Doppelter Hebel: Bonus gedrosselt bei Mehrfachrunden
       let bonus = isFirstSessionToday ? 25 : 8;
       if (state.lastActiveDate !== today) { state.streak++; state.lastActiveDate = today; }
       if (!state.weeklyStats.daysTrained.includes(today)) state.weeklyStats.daysTrained.push(today);
@@ -875,7 +902,6 @@
         state.dailyStats.dailyClaimed = true;
         bonus += 25;
       }
-      // 80-%-Regel strikt für Spiel der Woche
       const unlockedNow = acc >= 80;
       if (unlockedNow) state.dailyStats.arcadeUnlocked = true;
 
@@ -897,7 +923,7 @@
     }
 
     /*************************************************************************
-     * 5. HAUPTANSICHTEN (TEMPEL-DESIGN, SPIELE, MISSIONEN, SCHATZ, ELTERN)
+     * 5. HAUPTANSICHTEN (TEMPEL-DESIGN MIT NEUES ASSETS, SPIELE, MISSIONEN, SCHATZ, ELTERN)
      *************************************************************************/
     let activeTab = 'home';
 
@@ -926,49 +952,44 @@
       const rot = getCurrentGameRotationInfo();
       const userName = state.userName || 'Niklas';
       const rankInfo = getRankForXp(state.xp);
-      const circumference = 2 * Math.PI * 46;
+      const circumference = 2 * Math.PI * 44;
       const offset = circumference - (pct / 100) * circumference;
 
       document.getElementById('app-content').innerHTML = `
         <div class="space-y-4 animate-pop">
-          <!-- TEMPEL-TORBOGEN MIT MARCUS -->
-          <div class="gold-border-card rounded-3xl overflow-hidden">
-            <div class="meander-strip rounded-none"></div>
-            <div class="flex items-stretch justify-between gap-2 px-2 py-3 temple-arch-bg border-0">
-              <div class="temple-pillar shrink-0"></div>
-              <div class="flex-1 flex items-center gap-3 min-w-0">
-                <div class="w-24 h-24 shrink-0 rounded-2xl bg-slate-950/60 border-2 border-amber-400/60 flex items-center justify-center overflow-hidden shadow-inner">
-                  <img src="./assets/marcus-wave.png" alt="Mentor Marcus" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=text-5xl>🛡️</span>'" />
-                </div>
-                <div class="flex-1 bg-slate-950/70 border border-amber-400/45 rounded-2xl p-3 relative">
-                  <div class="text-[10px] font-black uppercase tracking-wider text-amber-400 mb-0.5">Mentor Marcus</div>
-                  <p class="text-xs leading-relaxed text-slate-100">
-                    ${state.dailyStats.arcadeUnlocked ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?` : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`}
-                  </p>
-                </div>
+          <!-- MENTOR MARCUS IN DER MARMOR-TEMPELNISCHE -->
+          <div>
+            <div class="mentor-niche-wrap">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-slate-950/50 border border-amber-400/50 flex items-center justify-center overflow-hidden shadow-lg">
+                <img src="./assets/marcus-wave.png" alt="Mentor Marcus" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=text-5xl>🛡️</span>'" />
               </div>
-              <div class="temple-pillar shrink-0"></div>
+              <div class="flex-1 bg-slate-950/65 border border-amber-400/40 rounded-2xl p-2.5 sm:p-3 min-w-0 backdrop-blur-[2px]">
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-400 mb-0.5">Mentor Marcus</div>
+                <p class="text-[11px] sm:text-xs leading-relaxed text-slate-100">
+                  ${state.dailyStats.arcadeUnlocked ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?` : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`}
+                </p>
+              </div>
             </div>
-            <div class="bg-slate-950/80 border-t border-amber-400/30 text-center py-1.5 text-[11px] font-bold text-amber-300 tracking-wide">
+            <div class="mx-3 -mt-2 bg-slate-950/85 border border-amber-400/40 rounded-b-2xl text-center py-1.5 text-[11px] font-bold text-amber-300 tracking-wide shadow-md">
               Rang: ${rankInfo.current.icon} ${rankInfo.current.name} ${rankInfo.next ? `• Noch ${(rankInfo.next.minXp - state.xp).toLocaleString('de-DE')} XP bis ${rankInfo.next.name}` : '• Höchster Rang erreicht!'}
             </div>
           </div>
 
-          <!-- HEUTIGES TRAINING (RING + KACHELN + CTA) -->
-          <div class="gold-border-card rounded-3xl p-4 pt-6 relative mt-3">
-            <div class="ribbon-banner font-roman font-black text-xs tracking-widest uppercase px-4 py-1 rounded-full absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+          <!-- HEUTIGES TRAINING (BANNER-ASSET + LORBEERKRANZ + ARENA-BUTTON) -->
+          <div class="gold-border-card rounded-3xl p-4 pt-8 relative mt-6">
+            <div class="training-banner-asset font-roman font-black text-xs tracking-widest uppercase absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap">
               Heutiges Training
             </div>
 
             <div class="flex flex-col items-center my-2">
-              <div class="relative w-28 h-28 flex items-center justify-center">
-                <svg class="w-full h-full -rotate-90" viewBox="0 0 110 110">
-                  <circle class="progress-ring-track" stroke-width="10" fill="transparent" r="46" cx="55" cy="55"></circle>
-                  <circle class="progress-ring-fill" stroke-width="10" fill="transparent" r="46" cx="55" cy="55"
+              <div class="progress-wreath-wrapper">
+                <svg class="w-[106px] h-[106px] -rotate-90 absolute" viewBox="0 0 110 110">
+                  <circle class="progress-ring-track" stroke-width="6" fill="transparent" r="44" cx="55" cy="55"></circle>
+                  <circle class="progress-ring-fill" stroke-width="6" fill="transparent" r="44" cx="55" cy="55"
                     stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
                 </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <div class="font-roman font-black text-xl text-amber-300 leading-none">${l3.mastered}/${l3.total}</div>
+                <div class="relative z-10 flex flex-col items-center justify-center text-center">
+                  <div class="font-roman font-black text-2xl text-amber-300 leading-none drop-shadow">${l3.mastered}/${l3.total}</div>
                   <div class="text-[9px] font-bold uppercase tracking-wider text-slate-300 mt-1">${allStars ? 'All-Stars!' : 'Lektion 3'}</div>
                 </div>
               </div>
@@ -988,15 +1009,16 @@
                 <div class="text-[10px] text-slate-300">Faktencheck</div>
               </div>
             </div>
-            <button onclick="startNewSession()" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-b from-red-700 to-red-900 border-2 border-amber-400 text-white font-roman font-black text-base tracking-wider shadow-lg">
-              ⚔️ ${state.dailyStats.sessionsCompleted >= 1 ? 'BONUS-TRAINING STARTEN' : 'ARENA STARTEN'}
+
+            <button onclick="startNewSession()" class="btn-arena-asset w-full flex items-center justify-center font-roman font-black text-base tracking-widest uppercase">
+              ${state.dailyStats.sessionsCompleted >= 1 ? 'BONUS-TRAINING STARTEN' : 'ARENA STARTEN'}
             </button>
           </div>
 
           <!-- SPIEL DER WOCHE -->
-          <div onclick="switchTab('arcade')" class="gold-border-card rounded-3xl p-4 pt-5 relative mt-3 cursor-pointer">
-            <div class="ribbon-banner font-roman font-black text-[10px] tracking-widest uppercase px-3 py-0.5 rounded-full absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
-              Spiel der Woche • Woche ${rot.game.weekNum}
+          <div onclick="switchTab('arcade')" class="gold-border-card rounded-3xl p-4 pt-7 relative mt-6 cursor-pointer">
+            <div class="training-banner-asset small font-roman font-black text-[10px] tracking-widest uppercase absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+              Spiel der Woche • W${rot.game.weekNum}
             </div>
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
@@ -1008,7 +1030,7 @@
                   </div>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl text-[11px] font-black shrink-0 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-red-700 to-red-900 border border-amber-400 text-white' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
+              <span class="px-3 py-1.5 rounded-xl text-[11px] font-black shrink-0 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-purple-700 to-purple-900 border border-amber-400 text-amber-200' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
                 ${state.dailyStats.arcadeUnlocked ? '▶ Spielen' : '🔒'}
               </span>
             </div>
@@ -1049,7 +1071,7 @@
     }
 
     function playQuickMiniRound(gameId) {
-      let baseGain = state.dailyStats.arcadeRoundsToday >= 3 ? 5 : 12; // Drosselung bei sehr vielen Runden
+      let baseGain = state.dailyStats.arcadeRoundsToday >= 3 ? 5 : 12;
       let mult = 1;
       if (gameId === 'race' && state.arcadeUpgrades.includes('upg_quadriga')) mult = 2;
       if (gameId === 'amphora' && state.arcadeUpgrades.includes('upg_amphora_skin')) mult = 1.5;
