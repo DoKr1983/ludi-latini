@@ -49,10 +49,13 @@
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-main);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(212,166,70,0.12) 0%, transparent 55%),
-        radial-gradient(circle at 20% 30%, rgba(56,189,248,0.06) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(212,166,70,0.05) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 0%, rgba(212,166,70,0.10) 0%, transparent 55%),
+        url('./assets/bg-marble-dark.png'),
         linear-gradient(135deg, var(--bg-main) 0%, var(--bg-card) 50%, var(--bg-main) 100%);
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
@@ -78,23 +81,66 @@
     }
 
     /* === NEUE GRAFIK-ASSETS === */
+    .mentor-section-full {
+      margin-left: -14px;
+      margin-right: -14px;
+    }
+
     .mentor-niche-wrap {
       background: url('./assets/card-mentor-marcus.png') no-repeat center center;
-      background-size: 100% 100%;
-      min-height: 168px;
-      padding: 36px 46px 22px 46px;
+      background-size: cover;
+      width: 100%;
+      min-height: 210px;
+      padding: 58px 56px 14px 52px;
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+      position: relative;
     }
 
     @media (max-width: 420px) {
       .mentor-niche-wrap {
-        padding: 32px 34px 20px 34px;
-        gap: 10px;
-        min-height: 152px;
+        min-height: 190px;
+        padding: 52px 44px 12px 40px;
+        gap: 8px;
       }
+    }
+
+    .marcus-speech-bubble {
+      position: relative;
+      background: linear-gradient(180deg, #fdf6e3 0%, #f1e3c6 100%);
+      color: #1e293b;
+      border: 2px solid #c99d43;
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .marcus-speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 8px 11px 8px 0;
+      border-style: solid;
+      border-color: transparent #c99d43 transparent transparent;
+    }
+
+    .marcus-speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 6px 9px 6px 0;
+      border-style: solid;
+      border-color: transparent #f6ecd4 transparent transparent;
     }
 
     .training-banner-asset {
@@ -923,7 +969,7 @@
     }
 
     /*************************************************************************
-     * 5. HAUPTANSICHTEN (TEMPEL-DESIGN MIT NEUES ASSETS, SPIELE, MISSIONEN, SCHATZ, ELTERN)
+     * 5. HAUPTANSICHTEN (TEMPEL-DESIGN MIT NEUEN ASSETS, SPIELE, MISSIONEN, SCHATZ, ELTERN)
      *************************************************************************/
     let activeTab = 'home';
 
@@ -958,19 +1004,18 @@
       document.getElementById('app-content').innerHTML = `
         <div class="space-y-4 animate-pop">
           <!-- MENTOR MARCUS IN DER MARMOR-TEMPELNISCHE -->
-          <div>
+          <div class="mentor-section-full">
             <div class="mentor-niche-wrap">
-              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-slate-950/50 border border-amber-400/50 flex items-center justify-center overflow-hidden shadow-lg">
-                <img src="./assets/marcus-wave.png" alt="Mentor Marcus" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=text-5xl>🛡️</span>'" />
+              <div class="w-28 h-32 sm:w-32 sm:h-36 shrink-0 flex items-end justify-center overflow-visible">
+                <img src="./assets/marcus-wave.png" alt="Mentor Marcus" class="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
               </div>
-              <div class="flex-1 bg-slate-950/65 border border-amber-400/40 rounded-2xl p-2.5 sm:p-3 min-w-0 backdrop-blur-[2px]">
-                <div class="text-[10px] font-black uppercase tracking-wider text-amber-400 mb-0.5">Mentor Marcus</div>
-                <p class="text-[11px] sm:text-xs leading-relaxed text-slate-100">
+              <div class="marcus-speech-bubble">
+                <p class="text-[11.5px] sm:text-xs leading-snug font-semibold text-slate-900">
                   ${state.dailyStats.arcadeUnlocked ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?` : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`}
                 </p>
               </div>
             </div>
-            <div class="mx-3 -mt-2 bg-slate-950/85 border border-amber-400/40 rounded-b-2xl text-center py-1.5 text-[11px] font-bold text-amber-300 tracking-wide shadow-md">
+            <div class="mx-3.5 -mt-1 bg-slate-950/85 border border-amber-400/40 rounded-b-2xl text-center py-1.5 text-[11px] font-bold text-amber-300 tracking-wide shadow-md relative z-10">
               Rang: ${rankInfo.current.icon} ${rankInfo.current.name} ${rankInfo.next ? `• Noch ${(rankInfo.next.minXp - state.xp).toLocaleString('de-DE')} XP bis ${rankInfo.next.name}` : '• Höchster Rang erreicht!'}
             </div>
           </div>
