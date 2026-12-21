@@ -9,18 +9,27 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Standard: Dark Schiefer / Blau (Niklas' Favorit) */
+      /* Standard: Dark Schiefer / Blau */
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
       --bg-main: #080f1a;
       --bg-card: #101b2d;
       --bg-card-soft: #172740;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
+      --gold: #e6c36a;
+      --gold-dark: #9e7322;
       --border-color: #d4a646;
       --accent-primary: #e0b454;
       --accent-glow: rgba(212, 166, 70, 0.25);
+      --red-top: #b91c1c;
+      --red-bottom: #6b1111;
+      --card-glass: rgba(10, 20, 38, 0.38);
+      --theme-hue: 0deg;
+      --theme-overlay: transparent;
     }
 
     body.theme-purpur {
@@ -32,6 +41,8 @@
       --border-color: #d4a646;
       --accent-primary: #e2b857;
       --accent-glow: rgba(192, 132, 252, 0.22);
+      --theme-hue: 55deg;
+      --theme-overlay: rgba(88, 24, 110, 0.22);
     }
 
     body.theme-torchlight {
@@ -43,12 +54,16 @@
       --border-color: #e0a64b;
       --accent-primary: #f59e0b;
       --accent-glow: rgba(245, 158, 11, 0.25);
+      --theme-hue: -18deg;
+      --theme-overlay: rgba(180, 95, 20, 0.16);
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-body);
+      font-weight: 500;
       background-color: var(--bg-main);
       background-image:
+        linear-gradient(var(--theme-overlay), var(--theme-overlay)),
         radial-gradient(ellipse at 50% 0%, rgba(212,166,70,0.10) 0%, transparent 55%),
         url('./assets/bg-marble-dark.webp'),
         linear-gradient(135deg, var(--bg-main) 0%, var(--bg-card) 50%, var(--bg-main) 100%);
@@ -63,37 +78,106 @@
       min-height: 100vh;
     }
 
-    .font-roman { font-family: 'Cinzel', serif; }
+    .font-roman { font-family: var(--font-display); }
 
     .card-surface {
-      background: linear-gradient(180deg, rgba(23,39,64,0.92) 0%, rgba(13,22,38,0.96) 100%);
+      background: linear-gradient(180deg, rgba(23,39,64,0.88) 0%, rgba(13,22,38,0.92) 100%);
       border: 1.5px solid rgba(212, 166, 70, 0.45);
       box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.65);
     }
 
-    .gold-border-card {
-      background: linear-gradient(180deg, rgba(20,33,54,0.96) 0%, rgba(10,18,30,0.98) 100%);
-      border: 2px solid var(--border-color);
+    /* === NEUER 3-LINIEN-GOLDRAHMEN (super schmal – schmal – super schmal) === */
+    .gold-border-card,
+    .card-roman-frame {
+      position: relative;
+      background: var(--card-glass);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border-radius: 14px;
+      border: 2px solid #d4a646;
+      outline: 1px solid rgba(230, 195, 106, 0.55);
+      outline-offset: 4px;
       box-shadow:
-        0 12px 28px -8px rgba(0, 0, 0, 0.78),
-        inset 0 0 0 1px rgba(212, 166, 70, 0.22),
-        inset 0 0 22px var(--accent-glow);
+        inset 0 0 0 4px rgba(10, 20, 38, 0.25),
+        inset 0 0 0 5px rgba(230, 195, 106, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+      margin-left: 4px;
+      margin-right: 4px;
     }
 
-    /* === NEUE GRAFIK-ASSETS === */
+    /* === CSS GOLD-BANNER === */
+    .roman-banner {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #1c1406;
+      background: linear-gradient(135deg, #f3d586 0%, #c8942d 48%, #f5dc96 100%);
+      border: 1px solid #f7e3a6;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      padding: 6px 18px;
+      border-radius: 6px;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .roman-banner.small {
+      padding: 4px 14px;
+      font-size: 10px;
+    }
+
+    /* === STANDARD-PRIMÄRBUTTON (Rot mit Goldrand & Icon) === */
+    .btn-roman-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 18px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #fff3d1;
+      background: linear-gradient(180deg, var(--red-top) 0%, var(--red-bottom) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 235, 180, 0.35), 0 6px 16px rgba(0, 0, 0, 0.5);
+      transition: transform 0.12s ease, filter 0.2s ease;
+    }
+
+    .btn-roman-cta:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-roman-cta:active:not(:disabled) {
+      transform: translateY(2px) scale(0.99);
+    }
+
+    .btn-roman-cta img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* Theme-Filter gezielt auf Hintergrund/Dekor */
+    body.theme-purpur .theme-tinted-asset,
+    body.theme-torchlight .theme-tinted-asset {
+      filter: hue-rotate(var(--theme-hue)) saturate(1.08);
+    }
+
+    /* === MENTOR-BEREICH === */
     .mentor-section-full {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      margin-top: -14px; /* optional: rückt bündig an die obere Leiste heran */
+      margin-left: -14px;
+      margin-right: -14px;
     }
 
     .mentor-niche-wrap {
       background: url('./assets/card-mentor-marcus.webp') no-repeat center center;
-      background-size: 100% 100%; /* oder 'cover', falls das Bild beschnitten werden darf */
+      background-size: cover;
       width: 100%;
-      min-height: 220px;
-      padding: 58px 46px 14px 44px;
+      min-height: 210px;
+      padding: 58px 56px 14px 52px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -104,8 +188,8 @@
 
     @media (max-width: 420px) {
       .mentor-niche-wrap {
-        min-height: 195px;
-        padding: 52px 34px 12px 32px;
+        min-height: 190px;
+        padding: 52px 44px 12px 40px;
         gap: 8px;
       }
     }
@@ -145,26 +229,6 @@
       border-color: transparent #f6ecd4 transparent transparent;
     }
 
-    .training-banner-asset {
-      background: url('./assets/banner-heutiges-training.webp') no-repeat center center;
-      background-size: 100% 100%;
-      min-width: 240px;
-      height: 52px;
-      padding: 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f7d070;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
-    }
-
-    .training-banner-asset.small {
-      min-width: 210px;
-      height: 44px;
-      padding: 0 24px;
-    }
-
     .progress-wreath-wrapper {
       position: relative;
       width: 152px;
@@ -177,23 +241,21 @@
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
     }
 
-    .btn-arena-asset {
-      background: url('./assets/button-arena-starten.webp') no-repeat center center;
-      background-size: 100% 100%;
-      min-height: 68px;
-      border: none;
-      color: #fde68a;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.85);
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
-      transition: transform 0.12s ease, filter 0.2s ease;
+    .cat-icon-medallion {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 9999px;
+      flex-shrink: 0;
     }
 
-    .btn-arena-asset:hover {
-      filter: brightness(1.1) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7));
-    }
-
-    .btn-arena-asset:active:not(:disabled) {
-      transform: translateY(3px) scale(0.985);
+    .game-medallion {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
     }
 
     .btn-3d {
@@ -237,12 +299,12 @@
   <header class="sticky top-0 z-30 card-surface border-b border-t-0 border-l-0 border-r-0 px-3 py-2.5">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
       <button onclick="openProfileCustomizer()" class="flex items-center gap-2 text-left group min-w-0">
-        <div class="w-10 h-10 rounded-xl overflow-hidden border-2 border-amber-300 shadow-md group-active:scale-95 transition shrink-0">
-          <img src="./assets/icon-192.png" alt="Ludi Latini Logo" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=&quot;w-full h-full bg-amber-500 flex items-center justify-center text-slate-950 font-roman font-black text-xs&quot;>LL</div>'" />
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#e6c36a] shadow-md group-active:scale-95 transition shrink-0">
+          <img src="./assets/icon-192.png" alt="Ludi Latini Logo" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=&quot;w-full h-full bg-amber-500 flex items-center justify-center text-slate-950 font-roman font-bold text-xs&quot;>LL</div>'" />
         </div>
         <div class="truncate">
-          <h1 id="header-app-title" class="font-roman font-black text-sm leading-tight tracking-wide text-amber-400 truncate">Ludi Latini</h1>
-          <p id="header-title-badge" class="text-[11px] font-bold text-slate-200 flex items-center gap-1 truncate">
+          <h1 id="header-app-title" class="font-bold text-sm leading-tight tracking-wide text-white truncate">Ludi Latini</h1>
+          <p id="header-title-badge" class="text-[11px] font-semibold text-[#e6c36a] flex items-center gap-1 truncate">
             <span>Tiro (Rekrut)</span>
             <span class="opacity-60">✎</span>
           </p>
@@ -250,13 +312,13 @@
       </button>
 
       <div class="flex items-center gap-1 shrink-0">
-        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-orange-500/15 border border-orange-500/40 text-orange-300 font-extrabold text-[11px]" title="Tages-Streak">
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/60 border border-[#e6c36a]/70 text-[#e6c36a] font-bold text-[11px]" title="Tages-Streak">
           <span>🔥</span><span id="stat-streak">0</span>
         </div>
-        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-extrabold text-[11px]" title="Denare (Kaufwährung)">
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/60 border border-[#e6c36a]/70 text-[#e6c36a] font-bold text-[11px]" title="Denare (Kaufwährung)">
           <span>🪙</span><span id="stat-denare">0</span>
         </div>
-        <button onclick="openRankOverviewModal()" class="flex items-center gap-1 px-2 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold text-[11px] active:scale-95 transition" title="XP & Rang-Meilensteine anzeigen">
+        <button onclick="openRankOverviewModal()" class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/60 border border-[#e6c36a]/70 text-[#e6c36a] font-bold text-[11px] active:scale-95 transition" title="XP & Rang-Meilensteine anzeigen">
           <span>⚡</span><span id="stat-xp">0</span>
         </button>
       </div>
@@ -269,7 +331,7 @@
   <!-- BOTTOM NAVIGATION -->
   <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 card-surface border-t border-b-0 border-l-0 border-r-0 px-2 py-2">
     <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-amber-400 bg-amber-500/15 border border-amber-500/40">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-[#e6c36a] bg-amber-500/15 border border-[#e6c36a]/40">
         <span class="text-base mb-0.5">🏛️</span><span>Arena</span>
       </button>
       <button onclick="switchTab('arcade')" id="nav-arcade" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75 relative">
@@ -290,7 +352,7 @@
 
   <!-- MODAL OVERLAY -->
   <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div id="modal-box" class="gold-border-card rounded-3xl max-w-md w-full p-5 animate-pop relative max-h-[90vh] overflow-y-auto text-slate-100"></div>
+    <div id="modal-box" class="card-roman-frame max-w-md w-full p-5 animate-pop relative max-h-[90vh] overflow-y-auto text-slate-100"></div>
   </div>
 
   <script>
@@ -415,22 +477,22 @@
     ];
 
     const GRAMMAR_VERBS = [
-      { group: 'a', inf: 'rogāre', highlightedInf: 'rog<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'fragen', forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'], deForms: ['ich frage', 'du fragst', 'er/sie/es fragt', 'wir fragen', 'ihr fragt', 'sie fragen'] },
-      { group: 'a', inf: 'clāmāre', highlightedInf: 'clām<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'rufen', forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'], deForms: ['ich rufe', 'du rufst', 'er/sie/es ruft', 'wir rufen', 'ihr ruft', 'sie rufen'] },
-      { group: 'a', inf: 'amāre', highlightedInf: 'am<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'lieben', forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'], deForms: ['ich liebe', 'du liebst', 'er/sie/es liebt', 'wir lieben', 'ihr liebt', 'sie lieben'] },
-      { group: 'a', inf: 'parāre', highlightedInf: 'par<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'vorbereiten', forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'], deForms: ['ich bereite vor', 'du bereitest vor', 'er/sie/es bereitet vor', 'wir bereiten vor', 'ihr bereitet vor', 'sie bereiten vor'] },
-      { group: 'e', inf: 'vidēre', highlightedInf: 'vid<span class="underline text-emerald-400 font-black">ē</span>re', meaning: 'sehen', forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'], deForms: ['ich sehe', 'du siehst', 'er/sie/es sieht', 'wir sehen', 'ihr seht', 'sie sehen'] },
-      { group: 'e', inf: 'tenēre', highlightedInf: 'ten<span class="underline text-emerald-400 font-black">ē</span>re', meaning: 'halten', forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'], deForms: ['ich halte', 'du hältst', 'er/sie/es hält', 'wir halten', 'ihr haltet', 'sie halten'] },
-      { group: 'e', inf: 'dēbēre', highlightedInf: 'dēb<span class="underline text-emerald-400 font-black">ē</span>re', meaning: 'müssen', forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'], deForms: ['ich muss', 'du musst', 'er/sie/es muss', 'wir müssen', 'ihr müsst', 'sie müssen'] },
-      { group: 'i', inf: 'audīre', highlightedInf: 'aud<span class="underline text-amber-400 font-black">ī</span>re', meaning: 'hören', forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'], deForms: ['ich höre', 'du hörst', 'er/sie/es hört', 'wir hören', 'ihr hört', 'sie hören'] },
-      { group: 'i', inf: 'venīre', highlightedInf: 'ven<span class="underline text-amber-400 font-black">ī</span>re', meaning: 'kommen', forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'], deForms: ['ich komme', 'du kommst', 'er/sie/es kommt', 'wir kommen', 'ihr kommt', 'sie kommen'] },
-      { group: 'kons', inf: 'quaerere', highlightedInf: 'quaer<span class="underline text-purple-400 font-black">e</span>re', meaning: 'suchen', forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'], deForms: ['ich suche', 'du suchst', 'er/sie/es sucht', 'wir suchen', 'ihr sucht', 'sie suchen'] },
-      { group: 'kons', inf: 'dīcere', highlightedInf: 'dīc<span class="underline text-purple-400 font-black">e</span>re', meaning: 'sagen', forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'], deForms: ['ich sage', 'du sagst', 'er/sie/es sagt', 'wir sagen', 'ihr sagt', 'sie sagen'] },
-      { group: 'kons', inf: 'alere', highlightedInf: 'al<span class="underline text-purple-400 font-black">e</span>re', meaning: 'nähren', forms: ['alō', 'alis', 'alit', 'alimus', 'alitis', 'alunt'], deForms: ['ich nähre', 'du nährst', 'er/sie/es nährt', 'wir nähren', 'ihr nährt', 'sie nähren'] },
-      { group: 'gem', inf: 'capere', highlightedInf: 'cap<span class="underline text-orange-400 font-black">e</span>re (capiō)', meaning: 'fangen', forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'], deForms: ['ich fange', 'du fängst', 'er/sie/es fängt', 'wir fangen', 'ihr fangt', 'sie fangen'] },
-      { group: 'gem', inf: 'cupere', highlightedInf: 'cup<span class="underline text-orange-400 font-black">e</span>re (cupiō)', meaning: 'wünschen', forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'], deForms: ['ich wünsche', 'du wünschst', 'er/sie/es wünscht', 'wir wünschen', 'ihr wünscht', 'sie wünschen'] },
-      { group: 'sonder', inf: 'esse', highlightedInf: '<span class="text-rose-400 font-black">esse</span>', meaning: 'sein', forms: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], deForms: ['ich bin', 'du bist', 'er/sie/es ist', 'wir sind', 'ihr seid', 'sie sind'] },
-      { group: 'sonder', inf: 'īre', highlightedInf: '<span class="text-rose-400 font-black">īre</span>', meaning: 'gehen', forms: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], deForms: ['ich gehe', 'du gehst', 'er/sie/es geht', 'wir gehen', 'ihr geht', 'sie gehen'] }
+      { group: 'a', inf: 'rogāre', highlightedInf: 'rog<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'fragen', forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'], deForms: ['ich frage', 'du fragst', 'er/sie/es fragt', 'wir fragen', 'ihr fragt', 'sie fragen'] },
+      { group: 'a', inf: 'clāmāre', highlightedInf: 'clām<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'rufen', forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'], deForms: ['ich rufe', 'du rufst', 'er/sie/es ruft', 'wir rufen', 'ihr ruft', 'sie rufen'] },
+      { group: 'a', inf: 'amāre', highlightedInf: 'am<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'lieben', forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'], deForms: ['ich liebe', 'du liebst', 'er/sie/es liebt', 'wir lieben', 'ihr liebt', 'sie lieben'] },
+      { group: 'a', inf: 'parāre', highlightedInf: 'par<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'vorbereiten', forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'], deForms: ['ich bereite vor', 'du bereitest vor', 'er/sie/es bereitet vor', 'wir bereiten vor', 'ihr bereitet vor', 'sie bereiten vor'] },
+      { group: 'e', inf: 'vidēre', highlightedInf: 'vid<span class="underline text-emerald-400 font-bold">ē</span>re', meaning: 'sehen', forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'], deForms: ['ich sehe', 'du siehst', 'er/sie/es sieht', 'wir sehen', 'ihr seht', 'sie sehen'] },
+      { group: 'e', inf: 'tenēre', highlightedInf: 'ten<span class="underline text-emerald-400 font-bold">ē</span>re', meaning: 'halten', forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'], deForms: ['ich halte', 'du hältst', 'er/sie/es hält', 'wir halten', 'ihr haltet', 'sie halten'] },
+      { group: 'e', inf: 'dēbēre', highlightedInf: 'dēb<span class="underline text-emerald-400 font-bold">ē</span>re', meaning: 'müssen', forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'], deForms: ['ich muss', 'du musst', 'er/sie/es muss', 'wir müssen', 'ihr müsst', 'sie müssen'] },
+      { group: 'i', inf: 'audīre', highlightedInf: 'aud<span class="underline text-amber-400 font-bold">ī</span>re', meaning: 'hören', forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'], deForms: ['ich höre', 'du hörst', 'er/sie/es hört', 'wir hören', 'ihr hört', 'sie hören'] },
+      { group: 'i', inf: 'venīre', highlightedInf: 'ven<span class="underline text-amber-400 font-bold">ī</span>re', meaning: 'kommen', forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'], deForms: ['ich komme', 'du kommst', 'er/sie/es kommt', 'wir kommen', 'ihr kommt', 'sie kommen'] },
+      { group: 'kons', inf: 'quaerere', highlightedInf: 'quaer<span class="underline text-purple-400 font-bold">e</span>re', meaning: 'suchen', forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'], deForms: ['ich suche', 'du suchst', 'er/sie/es sucht', 'wir suchen', 'ihr sucht', 'sie suchen'] },
+      { group: 'kons', inf: 'dīcere', highlightedInf: 'dīc<span class="underline text-purple-400 font-bold">e</span>re', meaning: 'sagen', forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'], deForms: ['ich sage', 'du sagst', 'er/sie/es sagt', 'wir sagen', 'ihr sagt', 'sie sagen'] },
+      { group: 'kons', inf: 'alere', highlightedInf: 'al<span class="underline text-purple-400 font-bold">e</span>re', meaning: 'nähren', forms: ['alō', 'alis', 'alit', 'alimus', 'alitis', 'alunt'], deForms: ['ich nähre', 'du nährst', 'er/sie/es nährt', 'wir nähren', 'ihr nährt', 'sie nähren'] },
+      { group: 'gem', inf: 'capere', highlightedInf: 'cap<span class="underline text-orange-400 font-bold">e</span>re (capiō)', meaning: 'fangen', forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'], deForms: ['ich fange', 'du fängst', 'er/sie/es fängt', 'wir fangen', 'ihr fangt', 'sie fangen'] },
+      { group: 'gem', inf: 'cupere', highlightedInf: 'cup<span class="underline text-orange-400 font-bold">e</span>re (cupiō)', meaning: 'wünschen', forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'], deForms: ['ich wünsche', 'du wünschst', 'er/sie/es wünscht', 'wir wünschen', 'ihr wünscht', 'sie wünschen'] },
+      { group: 'sonder', inf: 'esse', highlightedInf: '<span class="text-rose-400 font-bold">esse</span>', meaning: 'sein', forms: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], deForms: ['ich bin', 'du bist', 'er/sie/es ist', 'wir sind', 'ihr seid', 'sie sind'] },
+      { group: 'sonder', inf: 'īre', highlightedInf: '<span class="text-rose-400 font-bold">īre</span>', meaning: 'gehen', forms: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], deForms: ['ich gehe', 'du gehst', 'er/sie/es geht', 'wir gehen', 'ihr geht', 'sie gehen'] }
     ];
 
     const PERSON_LABELS = ['1. Pers. Sg. (ich)', '2. Pers. Sg. (du)', '3. Pers. Sg. (er/sie/es)', '1. Pers. Pl. (wir)', '2. Pers. Pl. (ihr)', '3. Pers. Pl. (sie)'];
@@ -453,7 +515,7 @@
     ];
 
     /*************************************************************************
-     * 2. LANGZEIT-XP-RÄNGE (ca. 6–12 Monate bis Imperator), THEMES & UPGRADES
+     * 2. LANGZEIT-XP-RÄNGE, THEMES & UPGRADES
      *************************************************************************/
     const XP_RANKS = [
       { id: 'title_tiro', name: 'Tiro (Rekrut)', minXp: 0, icon: '🛡️', desc: 'Start der Laufbahn in der Arena' },
@@ -504,7 +566,7 @@
     ];
 
     /*************************************************************************
-     * 3. STATE MANAGEMENT, DATUMS-LOGIK (MO-SO) & DENARE-BALANCE
+     * 3. STATE MANAGEMENT
      *************************************************************************/
     const STORAGE_KEY = 'ludi_latini_niklas_v1';
     let isFirstTimeUser = false;
@@ -632,7 +694,7 @@
     }
 
     /*************************************************************************
-     * 4. HELFER & TRAININGSLOGIK (2-STUFEN-KONJUGATION MIT HILFE BIS 2×)
+     * 4. HELFER & TRAININGSLOGIK
      *************************************************************************/
     function shuffle(arr) {
       const a = [...arr];
@@ -775,11 +837,11 @@
 
       let bodyHtml = '';
       if (t.category === 'vocab') {
-        bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><h2 class="text-2xl font-black mb-5 text-white">${t.promptMain}</h2>`;
+        bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><h2 class="text-2xl font-bold mb-5 text-white">${t.promptMain}</h2>`;
         if (t.subType === 'mc') {
-          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
         } else {
-          bodyHtml += `<input id="task-inp" type="text" placeholder="Antwort eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-bold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Prüfen</button>`;
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Antwort eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
         }
       } else if (t.category === 'grammar' && t.grammarSubType === 'two_step') {
         const masteryCount = state.verbMastery[t.verb.inf] || 0;
@@ -792,28 +854,28 @@
               <p class="text-xs font-bold uppercase text-purple-300">Schritt 1 von 2 • Typus bestimmen</p>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-300">Gemeistert: ${Math.min(masteryCount, 2)}/2</span>
             </div>
-            <h2 class="text-xl font-extrabold mb-1 text-white">Zu welcher Konjugation gehört <span class="text-amber-300">${showHelp ? t.verb.highlightedInf : t.verb.inf}</span>?</h2>
+            <h2 class="text-xl font-bold mb-1 text-white">Zu welcher Konjugation gehört <span class="text-amber-300">${showHelp ? t.verb.highlightedInf : t.verb.inf}</span>?</h2>
             <p class="text-xs text-slate-400 mb-3">Bedeutung: „${t.verb.meaning}“</p>
             ${showHelp ? `<div class="p-3 rounded-2xl bg-blue-500/15 border border-blue-400/40 text-xs text-blue-100 mb-4">💡 <b>Tipp (Hilfe aktiv bis 2× richtig):</b> ${grpObj.clue}</div>` : `<div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-[11px] text-emerald-300 mb-4">✓ Schon 2× richtig erkannt – diesmal ohne Hilfe!</div>`}
             <div class="grid grid-cols-1 gap-2">
-              ${CONJUGATION_GROUPS.map(g => `<button onclick="answerConjStep1('${g.id}')" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/70 hover:border-amber-400 font-bold text-sm flex items-center justify-between"><span>${g.label}</span><span class="w-3 h-3 rounded-full border ${g.badge}"></span></button>`).join('')}
+              ${CONJUGATION_GROUPS.map(g => `<button onclick="answerConjStep1('${g.id}')" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/70 hover:border-amber-400 font-semibold text-sm flex items-center justify-between"><span>${g.label}</span><span class="w-3 h-3 rounded-full border ${g.badge}"></span></button>`).join('')}
             </div>`;
         } else {
           bodyHtml = `
             <p class="text-xs font-bold uppercase text-emerald-400 mb-1">Schritt 2 von 2 • Form übersetzen</p>
-            <h2 class="text-lg font-extrabold mb-1 text-white">Was bedeutet „${t.verb.forms[t.pIdx]}“ (${t.verb.inf})?</h2>
+            <h2 class="text-lg font-bold mb-1 text-white">Was bedeutet „${t.verb.forms[t.pIdx]}“ (${t.verb.inf})?</h2>
             <p class="text-xs text-slate-400 mb-4">Gruppe: <span class="font-bold text-amber-300">${grpObj.label}</span></p>
-            <div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+            <div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
         }
       } else if (t.category === 'grammar') {
-        bodyHtml = `<p class="text-xs font-bold uppercase text-purple-400 mb-1">${t.badge}</p><h2 class="text-lg font-extrabold mb-5 text-white">${t.question}</h2>`;
+        bodyHtml = `<p class="text-xs font-bold uppercase text-purple-400 mb-1">${t.badge}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2>`;
         if (t.grammarSubType === 'mc') {
-          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
         } else {
-          bodyHtml += `<input id="task-inp" type="text" placeholder="Pronomen eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-bold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-3d w-full py-3.5 rounded-2xl bg-purple-600 text-white font-black">Prüfen</button>`;
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Pronomen eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
         }
       } else {
-        bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-extrabold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+        bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
       }
 
       container.innerHTML = `
@@ -825,8 +887,8 @@
             </div>
             <div class="text-xs font-bold px-2.5 py-1 rounded-lg card-surface">⏱️ <span id="session-timer">${timerTxt}</span></div>
           </div>
-          <div class="text-right text-[11px] font-bold text-slate-400 mb-2">Aufgabe ${currentSession.currentIndex + 1} / ${currentSession.tasks.length}</div>
-          <div class="gold-border-card rounded-3xl p-5">${bodyHtml}</div>
+          <div class="text-right text-[11px] font-bold text-slate-400 mb-3">Aufgabe ${currentSession.currentIndex + 1} / ${currentSession.tasks.length}</div>
+          <div class="card-roman-frame p-5">${bodyHtml}</div>
           <div id="feedback-area" class="mt-4 hidden"></div>
         </div>`;
       const inp = document.getElementById('task-inp');
@@ -844,24 +906,24 @@
         saveState();
         fb.classList.remove('hidden');
         fb.innerHTML = `
-          <div class="rounded-3xl p-4 border-2 animate-pop bg-emerald-500/15 border-emerald-500 text-emerald-100">
+          <div class="rounded-2xl p-4 border-2 animate-pop bg-emerald-500/15 border-emerald-500 text-emerald-100">
             <div class="flex items-center gap-3 mb-2">
               <img src="./assets/marcus-enc.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
-              <div class="font-black text-base">🎉 Richtig erkannt! (${grpObj.label})</div>
+              <div class="font-bold text-base">🎉 Richtig erkannt! (${grpObj.label})</div>
             </div>
             <p class="text-xs opacity-90 mb-3">${state.verbMastery[t.verb.inf] >= 2 ? 'Super! Ab sofort kennst du dieses Verb ohne Hilfe.' : `Stark! Noch ${2 - state.verbMastery[t.verb.inf]}× richtig, dann entfällt die Hilfe.`}</p>
-            <button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-2xl font-black text-white bg-emerald-600 text-sm">Weiter zu Schritt 2 →</button>
+            <button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-emerald-600 text-sm">Weiter zu Schritt 2 →</button>
           </div>`;
       } else {
         fb.classList.remove('hidden');
         fb.innerHTML = `
-          <div class="rounded-3xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100">
+          <div class="rounded-2xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100">
             <div class="flex items-center gap-3 mb-2">
               <img src="./assets/marcus-tip.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
-              <div class="font-black text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div>
+              <div class="font-bold text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div>
             </div>
             <p class="text-xs opacity-90 mb-3">${grpObj.clue}</p>
-            <button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-2xl font-black text-white bg-rose-600 text-sm">Weiter zu Schritt 2 →</button>
+            <button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-rose-600 text-sm">Weiter zu Schritt 2 →</button>
           </div>`;
       }
     }
@@ -912,13 +974,13 @@
       fb.classList.remove('hidden');
       const marcusImg = ok ? './assets/marcus-enc.webp' : './assets/marcus-tip.webp';
       fb.innerHTML = `
-        <div class="rounded-3xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
+        <div class="rounded-2xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
           <div class="flex items-center gap-3 mb-2">
             <img src="${marcusImg}" alt="Marcus" class="w-14 h-14 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
-            <div class="font-black text-lg">${ok ? '🎉' : '💡'} ${title}</div>
+            <div class="font-bold text-lg">${ok ? '🎉' : '💡'} ${title}</div>
           </div>
           <p class="text-sm opacity-90 mb-4">${msg}</p>
-          <button onclick="nextTask()" class="btn-3d w-full py-3 rounded-2xl font-black text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button>
+          <button onclick="nextTask()" class="btn-3d w-full py-3 rounded-xl font-bold text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button>
         </div>`;
     }
 
@@ -958,32 +1020,32 @@
       saveState();
       launchConfetti();
       document.getElementById('app-content').innerHTML = `
-        <div class="gold-border-card rounded-3xl p-6 text-center animate-pop mt-4">
+        <div class="card-roman-frame p-6 text-center animate-pop mt-4">
           <img src="./assets/marcus-cheer.webp" alt="Marcus jubelt" class="w-24 h-24 mx-auto mb-2 object-contain" onerror="this.outerHTML='<div class=text-5xl mb-2>🏆</div>'" />
-          <h2 class="font-roman text-2xl font-black text-amber-400">Victoria, ${state.userName}!</h2>
+          <h2 class="font-roman text-2xl font-bold text-[#e6c36a]">Victoria, ${state.userName}!</h2>
           <p class="text-sm text-slate-300 mt-1 mb-3">Trefferquote: <b>${acc}%</b> • +${bonus} Denare • Streak: ${state.streak} 🔥</p>
           <div class="p-3 rounded-2xl text-xs font-bold mb-5 ${state.dailyStats.arcadeUnlocked ? 'bg-emerald-500/15 border border-emerald-400/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-400/40 text-amber-200'}">
             ${state.dailyStats.arcadeUnlocked ? '🎉 Spiel der Woche ist für heute FREIGESCHALTET!' : `Noch nicht ganz: Für das Spiel der Woche brauchst du mindestens <b>80 %</b> (heute bestes Ergebnis: ${state.dailyStats.bestAccuracyToday}%).`}
           </div>
-          <button onclick="exitSessionNow()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Zurück zur Arena</button>
+          <button onclick="exitSessionNow()" class="btn-roman-cta">🏛️ Zurück zur Arena</button>
         </div>`;
       currentSession = null;
     }
 
     /*************************************************************************
-     * 5. HAUPTANSICHTEN (TEMPEL-DESIGN MIT NEUEN ASSETS, SPIELE, MISSIONEN, SCHATZ, ELTERN)
+     * 5. HAUPTANSICHTEN
      *************************************************************************/
     let activeTab = 'home';
 
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.remove('text-amber-400', 'bg-amber-500/15', 'border', 'border-amber-500/40', 'font-bold');
+        b.classList.remove('text-[#e6c36a]', 'bg-amber-500/15', 'border', 'border-[#e6c36a]/40', 'font-bold');
         b.classList.add('opacity-75', 'font-medium');
       });
       const act = document.getElementById(`nav-${tab}`);
       if (act) {
-        act.classList.add('text-amber-400', 'bg-amber-500/15', 'border', 'border-amber-500/40', 'font-bold');
+        act.classList.add('text-[#e6c36a]', 'bg-amber-500/15', 'border', 'border-[#e6c36a]/40', 'font-bold');
         act.classList.remove('opacity-75', 'font-medium');
       }
       if (tab === 'home') renderHome();
@@ -999,15 +1061,14 @@
       const allStars = isAllStarsModeActive();
       const rot = getCurrentGameRotationInfo();
       const userName = state.userName || 'Niklas';
-      const rankInfo = getRankForXp(state.xp);
       const circumference = 2 * Math.PI * 44;
       const offset = circumference - (pct / 100) * circumference;
 
       document.getElementById('app-content').innerHTML = `
-        <div class="space-y-4 animate-pop">
-          <!-- MENTOR MARCUS IN DER MARMOR-TEMPELNISCHE -->
+        <div class="space-y-6 animate-pop">
+          <!-- MENTOR MARCUS IN DER MARMOR-TEMPELNISCHE (ohne doppelte Rang-Zeile) -->
           <div class="mentor-section-full">
-            <div class="mentor-niche-wrap">
+            <div class="mentor-niche-wrap theme-tinted-asset">
               <div class="w-28 h-32 sm:w-32 sm:h-36 shrink-0 flex items-end justify-center overflow-visible">
                 <img src="./assets/marcus-wave.webp" alt="Mentor Marcus" class="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
               </div>
@@ -1017,14 +1078,11 @@
                 </p>
               </div>
             </div>
-            <div class="mx-3.5 -mt-1 bg-slate-950/85 border border-amber-400/40 rounded-b-2xl text-center py-1.5 text-[11px] font-bold text-amber-300 tracking-wide shadow-md relative z-10">
-              Rang: ${rankInfo.current.icon} ${rankInfo.current.name} ${rankInfo.next ? `• Noch ${(rankInfo.next.minXp - state.xp).toLocaleString('de-DE')} XP bis ${rankInfo.next.name}` : '• Höchster Rang erreicht!'}
-            </div>
           </div>
 
-          <!-- HEUTIGES TRAINING (BANNER-ASSET + LORBEERKRANZ + ARENA-BUTTON) -->
-          <div class="gold-border-card rounded-3xl p-4 pt-8 relative mt-6">
-            <div class="training-banner-asset font-roman font-black text-xs tracking-widest uppercase absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap">
+          <!-- HEUTIGES TRAINING (3-Linien-Goldrahmen + CSS-Gold-Banner + Icons + Roter CTA) -->
+          <div class="card-roman-frame p-4 pt-7 mt-5">
+            <div class="roman-banner text-xs uppercase absolute -top-4 left-1/2 -translate-x-1/2">
               Heutiges Training
             </div>
 
@@ -1036,49 +1094,53 @@
                     stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
                 </svg>
                 <div class="relative z-10 flex flex-col items-center justify-center text-center">
-                  <div class="font-roman font-black text-2xl text-amber-300 leading-none drop-shadow">${l3.mastered}/${l3.total}</div>
+                  <div class="font-roman font-bold text-2xl text-[#e6c36a] leading-none drop-shadow">${l3.mastered}/${l3.total}</div>
                   <div class="text-[9px] font-bold uppercase tracking-wider text-slate-300 mt-1">${allStars ? 'All-Stars!' : 'Lektion 3'}</div>
                 </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 my-3 text-center">
-              <div class="p-2 rounded-2xl bg-sky-500/15 border border-sky-400/35">
-                <div class="text-xs font-black text-sky-300">12 VOK.</div>
-                <div class="text-[10px] text-slate-300">${allStars ? 'All-Stars' : 'Fokus L3'}</div>
+            <div class="grid grid-cols-3 gap-2 my-3.5 text-center">
+              <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
+                <img src="./assets/icon-vokabeln.webp" alt="Vokabeln" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-vokabeln.png';" />
+                <div class="text-xs font-bold text-sky-300 leading-tight">12 VOK.</div>
+                <div class="text-[10px] text-slate-300 leading-tight">${allStars ? 'All-Stars' : 'Fokus L3'}</div>
               </div>
-              <div class="p-2 rounded-2xl bg-purple-500/15 border border-purple-400/35">
-                <div class="text-xs font-black text-purple-300">8 GRAM.</div>
-                <div class="text-[10px] text-slate-300">2-Stufen Konj.</div>
+              <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
+                <img src="./assets/icon-grammatik.webp" alt="Grammatik" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-grammatik.png';" />
+                <div class="text-xs font-bold text-purple-300 leading-tight">8 GRAM.</div>
+                <div class="text-[10px] text-slate-300 leading-tight">Konj. &amp; Pron.</div>
               </div>
-              <div class="p-2 rounded-2xl bg-amber-500/15 border border-amber-400/35">
-                <div class="text-xs font-black text-amber-300">2 HIST.</div>
-                <div class="text-[10px] text-slate-300">Faktencheck</div>
+              <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
+                <img src="./assets/icon-historie.webp" alt="Historie" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-historie.png';" />
+                <div class="text-xs font-bold text-amber-300 leading-tight">2 HIST.</div>
+                <div class="text-[10px] text-slate-300 leading-tight">Faktencheck</div>
               </div>
             </div>
 
-            <button onclick="startNewSession()" class="btn-arena-asset w-full flex items-center justify-center font-roman font-black text-base tracking-widest uppercase">
-              ${state.dailyStats.sessionsCompleted >= 1 ? 'BONUS-TRAINING STARTEN' : 'ARENA STARTEN'}
+            <button onclick="startNewSession()" class="btn-roman-cta text-sm sm:text-base uppercase">
+              <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
+              <span>${state.dailyStats.sessionsCompleted >= 1 ? 'Bonus-Training starten' : 'Arena starten'}</span>
             </button>
           </div>
 
           <!-- SPIEL DER WOCHE -->
-          <div onclick="switchTab('arcade')" class="gold-border-card rounded-3xl p-4 pt-7 relative mt-6 cursor-pointer">
-            <div class="training-banner-asset small font-roman font-black text-[10px] tracking-widest uppercase absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-              Spiel der Woche • W${rot.game.weekNum}
+          <div onclick="switchTab('arcade')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">
+              Spiel der Woche • Woche ${rot.game.weekNum}
             </div>
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center justify-between gap-3 mt-1">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="text-3xl shrink-0">${rot.game.icon}</span>
+                <img src="./assets/game-woche-${rot.game.weekNum}.webp" alt="${rot.game.title}" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>${rot.game.icon}</span>'" />
                 <div class="min-w-0">
-                  <div class="font-extrabold text-sm text-white truncate">${rot.game.title}</div>
-                  <div class="text-[11px] mt-0.5 ${state.dailyStats.arcadeUnlocked ? 'text-emerald-400 font-bold' : 'text-slate-300'}">
-                    ${state.dailyStats.arcadeUnlocked ? 'OFFEN – Jetzt spielen!' : `Gesperrt • Ab 80 % im Training (Heute: ${state.dailyStats.bestAccuracyToday || 0}%)`}
+                  <div class="font-bold text-sm text-white leading-snug">${rot.game.title}</div>
+                  <div class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-r from-[#f3d586] to-[#c8942d] text-[#1c1406]' : 'bg-slate-800/80 border border-slate-600 text-slate-300'}">
+                    ${state.dailyStats.arcadeUnlocked ? 'OFFEN!' : `Gesperrt • ab 80 % (${state.dailyStats.bestAccuracyToday || 0}%)`}
                   </div>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl text-[11px] font-black shrink-0 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-purple-700 to-purple-900 border border-amber-400 text-amber-200' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
-                ${state.dailyStats.arcadeUnlocked ? '▶ Spielen' : '🔒'}
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 inline-flex items-center gap-1.5 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
+                ${state.dailyStats.arcadeUnlocked ? '▶ Jetzt spielen' : '🔒'}
               </span>
             </div>
           </div>
@@ -1090,27 +1152,40 @@
       const g = rot.game;
       const ownedForGame = ARCADE_UPGRADES.filter(u => u.gameId === g.id && state.arcadeUpgrades.includes(u.id));
       document.getElementById('app-content').innerHTML = `
-        <div class="space-y-4 animate-pop">
-          <div class="gold-border-card rounded-3xl p-5">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">${g.subtitle} • Wechsel in ${rot.daysLeft}d</span>
-            <h2 class="font-roman text-xl font-black text-white mt-2">${g.icon} ${g.title}</h2>
-            <p class="text-xs text-slate-300 mt-1 mb-4">${g.desc}</p>
+        <div class="space-y-5 animate-pop pt-2">
+          <div class="card-roman-frame p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <img src="./assets/game-woche-${g.weekNum}.webp" alt="${g.title}" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>${g.icon}</span>'" />
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-[#e6c36a] text-[10px] font-bold">${g.subtitle} • Wechsel in ${rot.daysLeft}d</span>
+                <h2 class="font-roman text-lg font-bold text-white mt-1 leading-tight">${g.title}</h2>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 mb-4">${g.desc}</p>
             ${ownedForGame.length ? `<div class="mb-3 flex flex-wrap gap-1.5">${ownedForGame.map(u => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">${u.icon} ${u.name}</span>`).join('')}</div>` : ''}
             ${state.dailyStats.arcadeUnlocked ? `
-              <button onclick="playQuickMiniRound('${g.id}')" class="btn-3d w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-black">Runde spielen (+Denare)</button>
+              <button onclick="playQuickMiniRound('${g.id}')" class="btn-roman-cta">
+                <span>▶ Jetzt spielen (+Denare)</span>
+              </button>
               <p class="text-[11px] text-slate-400 mt-2 text-center">Runden heute: ${state.dailyStats.arcadeRoundsToday || 0} (ab 4. Runde/Tag reduzierte Denare-Ausbeute)</p>
             ` : `
-              <div class="p-3 rounded-2xl bg-slate-900/70 border border-slate-700 text-xs text-slate-300 mb-3">Schließe heute ein Training mit mind. <b>80 % Trefferquote</b> ab, um das Spiel freizuschalten (bisher heute: ${state.dailyStats.bestAccuracyToday || 0}%).</div>
-              <button onclick="startNewSession()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Training starten</button>
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700 text-xs text-slate-300 mb-3">Schließe heute ein Training mit mind. <b>80 % Trefferquote</b> ab, um das Spiel freizuschalten (bisher heute: ${state.dailyStats.bestAccuracyToday || 0}%).</div>
+              <button onclick="startNewSession()" class="btn-roman-cta">
+                <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
+                <span>Arena starten</span>
+              </button>
             `}
           </div>
-          <div class="card-surface rounded-3xl p-4">
-            <h3 class="font-roman text-sm font-black text-amber-400 mb-2">Alle 4 Wochenspiele</h3>
+          <div class="card-surface rounded-2xl p-4">
+            <h3 class="font-roman text-sm font-bold text-[#e6c36a] mb-2">Alle 4 Wochenspiele</h3>
             <div class="space-y-2">
               ${WEEKLY_GAMES.map(w => `
-                <div class="p-2.5 rounded-2xl bg-slate-900/60 border ${w.id === g.id ? 'border-amber-400' : 'border-slate-700'} flex items-center justify-between">
-                  <div class="text-xs font-bold">${w.icon} W${w.weekNum}: ${w.title}</div>
-                  <span class="text-[10px] font-bold ${w.id === g.id ? 'text-amber-300' : 'text-slate-400'}">${w.id === g.id ? 'Aktiv' : `HS: ${state.arcadeHighscores[w.id] || 0}`}</span>
+                <div class="p-2.5 rounded-xl bg-slate-900/60 border ${w.id === g.id ? 'border-[#e6c36a]' : 'border-slate-700'} flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="./assets/game-woche-${w.weekNum}.webp" alt="${w.title}" class="w-9 h-9 rounded-full object-contain shrink-0" onerror="this.outerHTML='<span>${w.icon}</span>'" />
+                    <div class="text-xs font-semibold truncate">W${w.weekNum}: ${w.title}</div>
+                  </div>
+                  <span class="text-[10px] font-bold shrink-0 ${w.id === g.id ? 'text-[#e6c36a]' : 'text-slate-400'}">${w.id === g.id ? 'Aktiv' : `HS: ${state.arcadeHighscores[w.id] || 0}`}</span>
                 </div>`).join('')}
             </div>
           </div>
@@ -1137,7 +1212,7 @@
       state.arcadeHighscores[gameId] = (state.arcadeHighscores[gameId] || 0) + 100;
       saveState();
       launchConfetti();
-      openModal(`<div class="text-center"><div class="text-4xl mb-2">🎉</div><h3 class="font-roman text-xl font-black text-amber-400">Stark gespielt!</h3><p class="text-sm text-slate-200 my-3">+${gain} Denare & +15 XP gutgeschrieben!</p><button onclick="closeModal(); renderArcade();" class="btn-3d w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">Super!</button></div>`);
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">🎉</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">Stark gespielt!</h3><p class="text-sm text-slate-200 my-3">+${gain} Denare &amp; +15 XP gutgeschrieben!</p><button onclick="closeModal(); renderArcade();" class="btn-roman-cta">Super!</button></div>`);
     }
 
     function renderMissions() {
@@ -1156,16 +1231,16 @@
       ];
 
       document.getElementById('app-content').innerHTML = `
-        <div class="space-y-4 animate-pop">
-          <div class="gold-border-card rounded-3xl p-4">
-            <h2 class="font-roman text-lg font-black text-amber-400">Tagesmissionen</h2>
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="card-roman-frame p-4">
+            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Tagesmissionen</h2>
             <p class="text-[11px] text-slate-400">Werden jeden Tag um 00:00 Uhr zurückgesetzt.</p>
           </div>
           ${dailyList.map(m => `
-            <div class="card-surface rounded-3xl p-4">
+            <div class="card-surface rounded-2xl p-4">
               <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-extrabold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
-                <span class="text-xs font-black text-amber-400 shrink-0">+${m.r} 🪙</span>
+                <div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
+                <span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span>
               </div>
               <div class="flex items-center gap-2">
                 <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div>
@@ -1173,15 +1248,15 @@
               </div>
             </div>`).join('')}
 
-          <div class="gold-border-card rounded-3xl p-4 mt-2">
-            <h2 class="font-roman text-lg font-black text-amber-400">Wochenmissionen</h2>
+          <div class="card-roman-frame p-4 mt-2">
+            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Wochenmissionen</h2>
             <p class="text-[11px] text-slate-400">Laufen jeweils von Montag bis Sonntag.</p>
           </div>
           ${weeklyList.map(m => `
-            <div class="card-surface rounded-3xl p-4">
+            <div class="card-surface rounded-2xl p-4">
               <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-extrabold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
-                <span class="text-xs font-black text-amber-400 shrink-0">+${m.r} 🪙</span>
+                <div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
+                <span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span>
               </div>
               <div class="flex items-center gap-2">
                 <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div>
@@ -1194,51 +1269,51 @@
     function renderShop() {
       const showFamily = !!state.familyModeEnabled;
       document.getElementById('app-content').innerHTML = `
-        <div class="space-y-4 animate-pop">
+        <div class="space-y-5 animate-pop pt-2">
           ${showFamily ? `
-            <div class="gold-border-card rounded-3xl p-4">
-              <h2 class="font-roman text-base font-black text-orange-400 mb-2">🔥 Exklusive Streak-Meilensteine</h2>
+            <div class="card-roman-frame p-4">
+              <h2 class="font-roman text-base font-bold text-orange-300 mb-2">🔥 Exklusive Streak-Meilensteine</h2>
               ${STREAK_MILESTONES.map(ms => {
                 const ok = state.streak >= ms.reqStreak;
-                return `<div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
+                return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
                   <div><div class="font-bold text-sm">${ms.icon} ${ms.title}</div><div class="text-[11px] text-slate-400">Streak: ${state.streak}/${ms.reqStreak} Tage</div></div>
-                  ${ok ? `<button onclick="claimStreak('${ms.id}')" class="px-3 py-1.5 rounded-xl bg-orange-500 text-slate-950 font-black text-xs">Einlösen</button>` : `<span class="text-xs text-slate-500">🔒</span>`}
+                  ${ok ? `<button onclick="claimStreak('${ms.id}')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">Einlösen</button>` : `<span class="text-xs text-slate-500">🔒</span>`}
                 </div>`;
               }).join('')}
             </div>
 
-            <div class="gold-border-card rounded-3xl p-4">
-              <h2 class="font-roman text-base font-black text-amber-400 mb-1">🎟️ Familien-Gutscheine (Denare)</h2>
+            <div class="card-roman-frame p-4">
+              <h2 class="font-roman text-base font-bold text-[#e6c36a] mb-1">🎟️ Familien-Gutscheine (Denare)</h2>
               <p class="text-[11px] text-rose-300 mb-3">🚫 Ranzen-Packen ist exklusiv dem 7-Tage-Streak vorbehalten.</p>
               ${state.vouchers.map(v => `
-                <div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 mb-2">
+                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2">
                   <div class="font-bold text-sm">${v.icon} ${v.title}</div>
                   <div class="text-[11px] text-slate-400 mb-2">${v.desc}</div>
-                  <button onclick="buyVoucher('${v.id}')" ${state.denare < v.costDenare ? 'disabled' : ''} class="w-full py-2 rounded-xl font-black text-xs ${state.denare >= v.costDenare ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}">${v.costDenare} 🪙 einlösen</button>
+                  <button onclick="buyVoucher('${v.id}')" ${state.denare < v.costDenare ? 'disabled' : ''} class="w-full py-2 rounded-lg font-bold text-xs ${state.denare >= v.costDenare ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}">${v.costDenare} 🪙 einlösen</button>
                 </div>`).join('')}
             </div>
           ` : `
-            <div class="card-surface rounded-3xl p-4 text-xs text-slate-300">
-              <strong class="text-amber-400">Klassen-Modus aktiv:</strong> Sammle Denare und schalte alle Upgrades und Skins für Spiele 1–4 frei!
+            <div class="card-surface rounded-2xl p-4 text-xs text-slate-300">
+              <strong class="text-[#e6c36a]">Klassen-Modus aktiv:</strong> Sammle Denare und schalte alle Upgrades und Skins für Spiele 1–4 frei!
             </div>
           `}
 
-          <div class="gold-border-card rounded-3xl p-4">
-            <h2 class="font-roman text-base font-black text-amber-400 mb-3">🎮 Upgrades &amp; Skins (Spiele 1–4)</h2>
+          <div class="card-roman-frame p-4">
+            <h2 class="font-roman text-base font-bold text-[#e6c36a] mb-3">🎮 Upgrades &amp; Skins (Spiele 1–4)</h2>
             ${ARCADE_UPGRADES.map(u => {
               const owned = state.arcadeUpgrades.includes(u.id);
-              return `<div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
+              return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="text-[10px] font-bold text-amber-300 uppercase">${u.gameLabel}</div>
+                  <div class="text-[10px] font-bold text-[#e6c36a] uppercase">${u.gameLabel}</div>
                   <div class="font-bold text-sm">${u.icon} ${u.name}</div>
                   <div class="text-[11px] text-slate-400">${u.desc}</div>
                 </div>
-                ${owned ? '<span class="text-xs font-bold text-emerald-400 shrink-0">Aktiv ✓</span>' : `<button onclick="buyUpgrade('${u.id}')" ${state.denare < u.price ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl font-black text-xs shrink-0 ${state.denare >= u.price ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">${u.price} 🪙</button>`}
+                ${owned ? '<span class="text-xs font-bold text-emerald-400 shrink-0">Aktiv ✓</span>' : `<button onclick="buyUpgrade('${u.id}')" ${state.denare < u.price ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg font-bold text-xs shrink-0 ${state.denare >= u.price ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">${u.price} 🪙</button>`}
               </div>`;
             }).join('')}
-            <div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 flex items-center justify-between gap-2 mt-3">
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 flex items-center justify-between gap-2 mt-3">
               <div><div class="font-bold text-sm">❄️ Streak-Retter (${state.streakFreeze}x)</div><div class="text-[11px] text-slate-400">Schützt deinen Streak 1 Tag lang</div></div>
-              <button onclick="if(state.denare>=350){state.denare-=350;state.streakFreeze++;saveState();renderShop();}" class="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs">350 🪙</button>
+              <button onclick="if(state.denare>=350){state.denare-=350;state.streakFreeze++;saveState();renderShop();}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">350 🪙</button>
             </div>
           </div>
         </div>`;
@@ -1254,35 +1329,35 @@
       const ms = STREAK_MILESTONES.find(x => x.id === id);
       if (!ms || state.streak < ms.reqStreak) return;
       state.claimedStreakMilestones.push(id); saveState(); launchConfetti();
-      openModal(`<div class="text-center"><div class="text-4xl mb-2">${ms.icon}</div><h3 class="font-roman text-xl font-black text-amber-400">${ms.title}</h3><p class="text-xs text-slate-300 my-3">Zeige diesen Bildschirm Mama oder Papa zum Einlösen!</p><button onclick="closeModal(); renderShop();" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">OK</button></div>`);
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">${ms.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${ms.title}</h3><p class="text-xs text-slate-300 my-3">Zeige diesen Bildschirm Mama oder Papa zum Einlösen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`);
     }
 
     function buyVoucher(id) {
       const v = state.vouchers.find(x => x.id === id);
       if (!v || state.denare < v.costDenare) return;
       state.denare -= v.costDenare; saveState(); launchConfetti();
-      openModal(`<div class="text-center"><div class="text-4xl mb-2">${v.icon}</div><h3 class="font-roman text-xl font-black text-amber-400">${v.title}</h3><p class="text-xs text-slate-300 my-3">Code: <b>SPQR-${Math.floor(1000+Math.random()*9000)}</b><br/>🚫 Ranzen-Packen ausgeschlossen!</p><button onclick="closeModal(); renderShop();" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">OK</button></div>`);
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">${v.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${v.title}</h3><p class="text-xs text-slate-300 my-3">Code: <b>SPQR-${Math.floor(1000+Math.random()*9000)}</b><br/>🚫 Ranzen-Packen ausgeschlossen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`);
     }
 
     function openRankOverviewModal() {
       openModal(`
-        <h3 class="font-roman text-xl font-black text-amber-400 mb-1">⚡ XP &amp; Rang-Meilensteine</h3>
+        <h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">⚡ XP &amp; Rang-Meilensteine</h3>
         <p class="text-xs text-slate-300 mb-3">Du hast aktuell <b>${state.xp.toLocaleString('de-DE')} XP</b>. Ränge sind auf mehrere Monate ausgelegt.</p>
         <div class="space-y-2 mb-4">
           ${XP_RANKS.map(r => {
             const reached = state.xp >= r.minXp;
-            return `<div class="p-2.5 rounded-2xl border ${reached ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900/50 border-slate-700'} flex items-center justify-between gap-2">
-              <div><div class="font-bold text-xs ${reached ? 'text-amber-300' : 'text-slate-300'}">${r.icon} ${r.name}</div><div class="text-[10px] text-slate-400">${r.desc}</div></div>
-              <span class="text-[11px] font-black ${reached ? 'text-emerald-400' : 'text-slate-400'}">${r.minXp.toLocaleString('de-DE')} XP</span>
+            return `<div class="p-2.5 rounded-xl border ${reached ? 'bg-amber-500/15 border-[#e6c36a]/50' : 'bg-slate-900/50 border-slate-700'} flex items-center justify-between gap-2">
+              <div><div class="font-bold text-xs ${reached ? 'text-[#e6c36a]' : 'text-slate-300'}">${r.icon} ${r.name}</div><div class="text-[10px] text-slate-400">${r.desc}</div></div>
+              <span class="text-[11px] font-bold ${reached ? 'text-emerald-400' : 'text-slate-400'}">${r.minXp.toLocaleString('de-DE')} XP</span>
             </div>`;
           }).join('')}
         </div>
-        <button onclick="closeModal()" class="btn-3d w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">Schließen</button>
+        <button onclick="closeModal()" class="btn-roman-cta">Schließen</button>
       `);
     }
 
     /*************************************************************************
-     * 6. ELTERN-MENÜ (PIN: 2026) – FAMILIEN-MODUS, STREAK-KULANZ & BACKUP
+     * 6. ELTERN-MENÜ (PIN: 2026)
      *************************************************************************/
     let parentUnlocked = false;
 
@@ -1290,45 +1365,45 @@
       const c = document.getElementById('app-content');
       if (!parentUnlocked) {
         c.innerHTML = `
-          <div class="gold-border-card rounded-3xl p-6 text-center animate-pop mt-4">
+          <div class="card-roman-frame p-6 text-center animate-pop mt-4">
             <div class="text-4xl mb-2">🛡️</div>
-            <h2 class="font-roman text-xl font-black text-amber-400 mb-1">Eltern-Bereich</h2>
+            <h2 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">Eltern-Bereich</h2>
             <p class="text-xs text-slate-400 mb-4">PIN eingeben (Standard: <b>2026</b>)</p>
-            <input id="parent-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-40 text-center text-2xl font-black p-3 rounded-2xl border-2 border-slate-600 bg-slate-900 mb-4 text-white" onkeydown="if(event.key==='Enter') checkParentPin()" />
-            <button onclick="checkParentPin()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Entsperren</button>
+            <input id="parent-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-40 text-center text-2xl font-bold p-3 rounded-xl border-2 border-slate-600 bg-slate-900 mb-4 text-white" onkeydown="if(event.key==='Enter') checkParentPin()" />
+            <button onclick="checkParentPin()" class="btn-roman-cta">🔓 Entsperren</button>
           </div>`;
         return;
       }
 
       c.innerHTML = `
-        <div class="space-y-4 animate-pop">
-          <div class="gold-border-card rounded-3xl p-4 flex items-center justify-between">
-            <div><h2 class="font-roman text-lg font-black text-amber-400">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Familien-Modus, Streak-Kulanz & Backup</p></div>
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="card-roman-frame p-4 flex items-center justify-between">
+            <div><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Familien-Modus, Streak-Kulanz &amp; Backup</p></div>
             <button onclick="parentUnlocked=false; renderParents();" class="px-3 py-1.5 rounded-xl border border-slate-600 text-xs font-bold">Sperren</button>
           </div>
 
-          <div class="card-surface rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div>
+              <div class="font-bold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div>
               <div class="text-[11px] text-slate-400">${state.familyModeEnabled ? 'Aktiv (Ranzen, Roblox & Co. sichtbar)' : 'Aus (Klassen-Modus für Mitschüler)'}</div>
             </div>
-            <button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-black text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">
+            <button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">
               ${state.familyModeEnabled ? 'AN' : 'AUS'}
             </button>
           </div>
 
-          <div class="card-surface rounded-3xl p-4">
-            <div class="font-extrabold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div>
+          <div class="card-surface rounded-2xl p-4">
+            <div class="font-bold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div>
             <div class="flex gap-2 mt-2">
               <input id="streak-restore-val" type="number" min="0" value="${state.streak || 11}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
-              <button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">Speichern</button>
+              <button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button>
             </div>
           </div>
 
-          <div class="card-surface rounded-3xl p-4">
+          <div class="card-surface rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <div class="font-extrabold text-sm text-white">🎮 Wochenspiel-Steuerung</div>
-              <button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">Heute öffnen</button>
+              <div class="font-bold text-sm text-white">🎮 Wochenspiel-Steuerung</div>
+              <button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Heute öffnen</button>
             </div>
             <div class="grid grid-cols-5 gap-1.5">
               <button onclick="state.manualGameWeek=null; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${!state.manualGameWeek ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-slate-700'}">Auto</button>
@@ -1336,12 +1411,12 @@
             </div>
           </div>
 
-          <div class="card-surface rounded-3xl p-4">
-            <h3 class="font-extrabold text-sm mb-2">💾 Spielstand-Backup</h3>
+          <div class="card-surface rounded-2xl p-4">
+            <h3 class="font-bold text-sm mb-2">💾 Spielstand-Backup</h3>
             <textarea id="backup-json-area" rows="3" class="w-full p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-[10px] font-mono text-slate-300 mb-2">${JSON.stringify(state)}</textarea>
             <div class="flex gap-2">
-              <button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">Kopieren</button>
-              <button onclick="importBackupCode()" class="flex-1 py-2.5 rounded-xl border border-slate-600 font-black text-xs">Importieren</button>
+              <button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Kopieren</button>
+              <button onclick="importBackupCode()" class="flex-1 py-2.5 rounded-xl border border-slate-600 font-bold text-xs">Importieren</button>
             </div>
           </div>
         </div>`;
@@ -1387,21 +1462,21 @@
      *************************************************************************/
     function openProfileCustomizer() {
       openModal(`
-        <h3 class="font-roman text-xl font-black text-amber-400 mb-3">🎨 Dein Arena-Profil</h3>
+        <h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3>
         <div class="mb-4">
           <div class="text-xs font-bold text-slate-400 mb-1">Vorname</div>
           <div class="flex gap-2">
-            <input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
-            <button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">OK</button>
+            <input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" />
+            <button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button>
           </div>
         </div>
         <div class="mb-4">
           <div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div>
           <div class="space-y-2">
-            ${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-2xl border-2 text-left ${state.activeTheme===t.id ? 'border-amber-400 bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-extrabold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}
+            ${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}
           </div>
         </div>
-        <button onclick="closeModal(); switchTab(activeTab);" class="btn-3d w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">Fertig</button>
+        <button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>
       `);
     }
 
@@ -1437,10 +1512,13 @@
       if (isFirstTimeUser) {
         openModal(`
           <div class="text-center">
-            <h2 class="font-roman text-2xl font-black text-amber-400 mb-2">Salve, junger Römer!</h2>
+            <h2 class="font-roman text-2xl font-bold text-[#e6c36a] mb-2">Salve, junger Römer!</h2>
             <p class="text-xs text-slate-300 mb-4">Verrate deinen Vornamen, um deine Latein-Arena zu starten:</p>
-            <input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-2xl border-2 border-amber-400 bg-slate-900 text-center text-white font-bold mb-4" />
-            <button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Arena betreten ⚔️</button>
+            <input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-xl border-2 border-[#e6c36a] bg-slate-900 text-center text-white font-bold mb-4" />
+            <button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-roman-cta">
+              <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
+              <span>Arena betreten</span>
+            </button>
           </div>`);
       }
     };
