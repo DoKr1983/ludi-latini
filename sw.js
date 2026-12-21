@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ludi-latini-v1';
+const CACHE_NAME = 'ludi-latini-v2';
 const ASSETS = [
   './',
   './index.html',
