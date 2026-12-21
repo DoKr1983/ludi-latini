@@ -50,7 +50,7 @@
       background-color: var(--bg-main);
       background-image:
         radial-gradient(ellipse at 50% 0%, rgba(212,166,70,0.10) 0%, transparent 55%),
-        url('./assets/bg-marble-dark.png'),
+        url('./assets/bg-marble-dark.webp'),
         linear-gradient(135deg, var(--bg-main) 0%, var(--bg-card) 50%, var(--bg-main) 100%);
       background-size: cover;
       background-position: center top;
@@ -89,7 +89,7 @@
     }
 
     .mentor-niche-wrap {
-      background: url('./assets/card-mentor-marcus.png') no-repeat center center;
+      background: url('./assets/card-mentor-marcus.webp') no-repeat center center;
       background-size: 100% 100%; /* oder 'cover', falls das Bild beschnitten werden darf */
       width: 100%;
       min-height: 220px;
@@ -146,7 +146,7 @@
     }
 
     .training-banner-asset {
-      background: url('./assets/banner-heutiges-training.png') no-repeat center center;
+      background: url('./assets/banner-heutiges-training.webp') no-repeat center center;
       background-size: 100% 100%;
       min-width: 240px;
       height: 52px;
@@ -169,7 +169,7 @@
       position: relative;
       width: 152px;
       height: 152px;
-      background: url('./assets/laurel-progress-wreath.png') no-repeat center center;
+      background: url('./assets/laurel-progress-wreath.webp') no-repeat center center;
       background-size: contain;
       display: flex;
       align-items: center;
@@ -178,7 +178,7 @@
     }
 
     .btn-arena-asset {
-      background: url('./assets/button-arena-starten.png') no-repeat center center;
+      background: url('./assets/button-arena-starten.webp') no-repeat center center;
       background-size: 100% 100%;
       min-height: 68px;
       border: none;
@@ -846,7 +846,7 @@
         fb.innerHTML = `
           <div class="rounded-3xl p-4 border-2 animate-pop bg-emerald-500/15 border-emerald-500 text-emerald-100">
             <div class="flex items-center gap-3 mb-2">
-              <img src="./assets/marcus-enc.png" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
+              <img src="./assets/marcus-enc.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
               <div class="font-black text-base">🎉 Richtig erkannt! (${grpObj.label})</div>
             </div>
             <p class="text-xs opacity-90 mb-3">${state.verbMastery[t.verb.inf] >= 2 ? 'Super! Ab sofort kennst du dieses Verb ohne Hilfe.' : `Stark! Noch ${2 - state.verbMastery[t.verb.inf]}× richtig, dann entfällt die Hilfe.`}</p>
@@ -857,7 +857,7 @@
         fb.innerHTML = `
           <div class="rounded-3xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100">
             <div class="flex items-center gap-3 mb-2">
-              <img src="./assets/marcus-tip.png" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
+              <img src="./assets/marcus-tip.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
               <div class="font-black text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div>
             </div>
             <p class="text-xs opacity-90 mb-3">${grpObj.clue}</p>
@@ -910,7 +910,7 @@
       saveState();
       const fb = document.getElementById('feedback-area');
       fb.classList.remove('hidden');
-      const marcusImg = ok ? './assets/marcus-enc.png' : './assets/marcus-tip.png';
+      const marcusImg = ok ? './assets/marcus-enc.webp' : './assets/marcus-tip.webp';
       fb.innerHTML = `
         <div class="rounded-3xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
           <div class="flex items-center gap-3 mb-2">
@@ -959,7 +959,7 @@
       launchConfetti();
       document.getElementById('app-content').innerHTML = `
         <div class="gold-border-card rounded-3xl p-6 text-center animate-pop mt-4">
-          <img src="./assets/marcus-cheer.png" alt="Marcus jubelt" class="w-24 h-24 mx-auto mb-2 object-contain" onerror="this.outerHTML='<div class=text-5xl mb-2>🏆</div>'" />
+          <img src="./assets/marcus-cheer.webp" alt="Marcus jubelt" class="w-24 h-24 mx-auto mb-2 object-contain" onerror="this.outerHTML='<div class=text-5xl mb-2>🏆</div>'" />
           <h2 class="font-roman text-2xl font-black text-amber-400">Victoria, ${state.userName}!</h2>
           <p class="text-sm text-slate-300 mt-1 mb-3">Trefferquote: <b>${acc}%</b> • +${bonus} Denare • Streak: ${state.streak} 🔥</p>
           <div class="p-3 rounded-2xl text-xs font-bold mb-5 ${state.dailyStats.arcadeUnlocked ? 'bg-emerald-500/15 border border-emerald-400/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-400/40 text-amber-200'}">
@@ -1009,7 +1009,7 @@
           <div class="mentor-section-full">
             <div class="mentor-niche-wrap">
               <div class="w-28 h-32 sm:w-32 sm:h-36 shrink-0 flex items-end justify-center overflow-visible">
-                <img src="./assets/marcus-wave.png" alt="Mentor Marcus" class="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
+                <img src="./assets/marcus-wave.webp" alt="Mentor Marcus" class="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
               </div>
               <div class="marcus-speech-bubble">
                 <p class="text-[11.5px] sm:text-xs leading-snug font-semibold text-slate-900">
