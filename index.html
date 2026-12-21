@@ -82,28 +82,30 @@
 
     /* === NEUE GRAFIK-ASSETS === */
     .mentor-section-full {
-      margin-left: -14px;
-      margin-right: -14px;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-top: -14px; /* optional: rückt bündig an die obere Leiste heran */
     }
 
     .mentor-niche-wrap {
       background: url('./assets/card-mentor-marcus.png') no-repeat center center;
-      background-size: cover;
-      width: 110%;
-      min-height: 210px;
-      padding: 58px 56px 14px 52px;
+      background-size: 100% 100%; /* oder 'cover', falls das Bild beschnitten werden darf */
+      width: 100%;
+      min-height: 220px;
+      padding: 58px 46px 14px 44px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
-      position: center;
+      position: relative;
     }
 
     @media (max-width: 420px) {
       .mentor-niche-wrap {
-        min-height: 190px;
-        padding: 52px 44px 12px 40px;
+        min-height: 195px;
+        padding: 52px 34px 12px 32px;
         gap: 8px;
       }
     }
