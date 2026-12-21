@@ -98,7 +98,7 @@
       outline: 1px solid rgba(230, 195, 106, 0.55);
       outline-offset: 4px;
       box-shadow:
-        inset 0 0 0 4px rgba(10, 20, 38, 0.25),
+        inset 0 0 0 4px transparent,
         inset 0 0 0 5px rgba(230, 195, 106, 0.55),
         0 12px 28px rgba(0, 0, 0, 0.45);
       margin-left: 4px;
@@ -173,11 +173,11 @@
     }
 
     .mentor-niche-wrap {
-      background: url('./assets/card-mentor-marcus.webp') no-repeat center center;
+      background: url('./assets/card-mentor-marcus.webp') no-repeat center bottom;
       background-size: cover;
       width: 100%;
       min-height: 210px;
-      padding: 58px 56px 14px 52px;
+      padding: 58px 56px 0px 52px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -189,7 +189,7 @@
     @media (max-width: 420px) {
       .mentor-niche-wrap {
         min-height: 190px;
-        padding: 52px 44px 12px 40px;
+        padding: 52px 44px 0px 40px;
         gap: 8px;
       }
     }
@@ -202,7 +202,7 @@
       border-radius: 16px;
       padding: 10px 12px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      margin-bottom: 24px;
+      margin-bottom: 36px;
       flex: 1;
       min-width: 0;
     }
@@ -290,6 +290,19 @@
       transition: stroke-dashoffset 0.5s ease;
       filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6));
     }
+
+    /* === FOOTER KOMPLETT GOLD === */
+    #bottom-nav .nav-btn {
+      color: var(--gold);
+    }
+    #bottom-nav .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body class="flex flex-col pb-24">
@@ -332,20 +345,20 @@
   <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 card-surface border-t border-b-0 border-l-0 border-r-0 px-2 py-2">
     <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
       <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-[#e6c36a] bg-amber-500/15 border border-[#e6c36a]/40">
-        <span class="text-base mb-0.5">🏛️</span><span>Arena</span>
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 3l9 5H3l9-5z"/></svg><span>Arena</span>
       </button>
-      <button onclick="switchTab('arcade')" id="nav-arcade" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75 relative">
-        <span id="nav-arcade-icon" class="text-base mb-0.5">🐎</span><span>Spiele</span>
+      <button onclick="switchTab('arcade')" id="nav-arcade" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75 relative">
+        <svg id="nav-arcade-icon" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01M7 6h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z"/></svg><span>Spiele</span>
         <span id="arcade-badge-dot" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-emerald-400"></span>
       </button>
-      <button onclick="switchTab('missions')" id="nav-missions" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75">
-        <span class="text-base mb-0.5">🎯</span><span>Missionen</span>
+      <button onclick="switchTab('missions')" id="nav-missions" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>Missionen</span>
       </button>
-      <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75">
-        <span class="text-base mb-0.5">🏆</span><span>Schatz</span>
+      <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 5h12v5a6 6 0 0 1-12 0V5zm6 11v4m-4 0h8"/></svg><span>Schatz</span>
       </button>
-      <button onclick="switchTab('parents')" id="nav-parents" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75">
-        <span class="text-base mb-0.5">🛡️</span><span>Eltern</span>
+      <button onclick="switchTab('parents')" id="nav-parents" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/></svg><span>Eltern</span>
       </button>
     </div>
   </nav>
@@ -687,7 +700,7 @@
       const r = getRankForXp(state.xp);
       document.getElementById('header-title-badge').innerHTML = `<span>${r.current.icon} ${r.current.name}</span> <span class="opacity-60">✎</span>`;
       const rot = getCurrentGameRotationInfo();
-      document.getElementById('nav-arcade-icon').textContent = rot.game.icon;
+      // Gold-SVG im Footer beibehalten (nicht mit buntem Emoji überschreiben)
       const dot = document.getElementById('arcade-badge-dot');
       if (state.dailyStats.arcadeUnlocked) dot.classList.remove('hidden'); else dot.classList.add('hidden');
       applyTheme();
@@ -1070,7 +1083,7 @@
           <div class="mentor-section-full">
             <div class="mentor-niche-wrap theme-tinted-asset">
               <div class="w-28 h-32 sm:w-32 sm:h-36 shrink-0 flex items-end justify-center overflow-visible">
-                <img src="./assets/marcus-wave.webp" alt="Mentor Marcus" class="w-full h-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
+                <img src="./assets/marcus-wave.webp" alt="Mentor Marcus" class="w-full h-full object-contain object-bottom block drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
               </div>
               <div class="marcus-speech-bubble">
                 <p class="text-[11.5px] sm:text-xs leading-snug font-semibold text-slate-900">
