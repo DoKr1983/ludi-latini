@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Ludi Latini – Latein-Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Standard: Dark Schiefer / Blau (Niklas' Favorit) */
+      --bg-main: #0b1320;
+      --bg-card: #132035;
+      --bg-card-soft: #1a2b46;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #d4a646;
+      --accent-primary: #d4a646;
+      --accent-glow: rgba(212, 166, 70, 0.25);
+    }
+
+    body.theme-purpur {
+      /* Option 2: Dark Purpur */
+      --bg-main: #160c1f;
+      --bg-card: #241333;
+      --bg-card-soft: #321b47;
+      --text-main: #faf5ff;
+      --text-muted: #c084fc;
+      --border-color: #d4a646;
+      --accent-primary: #e2b857;
+      --accent-glow: rgba(192, 132, 252, 0.22);
+    }
+
+    body.theme-torchlight {
+      /* Option 3: Obsidian & Torchlight Graphit */
+      --bg-main: #111315;
+      --bg-card: #1c2024;
+      --bg-card-soft: #262b30;
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border-color: #e0a64b;
+      --accent-primary: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(circle at top, var(--bg-card-soft), var(--bg-main) 65%);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-roman { font-family: 'Cinzel', serif; }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1.5px solid rgba(212, 166, 70, 0.45);
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    .gold-border-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65), inset 0 0 18px var(--accent-glow);
+    }
+
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+
+    #confetti-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 100;
+    }
+
+    .arcade-canvas {
+      touch-action: none; display: block; width: 100%; border-radius: 1.25rem;
+    }
+
+    .meander-strip {
+      height: 10px;
+      background-image: repeating-linear-gradient(90deg, rgba(212,166,70,0.8) 0 10px, transparent 10px 14px);
+      border-radius: 999px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="flex flex-col pb-24">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP STATUS BAR -->
+  <header class="sticky top-0 z-30 card-surface border-b border-t-0 border-l-0 border-r-0 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <button onclick="openProfileCustomizer()" class="flex items-center gap-2 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/90 text-slate-950 flex items-center justify-center font-roman font-black text-xs shadow-sm group-active:scale-95 transition border border-amber-300">
+          SPQR
+        </div>
+        <div>
+          <h1 id="header-app-title" class="font-roman font-bold text-sm leading-tight tracking-wide text-amber-400">Ludi Latini</h1>
+          <p id="header-title-badge" class="text-[11px] font-bold text-slate-300 flex items-center gap-1">
+            <span>Tiro (Rekrut)</span>
+            <span class="opacity-60">✎</span>
+          </p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/40 text-orange-300 font-extrabold text-xs" title="Tages-Streak">
+          <span>🔥</span><span id="stat-streak">0</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-extrabold text-xs" title="Denare">
+          <span>🪙</span><span id="stat-denare">0</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/40 text-indigo-300 font-extrabold text-xs" title="XP">
+          <span>⚡</span><span id="stat-xp">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="app-content" class="flex-1 max-w-lg w-full mx-auto px-4 pt-4"></main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 card-surface border-t border-b-0 border-l-0 border-r-0 px-2 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-amber-400 bg-amber-500/15 border border-amber-500/40">
+        <span class="text-base mb-0.5">🏛️</span><span>Arena</span>
+      </button>
+      <button onclick="switchTab('arcade')" id="nav-arcade" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75 relative">
+        <span id="nav-arcade-icon" class="text-base mb-0.5">🏺</span><span>Spiele</span>
+        <span id="arcade-badge-dot" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-emerald-400"></span>
+      </button>
+      <button onclick="switchTab('missions')" id="nav-missions" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75">
+        <span class="text-base mb-0.5">🎯</span><span>Missionen</span>
+      </button>
+      <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75">
+        <span class="text-base mb-0.5">🏆</span><span>Schatz</span>
+      </button>
+      <button onclick="switchTab('parents')" id="nav-parents" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium opacity-75">
+        <span class="text-base mb-0.5">🛡️</span><span>Eltern</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="modal-box" class="gold-border-card rounded-3xl max-w-md w-full p-6 animate-pop relative max-h-[90vh] overflow-y-auto text-slate-100"></div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. LEHRPLAN-DATENBANK: PONTES SALVE! BIS LEKTION 3 + PRONOMEN
+     *************************************************************************/
+    const VOCABULARY_DB = [
+      // SALVE! (Lektion 0)
+      { id: 's_salve', lesson: 0, la: 'salve', displayLa: 'Salvē!', de: 'Sei gegrüßt!', altDe: ['hallo', 'guten tag'] },
+      { id: 's_pater', lesson: 0, la: 'pater', displayLa: 'pater, patrem m.', de: 'Vater', altDe: ['der vater'] },
+      { id: 's_mater', lesson: 0, la: 'mater', displayLa: 'māter, mātrem f.', de: 'Mutter', altDe: ['die mutter'] },
+      { id: 's_filius', lesson: 0, la: 'filius', displayLa: 'fīlius m.', de: 'Sohn', altDe: ['der sohn'] },
+      { id: 's_filia', lesson: 0, la: 'filia', displayLa: 'fīlia f.', de: 'Tochter', altDe: ['die tochter'] },
+      { id: 's_avus', lesson: 0, la: 'avus', displayLa: 'avus m.', de: 'Großvater', altDe: ['opa', 'der großvater'] },
+      { id: 's_servus', lesson: 0, la: 'servus', displayLa: 'servus m.', de: 'Sklave', altDe: ['der sklave'] },
+      { id: 's_serva', lesson: 0, la: 'serva', displayLa: 'serva f.', de: 'Sklavin', altDe: ['die sklavin'] },
+      { id: 's_catella', lesson: 0, la: 'catella', displayLa: 'catella f.', de: 'Hündchen', altDe: ['kleiner hund', 'hündin'] },
+      { id: 's_hic', lesson: 0, la: 'hic', displayLa: 'hīc (Adv.)', de: 'hier', altDe: [] },
+      { id: 's_est', lesson: 0, la: 'est', displayLa: 'est', de: 'er/sie/es ist; es gibt', altDe: ['ist', 'er ist', 'sie ist', 'es ist', 'es gibt'] },
+      { id: 's_dominus', lesson: 0, la: 'dominus', displayLa: 'dominus m.', de: 'Herr, Hausherr', altDe: ['herr', 'hausherr'] },
+      { id: 's_clamare', lesson: 0, la: 'clamare', displayLa: 'clāmāre (clāmat)', de: 'rufen', altDe: ['schreien', 'er ruft'] },
+      { id: 's_venire', lesson: 0, la: 'venire', displayLa: 'venīre (venit)', de: 'kommen', altDe: ['er kommt'] },
+      { id: 's_domina', lesson: 0, la: 'domina', displayLa: 'domina f.', de: 'Herrin', altDe: ['hausherrin'] },
+      { id: 's_laborare', lesson: 0, la: 'laborare', displayLa: 'labōrāre (labōrat)', de: 'arbeiten', altDe: ['er arbeitet'] },
+      { id: 's_ludere', lesson: 0, la: 'ludere', displayLa: 'lūdere (lūdit)', de: 'spielen', altDe: ['er spielt'] },
+      { id: 's_cantare', lesson: 0, la: 'cantare', displayLa: 'cantāre (cantat)', de: 'singen', altDe: ['er singt'] },
+      { id: 's_et', lesson: 0, la: 'et', displayLa: 'et (Konj.)', de: 'und', altDe: ['auch'] },
+      { id: 's_gaudere', lesson: 0, la: 'gaudere', displayLa: 'gaudēre (gaudet)', de: 'sich freuen', altDe: ['freuen'] },
+      { id: 's_currere', lesson: 0, la: 'currere', displayLa: 'currere (currit)', de: 'laufen', altDe: ['rennen'] },
+
+      // LEKTION 1
+      { id: 'l1_nam', lesson: 1, la: 'nam', displayLa: 'nam (Konj.)', de: 'denn', altDe: [] },
+      { id: 'l1_hodie', lesson: 1, la: 'hodie', displayLa: 'hodiē (Adv.)', de: 'heute', altDe: [] },
+      { id: 'l1_familia', lesson: 1, la: 'familia', displayLa: 'familia, familiam f.', de: 'Hausgemeinschaft, Familie', altDe: ['hausgemeinschaft', 'familie'] },
+      { id: 'l1_exspectare', lesson: 1, la: 'exspectare', displayLa: 'exspectāre (exspectat)', de: 'erwarten', altDe: ['warten auf'] },
+      { id: 'l1_subito', lesson: 1, la: 'subito', displayLa: 'subitō (Adv.)', de: 'plötzlich', altDe: [] },
+      { id: 'l1_clamor', lesson: 1, la: 'clamor', displayLa: 'clāmor, clāmōrem m.', de: 'Lärm, Krach, Geschrei', altDe: ['lärm', 'krach', 'geschrei'] },
+      { id: 'l1_audire', lesson: 1, la: 'audire', displayLa: 'audīre (audit)', de: 'hören, zuhören', altDe: ['hören', 'zuhören'] },
+      { id: 'l1_rogare', lesson: 1, la: 'rogare', displayLa: 'rogāre (rogat)', de: 'fragen', altDe: ['bitten'] },
+      { id: 'l1_quid', lesson: 1, la: 'quid', displayLa: 'quid?', de: 'was?', altDe: ['was'] },
+      { id: 'l1_quaerere', lesson: 1, la: 'quaerere', displayLa: 'quaerere (quaerit)', de: 'suchen', altDe: ['fragen'] },
+      { id: 'l1_non', lesson: 1, la: 'non', displayLa: 'nōn', de: 'nicht', altDe: [] },
+      { id: 'l1_videre', lesson: 1, la: 'videre', displayLa: 'vidēre (videt)', de: 'sehen', altDe: [] },
+      { id: 'l1_sed', lesson: 1, la: 'sed', displayLa: 'sed (Konj.)', de: 'aber, sondern', altDe: ['aber', 'sondern'] },
+      { id: 'l1_ubi', lesson: 1, la: 'ubi', displayLa: 'ubi?', de: 'wo?', altDe: ['wo'] },
+      { id: 'l1_ecce', lesson: 1, la: 'ecce', displayLa: 'ecce!', de: 'sieh da!, schau!', altDe: ['sieh', 'siehe da', 'sieh da'] },
+      { id: 'l1_intrare', lesson: 1, la: 'intrare', displayLa: 'intrāre (intrat)', de: 'betreten', altDe: ['hineingehen'] },
+      { id: 'l1_tum', lesson: 1, la: 'tum', displayLa: 'tum (Adv.)', de: 'dann, darauf; da', altDe: ['dann', 'darauf', 'da'] },
+      { id: 'l1_ibi', lesson: 1, la: 'ibi', displayLa: 'ibi (Adv.)', de: 'dort', altDe: [] },
+      { id: 'l1_nunc', lesson: 1, la: 'nunc', displayLa: 'nunc (Adv.)', de: 'nun, jetzt', altDe: ['nun', 'jetzt'] },
+      { id: 'l1_etiam', lesson: 1, la: 'etiam', displayLa: 'etiam', de: 'auch', altDe: ['sogar'] },
+      { id: 'l1_ridere', lesson: 1, la: 'ridere', displayLa: 'rīdēre (rīdet)', de: 'lachen', altDe: [] },
+      { id: 'l1_tenere', lesson: 1, la: 'tenere', displayLa: 'tenēre (tenet)', de: 'halten', altDe: ['festhalten'] },
+
+      // LEKTION 2
+      { id: 'l2_amare', lesson: 2, la: 'amare', displayLa: 'amāre, amat', de: 'lieben, mögen', altDe: ['lieben', 'mögen'] },
+      { id: 'l2_soror', lesson: 2, la: 'soror', displayLa: 'soror, sorōrem f.', de: 'Schwester', altDe: [] },
+      { id: 'l2_respondere', lesson: 2, la: 'respondere', displayLa: 'respondēre, respondet', de: 'antworten', altDe: [] },
+      { id: 'l2_iterum', lesson: 2, la: 'iterum', displayLa: 'iterum (Adv.)', de: 'wieder', altDe: ['erneut'] },
+      { id: 'l2_conspicere', lesson: 2, la: 'conspicere', displayLa: 'cōnspicere, cōnspicit', de: 'erblicken, sehen', altDe: ['erblicken', 'sehen'] },
+      { id: 'l2_fugere', lesson: 2, la: 'fugere', displayLa: 'fugere, fugit', de: 'fliehen, meiden', altDe: ['fliehen', 'meiden'] },
+      { id: 'l2_capere', lesson: 2, la: 'capere', displayLa: 'capere, capit', de: 'fangen, ergreifen', altDe: ['fangen', 'ergreifen', 'nehmen'] },
+      { id: 'l2_puer', lesson: 2, la: 'puer', displayLa: 'puer, puerum m.', de: 'Kind, Junge', altDe: ['kind', 'junge'] },
+      { id: 'l2_puella', lesson: 2, la: 'puella', displayLa: 'puella, puellam f.', de: 'Mädchen', altDe: [] },
+      { id: 'l2_frater', lesson: 2, la: 'frater', displayLa: 'frāter, frātrem m.', de: 'Bruder', altDe: [] },
+      { id: 'l2_itaque', lesson: 2, la: 'itaque', displayLa: 'itaque (Adv.)', de: 'deshalb', altDe: ['daher'] },
+      { id: 'l2_sunt', lesson: 2, la: 'sunt', displayLa: 'sunt', de: 'sie sind', altDe: ['es gibt'] },
+      { id: 'l2_culina', lesson: 2, la: 'culina', displayLa: 'culīna, culīnam f.', de: 'Küche', altDe: [] },
+      { id: 'l2_debere', lesson: 2, la: 'debere', displayLa: 'dēbēre, dēbet', de: 'müssen', altDe: ['schulden'] },
+      { id: 'l2_non_debere', lesson: 2, la: 'non debere', displayLa: 'nōn dēbēre', de: 'nicht dürfen', altDe: ['nicht müssen'] },
+      { id: 'l2_cupere', lesson: 2, la: 'cupere', displayLa: 'cupere, cupit', de: 'wollen, wünschen, mögen', altDe: ['wollen', 'wünschen', 'mögen'] },
+      { id: 'l2_adhuc', lesson: 2, la: 'adhuc', displayLa: 'adhūc (Adv.)', de: 'bis jetzt, noch', altDe: ['noch', 'bis jetzt'] },
+      { id: 'l2_liberi', lesson: 2, la: 'liberi', displayLa: 'līberī, līberōs m. Pl.', de: 'Kinder', altDe: [] },
+      { id: 'l2_vir', lesson: 2, la: 'vir', displayLa: 'vir, virum m.', de: 'Mann', altDe: ['ehemann'] },
+      { id: 'l2_atrium', lesson: 2, la: 'atrium', displayLa: 'ātrium, ātrium n.', de: 'Atrium (Empfangshalle)', altDe: ['atrium'] },
+      { id: 'l2_otium', lesson: 2, la: 'otium', displayLa: 'ōtium, ōtium n.', de: 'Ruhe, Freizeit', altDe: ['ruhe', 'freizeit'] },
+      { id: 'l2_parentes', lesson: 2, la: 'parentes', displayLa: 'parentēs, parentēs m. Pl.', de: 'Eltern', altDe: [] },
+      { id: 'l2_peristylium', lesson: 2, la: 'peristylium', displayLa: 'peristȳlium n.', de: 'Peristyl (Säulenhof)', altDe: ['peristyl', 'säulenhof'] },
+      { id: 'l2_officium', lesson: 2, la: 'officium', displayLa: 'officium n.', de: 'Pflicht', altDe: ['aufgabe'] },
+      { id: 'l2_explere', lesson: 2, la: 'explere', displayLa: 'explēre, explet', de: 'erfüllen', altDe: ['ausfüllen'] },
+      { id: 'l2_salvete', lesson: 2, la: 'salvete', displayLa: 'Salvēte!', de: 'Seid gegrüßt!', altDe: ['hallo zusammen'] },
+      { id: 'l2_dicere', lesson: 2, la: 'dicere', displayLa: 'dīcere, dīcit', de: 'sagen', altDe: ['sprechen'] },
+      { id: 'l2_statim', lesson: 2, la: 'statim', displayLa: 'statim (Adv.)', de: 'sofort', altDe: [] },
+      { id: 'l2_incipere', lesson: 2, la: 'incipere', displayLa: 'incipere, incipit', de: 'anfangen, beginnen', altDe: ['anfangen', 'beginnen'] },
+      { id: 'l2_cur', lesson: 2, la: 'cur', displayLa: 'cūr?', de: 'warum?', altDe: ['warum'] },
+      { id: 'l2_semper', lesson: 2, la: 'semper', displayLa: 'semper (Adv.)', de: 'immer', altDe: [] },
+      { id: 'l2_labor', lesson: 2, la: 'labor', displayLa: 'labor, labōrem m.', de: 'Mühe, Arbeit', altDe: ['mühe', 'arbeit', 'anstrengung'] },
+      { id: 'l2_placere', lesson: 2, la: 'placere', displayLa: 'placēre, placet', de: 'gefallen, Spaß machen', altDe: ['gefallen', 'spaß machen'] },
+      { id: 'l2_pergere', lesson: 2, la: 'pergere', displayLa: 'pergere, pergit', de: 'etw. weiter tun, fortsetzen', altDe: ['fortsetzen', 'weitermachen'] },
+
+      // LEKTION 3
+      { id: 'l3_equus', lesson: 3, la: 'equus', displayLa: 'equus, equum m.', de: 'Pferd', altDe: [] },
+      { id: 'l3_ego', lesson: 3, la: 'ego', displayLa: 'ego / mē; tū / tē; nōs; vōs', de: 'ich / mich; du / dich; wir / uns; ihr / euch', altDe: ['ich', 'mich', 'du', 'dich', 'wir', 'uns', 'ihr', 'euch'] },
+      { id: 'l3_lepus', lesson: 3, la: 'lepus', displayLa: 'lepus, leporem m.', de: 'Hase', altDe: [] },
+      { id: 'l3_canis', lesson: 3, la: 'canis', displayLa: 'canis, canem m.', de: 'Hund', altDe: [] },
+      { id: 'l3_delectare', lesson: 3, la: 'delectare', displayLa: 'dēlectāre, dēlectō', de: 'erfreuen', altDe: ['freude machen'] },
+      { id: 'l3_bos', lesson: 3, la: 'bos', displayLa: 'bōs, bovem m.', de: 'Rind, Ochse', altDe: ['rind', 'ochse'] },
+      { id: 'l3_alere', lesson: 3, la: 'alere', displayLa: 'alere, alō', de: 'nähren, ernähren', altDe: ['nähren', 'ernähren'] },
+      { id: 'l3_paulopost', lesson: 3, la: 'paulo post', displayLa: 'paulō post', de: 'ein wenig später', altDe: ['wenig später', 'bald darauf'] },
+      { id: 'l3_villa', lesson: 3, la: 'villa', displayLa: 'vīlla, vīllam f.', de: 'Landhaus, Landgut', altDe: ['landhaus', 'landgut', 'villa'] },
+      { id: 'l3_salutare', lesson: 3, la: 'salutare', displayLa: 'salūtāre, salūtō', de: 'grüßen', altDe: ['begrüßen'] },
+      { id: 'l3_iam', lesson: 3, la: 'iam', displayLa: 'iam (Adv.)', de: 'schon, gleich, jetzt', altDe: ['schon', 'gleich', 'jetzt'] },
+      { id: 'l3_eum', lesson: 3, la: 'eum', displayLa: 'eum / eam; eōs / eās', de: 'ihn / sie (Sg.); sie (Pl.)', altDe: ['ihn', 'sie'] },
+      { id: 'l3_uxor', lesson: 3, la: 'uxor', displayLa: 'uxor, uxōrem f.', de: 'Ehefrau', altDe: ['frau', 'gattin'] },
+      { id: 'l3_cena', lesson: 3, la: 'cena', displayLa: 'cēna, cēnam f.', de: 'Mahlzeit', altDe: ['essen', 'hauptmahlzeit'] },
+      { id: 'l3_parare', lesson: 3, la: 'parare', displayLa: 'parāre, parō', de: 'vorbereiten, zubereiten', altDe: ['vorbereiten', 'zubereiten'] },
+      { id: 'l3_adiuvare', lesson: 3, la: 'adiuvare', displayLa: 'adiuvāre, adiuvō', de: 'unterstützen', altDe: ['helfen'] },
+      { id: 'l3_in', lesson: 3, la: 'in', displayLa: 'in (+ Akk.)', de: 'in (... hinein)', altDe: ['in', 'nach'] },
+      { id: 'l3_ire', lesson: 3, la: 'ire', displayLa: 'īre', de: 'gehen', altDe: [] },
+      { id: 'l3_instruere', lesson: 3, la: 'instruere', displayLa: 'īnstruere, īnstruō', de: 'anweisen, unterrichten', altDe: ['anweisen', 'unterrichten'] },
+      { id: 'l3_quo', lesson: 3, la: 'quo', displayLa: 'quō?', de: 'wohin?', altDe: ['wohin'] },
+      { id: 'l3_ad', lesson: 3, la: 'ad', displayLa: 'ad (+ Akk.)', de: 'zu (... hin)', altDe: ['zu', 'nach', 'bei'] }
+    ];
+
+    const CONJUGATION_GROUPS = [
+      { id: 'a', label: 'a-Konjugation', badge: 'bg-blue-600 text-white border-blue-500', soft: 'bg-blue-500/15 text-blue-300 border-blue-500/40', clue: 'Infinitiv auf langes <b>-āre</b> (z.B. rog<b>ā</b>re). 1. Sg.: rogō.' },
+      { id: 'e', label: 'e-Konjugation', badge: 'bg-emerald-600 text-white border-emerald-500', soft: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', clue: 'Infinitiv auf langes <b>-ēre</b> (z.B. vid<b>ē</b>re). Das <b>e</b> bleibt erhalten!' },
+      { id: 'i', label: 'i-Konjugation', badge: 'bg-amber-500 text-slate-950 border-amber-400', soft: 'bg-amber-500/15 text-amber-300 border-amber-500/40', clue: 'Infinitiv auf <b>-īre</b> (z.B. aud<b>ī</b>re). 3. Pl.: audi<b>u</b>nt!' },
+      { id: 'kons', label: 'konsonantische Konj.', badge: 'bg-purple-600 text-white border-purple-500', soft: 'bg-purple-500/15 text-purple-300 border-purple-500/40', clue: 'Infinitiv auf kurzes <b>-ere</b>, 1. Sg. auf <b>-ō</b> (quaerō).' },
+      { id: 'gem', label: 'gemischte Konj.', badge: 'bg-orange-600 text-white border-orange-500', soft: 'bg-orange-500/15 text-orange-300 border-orange-500/40', clue: 'Infinitiv auf kurzes <b>-ere</b>, 1. Sg. auf <b>-iō</b> (cap<b>i</b>ō, cap<b>i</b>unt).' },
+      { id: 'sonder', label: 'Sonderformen (esse / ire)', badge: 'bg-rose-600 text-white border-rose-500', soft: 'bg-rose-500/15 text-rose-300 border-rose-500/40', clue: '<b>esse</b> (sum, es, est...) & <b>īre</b> (eō, īs, it...).' }
+    ];
+
+    const GRAMMAR_VERBS = [
+      { group: 'a', inf: 'rogāre', highlightedInf: 'rog<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'fragen', forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'], deForms: ['ich frage', 'du fragst', 'er/sie/es fragt', 'wir fragen', 'ihr fragt', 'sie fragen'] },
+      { group: 'a', inf: 'clāmāre', highlightedInf: 'clām<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'rufen', forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'], deForms: ['ich rufe', 'du rufst', 'er/sie/es ruft', 'wir rufen', 'ihr ruft', 'sie rufen'] },
+      { group: 'a', inf: 'amāre', highlightedInf: 'am<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'lieben', forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'], deForms: ['ich liebe', 'du liebst', 'er/sie/es liebt', 'wir lieben', 'ihr liebt', 'sie lieben'] },
+      { group: 'a', inf: 'parāre', highlightedInf: 'par<span class="underline text-blue-400 font-black">ā</span>re', meaning: 'vorbereiten', forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'], deForms: ['ich bereite vor', 'du bereitest vor', 'er/sie/es bereitet vor', 'wir bereiten vor', 'ihr bereitet vor', 'sie bereiten vor'] },
+      { group: 'e', inf: 'vidēre', highlightedInf: 'vid<span class="underline text-emerald-400 font-black">ē</span>re', meaning: 'sehen', forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'], deForms: ['ich sehe', 'du siehst', 'er/sie/es sieht', 'wir sehen', 'ihr seht', 'sie sehen'] },
+      { group: 'e', inf: 'tenēre', highlightedInf: 'ten<span class="underline text-emerald-400 font-black">ē</span>re', meaning: 'halten', forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'], deForms: ['ich halte', 'du hältst', 'er/sie/es hält', 'wir halten', 'ihr haltet', 'sie halten'] },
+      { group: 'e', inf: 'dēbēre', highlightedInf: 'dēb<span class="underline text-emerald-400 font-black">ē</span>re', meaning: 'müssen', forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'], deForms: ['ich muss', 'du musst', 'er/sie/es muss', 'wir müssen', 'ihr müsst', 'sie müssen'] },
+      { group: 'i', inf: 'audīre', highlightedInf: 'aud<span class="underline text-amber-400 font-black">ī</span>re', meaning: 'hören', forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'], deForms: ['ich höre', 'du hörst', 'er/sie/es hört', 'wir hören', 'ihr hört', 'sie hören'] },
+      { group: 'i', inf: 'venīre', highlightedInf: 'ven<span class="underline text-amber-400 font-black">ī</span>re', meaning: 'kommen', forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'], deForms: ['ich komme', 'du kommst', 'er/sie/es kommt', 'wir kommen', 'ihr kommt', 'sie kommen'] },
+      { group: 'kons', inf: 'quaerere', highlightedInf: 'quaer<span class="underline text-purple-400 font-black">e</span>re', meaning: 'suchen', forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'], deForms: ['ich suche', 'du suchst', 'er/sie/es sucht', 'wir suchen', 'ihr sucht', 'sie suchen'] },
+      { group: 'kons', inf: 'dīcere', highlightedInf: 'dīc<span class="underline text-purple-400 font-black">e</span>re', meaning: 'sagen', forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'], deForms: ['ich sage', 'du sagst', 'er/sie/es sagt', 'wir sagen', 'ihr sagt', 'sie sagen'] },
+      { group: 'kons', inf: 'alere', highlightedInf: 'al<span class="underline text-purple-400 font-black">e</span>re', meaning: 'nähren', forms: ['alō', 'alis', 'alit', 'alimus', 'alitis', 'alunt'], deForms: ['ich nähre', 'du nährst', 'er/sie/es nährt', 'wir nähren', 'ihr nährt', 'sie nähren'] },
+      { group: 'gem', inf: 'capere', highlightedInf: 'cap<span class="underline text-orange-400 font-black">e</span>re (capiō)', meaning: 'fangen', forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'], deForms: ['ich fange', 'du fängst', 'er/sie/es fängt', 'wir fangen', 'ihr fangt', 'sie fangen'] },
+      { group: 'gem', inf: 'cupere', highlightedInf: 'cup<span class="underline text-orange-400 font-black">e</span>re (cupiō)', meaning: 'wünschen', forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'], deForms: ['ich wünsche', 'du wünschst', 'er/sie/es wünscht', 'wir wünschen', 'ihr wünscht', 'sie wünschen'] },
+      { group: 'sonder', inf: 'esse', highlightedInf: '<span class="text-rose-400 font-black">esse</span>', meaning: 'sein', forms: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], deForms: ['ich bin', 'du bist', 'er/sie/es ist', 'wir sind', 'ihr seid', 'sie sind'] },
+      { group: 'sonder', inf: 'īre', highlightedInf: '<span class="text-rose-400 font-black">īre</span>', meaning: 'gehen', forms: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], deForms: ['ich gehe', 'du gehst', 'er/sie/es geht', 'wir gehen', 'ihr geht', 'sie gehen'] }
+    ];
+
+    const PERSON_LABELS = ['1. Pers. Sg. (ich)', '2. Pers. Sg. (du)', '3. Pers. Sg. (er/sie/es)', '1. Pers. Pl. (wir)', '2. Pers. Pl. (ihr)', '3. Pers. Pl. (sie)'];
+
+    const PRONOUN_TASKS = [
+      { id: 'pr_1', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „ego“ (ich)?', options: ['mē (mich)', 'tē (dich)', 'nōs (uns)', 'eum (ihn)'], correct: 'mē (mich)', explanation: 'ego (ich) → Akkusativ: mē (mich).' },
+      { id: 'pr_2', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „tū“ (du)?', options: ['tē (dich)', 'mē (mich)', 'vōs (euch)', 'eam (sie)'], correct: 'tē (dich)', explanation: 'tū (du) → Akkusativ: tē (dich).' },
+      { id: 'pr_3', badge: 'Arbeitsheft S. 13', question: 'Was bedeutet „Vōs quaerō“?', options: ['Ich suche euch.', 'Ihr sucht mich.', 'Wir suchen dich.', 'Er sucht sie.'], correct: 'Ich suche euch.', explanation: 'quaerō = ich suche, vōs = euch (Akk. Pl.).' },
+      { id: 'pr_4', badge: 'Arbeitsheft S. 13', question: '„Mē dēlectant.“ – Was heißt das auf Deutsch?', options: ['Sie erfreuen mich.', 'Ich erfreue sie.', 'Sie erfreuen uns.', 'Er erfreut dich.'], correct: 'Sie erfreuen mich.', explanation: 'dēlectant = sie erfreuen, mē = mich.' },
+      { id: 'pr_5', badge: 'Objektpronomen', question: 'Wie lautet „sie (Plural feminin)“ im Akkusativ?', options: ['eās', 'eōs', 'eam', 'eum'], correct: 'eās', explanation: '3. Person Akk.: eum (ihn), eam (sie Sg. f.), eōs (sie Pl. m.), eās (sie Pl. f.).' },
+      { id: 'pr_6', badge: 'Formen-Training', inputMode: true, question: 'Schreibe das lateinische Objektpronomen für „uns“:', correct: 'nos', explanation: 'Bei nōs (wir/uns) und vōs (ihr/euch) sind Nom. und Akk. gleich.' }
+    ];
+
+    const HISTORY_QUESTIONS = [
+      { id: 'h_l3_1', lesson: 3, tag: 'Lektion 3 • Villa rustica', question: 'Wer leitete auf einer römischen villa rustica als Gutsverwalter die Sklaven und Arbeiter an?', options: ['Der vilicus', 'Der paedagogus', 'Der praetor', 'Der pater familias in Rom'], correct: 'Der vilicus', explanation: 'Der Gutsverwalter auf dem Landgut hieß vilicus.' },
+      { id: 'h_l3_2', lesson: 3, tag: 'Lektion 3 • Fehler-Detektiv', question: 'Was stimmt NICHT? „In Italien baute man vor allem Kartoffeln, Wein, Oliven, Obst und Gemüse an.“', options: ['Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', 'Oliven wuchsen nur in Germanien.', 'Wein war unbekannt.', 'Gemüse war verboten.'], correct: 'Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', explanation: 'Kartoffeln kamen erst viel später nach Europa. Hauptgetreide war Weizen.' },
+      { id: 'h_l3_6', lesson: 3, tag: 'Lektion 3 • Landwirtschaft', question: 'Wie nannte man besonders große landwirtschaftliche Großbetriebe?', options: ['Latifundien', 'Insulae', 'Tabernae', 'Latrinae'], correct: 'Latifundien', explanation: 'Riesige Großbetriebe hießen Latifundien.' },
+      { id: 'h_l2_2', lesson: 2, tag: 'Lektion 2 • Namen', question: 'Publius Cornelius Priscus: Welcher Teil ist das Nomen gentile (Familienname)?', options: ['Cornelius', 'Publius', 'Priscus', 'Alle drei'], correct: 'Cornelius', explanation: 'Publius = Praenomen, Cornelius = Nomen gentile, Priscus = Cognomen.' },
+      { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus mit Atrium?', options: ['domus', 'insula', 'taberna', 'latrina'], correct: 'domus', explanation: 'Die domus war das Stadthaus reicher Römer.' }
+    ];
+
+    /*************************************************************************
+     * 2. THEMES (3 DARK-VARIANTEN), TITEL & BELOHNUNGEN
+     *************************************************************************/
+    const PROFILE_THEMES = [
+      { id: 'theme_schiefer', name: 'Schiefer / Blau (Standard)', desc: 'Dunkler Tempel & Gold', class: '' },
+      { id: 'theme_purpur', name: 'Kaiser-Purpur', desc: 'Dunkles Violett & Gold', class: 'theme-purpur' },
+      { id: 'theme_torchlight', name: 'Torchlight / Graphit', desc: 'Obsidian & Fackellicht', class: 'theme-torchlight' }
+    ];
+
+    const PROFILE_TITLES = [
+      { id: 'title_tiro', name: 'Tiro (Rekrut)' },
+      { id: 'title_legionarius', name: 'Legionarius' },
+      { id: 'title_centurio', name: 'Centurio' },
+      { id: 'title_tribun', name: 'Tribunus' },
+      { id: 'title_senator', name: 'Senator' },
+      { id: 'title_imperator', name: 'Imperator' }
+    ];
+
+    // NUR sichtbar, wenn state.familyModeEnabled === true!
+    const STREAK_MILESTONES = [
+      { id: 'streak_ranzen_7', title: '1× Ranzen-Packen-Gutschein', desc: 'Exklusive Streak-Belohnung: Mama oder Papa packen deinen Schulranzen komplett für dich!', reqStreak: 7, icon: '🎒' },
+      { id: 'streak_roblox_21', title: '5-€-Roblox-Gutschein', desc: 'Großer 21-Tage-Meilenstein: 5 € Guthaben für Robux!', reqStreak: 21, icon: '💎' }
+    ];
+
+    const DEFAULT_DENARE_VOUCHERS = [
+      { id: 'v_duel', title: '1-gegen-1-Duell gegen Mama/Papa', desc: 'Du wählst ein Brett-, Karten- oder Sportspiel aus! (Kein Ranzen-Packen!)', costDenare: 400, icon: '⚔️' },
+      { id: 'v_chauffeur', title: 'Chauffeur-Service zur Schule / zum Training', desc: 'Einmal bequem direkt vor die Tür gefahren oder abgeholt werden. (Ranzen-Packen ausgeschlossen!)', costDenare: 450, icon: '🚗' },
+      { id: 'v_friends', title: 'Freunde-Besuchs- oder Zock-Pass', desc: 'Ein Freund darf spontan mit nach Hause oder länger mit dir zocken. (Ranzen-Packen ausgeschlossen!)', costDenare: 500, icon: '🤝' },
+      { id: 'v_weekend', title: 'Wochenend-Aktivitäts-Wahl', desc: 'Du bestimmst allein, was am Wochenende unternommen wird! (Ranzen-Packen ausgeschlossen!)', costDenare: 1000, icon: '🎢' }
+    ];
+
+    const CHARIOT_UPGRADES = [
+      { id: 'upg_horses', name: 'Zwei weiße Hengste', desc: 'Schnellerer Spurwechsel & +20 % Tempo-Bonus', price: 250, icon: '🐎' },
+      { id: 'upg_shield', name: 'Vergoldeter Schild', desc: 'Hält 1 Treffer / Crash pro Spielrunde aus!', price: 450, icon: '🛡️' },
+      { id: 'upg_quadriga', name: 'Viergespann-Bonus', desc: 'Jede gesammelte Münze zählt DOPPELT!', price: 700, icon: '👑' }
+    ];
+
+    const WEEKLY_GAMES = [
+      { weekNum: 1, id: 'race', icon: '🐎', title: 'Circus Maximus – Wagenrennen', subtitle: 'Woche 1 von 4', desc: 'Weiche Felsen und Fässern auf 3 Spuren aus!' },
+      { weekNum: 2, id: 'amphora', icon: '🏺', title: 'Markt von Ostia – Amphoren-Fänger', subtitle: 'Woche 2 von 4', desc: 'Fange kostbare Amphoren und Goldmünzen auf!' },
+      { weekNum: 3, id: 'catapult', icon: '🏹', title: 'Römisches Katapult – Zielschuss', subtitle: 'Woche 3 von 4', desc: 'Stelle Winkel & Spannkraft ein und triff die Ziele!' },
+      { weekNum: 4, id: 'temple', icon: '🏛️', title: 'Flucht aus Pompeji – Tempel-Sprung', subtitle: 'Woche 4 von 4', desc: 'Springe per Tippen über Säulentrümmer!' }
+    ];
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & FAMILIEN-MODUS
+     *************************************************************************/
+    const STORAGE_KEY = 'ludi_latini_niklas_v1';
+    let isFirstTimeUser = false;
+
+    function getTodayStr() { return new Date().toISOString().split('T')[0]; }
+    function getWeekKey() {
+      const d = new Date();
+      const past = (d - new Date(d.getFullYear(), 0, 1)) / 86400000;
+      return `${d.getFullYear()}-W${Math.ceil((past + new Date(d.getFullYear(), 0, 1).getDay() + 1) / 7)}`;
+    }
+
+    function defaultState(userName = '') {
+      return {
+        userName: userName,
+        familyModeEnabled: false, // Standard = Klassen-Modus (OHNE private Gutscheine!)
+        cycleStartDate: getTodayStr(),
+        manualGameWeek: null,
+        denare: 100,
+        xp: 0,
+        streak: 0,
+        streakFreeze: 0,
+        lastActiveDate: null,
+        activeTheme: 'theme_schiefer',
+        activeTitle: 'title_tiro',
+        vocabProgress: {},
+        verbMastery: {},
+        weekKey: getWeekKey(),
+        weeklyStats: { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] },
+        dailyStats: { date: getTodayStr(), sessionsCompleted: 0, dailyClaimed: false, arcadeUnlocked: false },
+        vouchers: JSON.parse(JSON.stringify(DEFAULT_DENARE_VOUCHERS)),
+        claimedStreakMilestones: [],
+        redeemedTickets: [],
+        arcadeUpgrades: [],
+        arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0 }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { isFirstTimeUser = true; return defaultState(''); }
+        const parsed = JSON.parse(raw);
+        const base = defaultState('Niklas');
+        const merged = {
+          ...base,
+          ...parsed,
+          userName: (parsed.userName && parsed.userName.trim()) ? parsed.userName.trim() : 'Niklas',
+          familyModeEnabled: !!parsed.familyModeEnabled,
+          activeTheme: ['theme_schiefer', 'theme_purpur', 'theme_torchlight'].includes(parsed.activeTheme) ? parsed.activeTheme : 'theme_schiefer',
+          vocabProgress: parsed.vocabProgress || {},
+          verbMastery: parsed.verbMastery || {},
+          weeklyStats: { ...base.weeklyStats, ...(parsed.weeklyStats || {}) },
+          dailyStats: { ...base.dailyStats, ...(parsed.dailyStats || {}) },
+          vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : base.vouchers,
+          claimedStreakMilestones: parsed.claimedStreakMilestones || [],
+          redeemedTickets: parsed.redeemedTickets || [],
+          arcadeUpgrades: parsed.arcadeUpgrades || [],
+          arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0, ...(parsed.arcadeHighscores || {}) }
+        };
+
+        if (merged.weekKey !== getWeekKey()) {
+          merged.weekKey = getWeekKey();
+          merged.weeklyStats = { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] };
+        }
+        if (merged.dailyStats.date !== getTodayStr()) {
+          merged.dailyStats = { date: getTodayStr(), sessionsCompleted: 0, dailyClaimed: false, arcadeUnlocked: false };
+        }
+        return merged;
+      } catch (e) {
+        return defaultState('Niklas');
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderUI();
+    }
+
+    function getCurrentGameRotationInfo() {
+      if (state.manualGameWeek >= 1 && state.manualGameWeek <= 4) {
+        return { game: WEEKLY_GAMES[state.manualGameWeek - 1], daysLeft: 7, isManual: true };
+      }
+      const start = new Date(state.cycleStartDate || getTodayStr());
+      const diffDays = Math.max(0, Math.floor((new Date(getTodayStr()) - start) / 86400000));
+      const weekIndex = (Math.floor(diffDays / 7) + 1) % 4; // Startet in Woche 2 (Amphoren-Fänger)
+      return { game: WEEKLY_GAMES[weekIndex], daysLeft: 7 - (diffDays % 7), isManual: false };
+    }
+
+    function applyTheme() {
+      const t = PROFILE_THEMES.find(x => x.id === state.activeTheme);
+      document.body.className = `flex flex-col pb-24 ${t ? t.class : ''}`;
+    }
+
+    function updateHeaderUI() {
+      const name = state.userName || 'Römer';
+      document.getElementById('header-app-title').textContent = `${name}s Latein-Arena`;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-denare').textContent = state.denare;
+      document.getElementById('stat-xp').textContent = state.xp;
+      const ti = PROFILE_TITLES.find(x => x.id === state.activeTitle);
+      document.getElementById('header-title-badge').innerHTML = `<span>${ti ? ti.name : 'Tiro (Rekrut)'}</span> <span class="opacity-60">✎</span>`;
+      const rot = getCurrentGameRotationInfo();
+      document.getElementById('nav-arcade-icon').textContent = rot.game.icon;
+      const dot = document.getElementById('arcade-badge-dot');
+      if (state.dailyStats.arcadeUnlocked) dot.classList.remove('hidden'); else dot.classList.add('hidden');
+      applyTheme();
+    }
+
+    /*************************************************************************
+     * 4. HELFER & TRAININGSLOGIK (22 AUFGABEN)
+     *************************************************************************/
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function normalizeLatin(str) {
+      return (str || '').toLowerCase().trim()
+        .replace(/ā/g, 'a').replace(/ē/g, 'e').replace(/ī/g, 'i').replace(/ō/g, 'o').replace(/ū/g, 'u').replace(/ȳ/g, 'y')
+        .replace(/[!?.,;:()]/g, '').replace(/\s+/g, ' ');
+    }
+
+    function levenshtein(a, b) {
+      const m = [];
+      for (let i = 0; i <= b.length; i++) m[i] = [i];
+      for (let j = 0; j <= a.length; j++) m[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          m[i][j] = b[i - 1] === a[j - 1] ? m[i - 1][j - 1] : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+        }
+      }
+      return m[b.length][a.length];
+    }
+
+    function getRecent7DayCount(vocabId) {
+      const e = state.vocabProgress[vocabId];
+      if (!e) return 0;
+      const limit = Date.now() - 7 * 86400000;
+      if (Array.isArray(e.correct7d)) {
+        e.correct7d = e.correct7d.filter(ts => ts >= limit);
+        return e.correct7d.length;
+      }
+      return e.totalCorrect || 0;
+    }
+
+    function recordVocabResult(vocabId, isCorrect) {
+      if (!state.vocabProgress[vocabId]) state.vocabProgress[vocabId] = { correct7d: [], wrongCount: 0, totalCorrect: 0 };
+      const e = state.vocabProgress[vocabId];
+      if (!Array.isArray(e.correct7d)) e.correct7d = [];
+      if (isCorrect) {
+        e.correct7d.push(Date.now());
+        e.totalCorrect = (e.totalCorrect || 0) + 1;
+        if (e.wrongCount > 0) e.wrongCount -= 1;
+        const v = VOCABULARY_DB.find(x => x.id === vocabId);
+        if (v && v.lesson === 3) state.weeklyStats.l3Correct += 1;
+      } else {
+        e.wrongCount = (e.wrongCount || 0) + 1;
+      }
+      saveState();
+    }
+
+    function getLesson3MasteryStats() {
+      const l3 = VOCABULARY_DB.filter(v => v.lesson === 3);
+      return { mastered: l3.filter(v => getRecent7DayCount(v.id) >= 3).length, total: l3.length };
+    }
+    function isAllStarsModeActive() {
+      const s = getLesson3MasteryStats();
+      return s.mastered >= s.total;
+    }
+
+    let currentSession = null;
+    let timerInterval = null;
+
+    function startNewSession() {
+      const allStars = isAllStarsModeActive();
+      const vocabPool = allStars
+        ? shuffle(VOCABULARY_DB).slice(0, 12)
+        : shuffle([...shuffle(VOCABULARY_DB.filter(v => v.lesson === 3)).slice(0, 10), ...shuffle(VOCABULARY_DB.filter(v => v.lesson < 3)).slice(0, 2)]);
+
+      const vocabs = vocabPool.map((v, idx) => {
+        const subType = idx % 3 === 0 ? 'mc_la' : idx % 3 === 1 ? 'mc_de' : 'input';
+        if (subType === 'mc_la') {
+          const dist = shuffle(VOCABULARY_DB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.de);
+          return { category: 'vocab', subType: 'mc', vocabId: v.id, lesson: v.lesson, promptTitle: 'Übersetze ins Deutsche', promptMain: v.displayLa, options: shuffle([v.de, ...dist]), correctAnswer: v.de, explanation: `${v.displayLa} = ${v.de}` };
+        }
+        if (subType === 'mc_de') {
+          const dist = shuffle(VOCABULARY_DB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.la);
+          return { category: 'vocab', subType: 'mc', vocabId: v.id, lesson: v.lesson, promptTitle: 'Wie heißt das auf Latein?', promptMain: v.de, options: shuffle([v.la, ...dist]), correctAnswer: v.la, explanation: `${v.de} = ${v.displayLa}` };
+        }
+        return { category: 'vocab', subType: 'input', vocabId: v.id, lesson: v.lesson, promptTitle: 'Schreibe die deutsche Übersetzung', promptMain: v.displayLa, acceptedAnswers: [v.de, ...(v.altDe || [])], explanation: `${v.displayLa} = ${v.de}` };
+      });
+
+      const grammars = [];
+      for (let i = 0; i < 6; i++) {
+        const grp = shuffle(['a', 'e', 'i', 'kons', 'gem', 'sonder'])[0];
+        const list = GRAMMAR_VERBS.filter(v => v.group === grp);
+        const verb = list[Math.floor(Math.random() * list.length)];
+        const pIdx = Math.floor(Math.random() * 6);
+        const wrong = shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== pIdx)).slice(0, 3);
+        grammars.push({
+          category: 'grammar', grammarSubType: 'mc', badge: 'Konjugationen',
+          question: `Was bedeutet „${verb.forms[pIdx]}“ (${verb.inf})?`,
+          options: shuffle([verb.deForms[pIdx], ...wrong.map(x => verb.deForms[x])]),
+          correct: verb.deForms[pIdx],
+          explanation: `${verb.inf} (${verb.meaning}): „${verb.forms[pIdx]}“ = ${verb.deForms[pIdx]} (${PERSON_LABELS[pIdx]}).`
+        });
+      }
+      shuffle(PRONOUN_TASKS).slice(0, 2).forEach(p => {
+        grammars.push({ category: 'grammar', grammarSubType: p.inputMode ? 'input' : 'mc', badge: p.badge, question: p.question, options: p.options ? shuffle(p.options) : [], correct: p.correct, explanation: p.explanation });
+      });
+
+      const histories = shuffle(HISTORY_QUESTIONS).slice(0, 2).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
+
+      currentSession = { tasks: shuffle([...vocabs, ...grammars, ...histories]), currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false };
+      document.getElementById('bottom-nav').classList.add('hidden');
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!currentSession) return;
+        if (currentSession.secondsRemaining > 0) currentSession.secondsRemaining--;
+        const el = document.getElementById('session-timer');
+        if (el) el.textContent = `${String(Math.floor(currentSession.secondsRemaining / 60)).padStart(2, '0')}:${String(currentSession.secondsRemaining % 60).padStart(2, '0')}`;
+      }, 1000);
+      renderSessionTask();
+    }
+
+    function renderSessionTask() {
+      const container = document.getElementById('app-content');
+      if (currentSession.currentIndex >= currentSession.tasks.length) { finishSession(); return; }
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const pct = Math.round((currentSession.currentIndex / currentSession.tasks.length) * 100);
+      const timerTxt = `${String(Math.floor(currentSession.secondsRemaining / 60)).padStart(2, '0')}:${String(currentSession.secondsRemaining % 60).padStart(2, '0')}`;
+
+      let bodyHtml = '';
+      if (t.category === 'vocab') {
+        bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><h2 class="text-2xl font-black mb-5 text-white">${t.promptMain}</h2>`;
+        if (t.subType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Antwort eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-bold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Prüfen</button>`;
+        }
+      } else if (t.category === 'grammar') {
+        bodyHtml = `<p class="text-xs font-bold uppercase text-purple-400 mb-1">${t.badge}</p><h2 class="text-lg font-extrabold mb-5 text-white">${t.question}</h2>`;
+        if (t.grammarSubType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Pronomen eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-bold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-3d w-full py-3.5 rounded-2xl bg-purple-600 text-white font-black">Prüfen</button>`;
+        }
+      } else {
+        bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-extrabold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-bold text-sm">${opt}</button>`).join('')}</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="animate-pop pb-8">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <button onclick="exitSessionNow()" class="w-9 h-9 rounded-xl card-surface flex items-center justify-center text-sm font-bold">✕</button>
+            <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-300" style="width:${pct}%"></div>
+            </div>
+            <div class="text-xs font-bold px-2.5 py-1 rounded-lg card-surface">⏱️ <span id="session-timer">${timerTxt}</span></div>
+          </div>
+          <div class="text-right text-[11px] font-bold text-slate-400 mb-2">Aufgabe ${currentSession.currentIndex + 1} / ${currentSession.tasks.length}</div>
+          <div class="gold-border-card rounded-3xl p-5">${bodyHtml}</div>
+          <div id="feedback-area" class="mt-4 hidden"></div>
+        </div>`;
+      const inp = document.getElementById('task-inp');
+      if (inp) setTimeout(() => inp.focus(), 100);
+    }
+
+    function answerTask(optIdx) {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const chosen = t.options[optIdx];
+      const ok = chosen === (t.correctAnswer || t.correct);
+      if (t.vocabId) recordVocabResult(t.vocabId, ok);
+      if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      showFeedback(ok, ok ? 'Optime! Richtig!' : 'Nicht ganz richtig', t.explanation);
+    }
+
+    function submitTaskInput() {
+      if (currentSession.answered) return;
+      const inp = document.getElementById('task-inp');
+      if (!inp || !inp.value.trim()) return;
+      const val = normalizeLatin(inp.value);
+      const t = currentSession.tasks[currentSession.currentIndex];
+      let ok = false;
+      const list = t.acceptedAnswers || [t.correct];
+      for (const a of list) {
+        const na = normalizeLatin(a);
+        if (val === na || (na.length >= 4 && levenshtein(val, na) === 1)) { ok = true; break; }
+      }
+      if (t.vocabId) recordVocabResult(t.vocabId, ok);
+      if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      showFeedback(ok, ok ? 'Stark! Richtig!' : 'Leider daneben', t.explanation);
+    }
+
+    function showFeedback(ok, title, msg) {
+      currentSession.answered = true;
+      if (ok) { currentSession.correctCount++; state.xp += 10; state.denare += 5; }
+      saveState();
+      const fb = document.getElementById('feedback-area');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `
+        <div class="rounded-3xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
+          <div class="font-black text-lg mb-1">${ok ? '🎉' : '💡'} ${title}</div>
+          <p class="text-sm opacity-90 mb-4">${msg}</p>
+          <button onclick="nextTask()" class="btn-3d w-full py-3 rounded-2xl font-black text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button>
+        </div>`;
+    }
+
+    function nextTask() {
+      currentSession.currentIndex++;
+      currentSession.answered = false;
+      renderSessionTask();
+    }
+
+    function exitSessionNow() {
+      if (timerInterval) clearInterval(timerInterval);
+      currentSession = null;
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      switchTab('home');
+    }
+
+    function finishSession() {
+      if (timerInterval) clearInterval(timerInterval);
+      const today = getTodayStr();
+      let bonus = 30;
+      if (state.lastActiveDate !== today) { state.streak++; state.lastActiveDate = today; }
+      if (!state.weeklyStats.daysTrained.includes(today)) state.weeklyStats.daysTrained.push(today);
+      if (!state.dailyStats.dailyClaimed) { state.dailyStats.dailyClaimed = true; bonus += 50; }
+      const acc = Math.round((currentSession.correctCount / currentSession.tasks.length) * 100);
+      if (acc >= 80) state.dailyStats.arcadeUnlocked = true;
+      state.denare += bonus; state.xp += 50;
+      saveState();
+      launchConfetti();
+      document.getElementById('app-content').innerHTML = `
+        <div class="gold-border-card rounded-3xl p-6 text-center animate-pop mt-4">
+          <div class="text-5xl mb-2">🏆</div>
+          <h2 class="font-roman text-2xl font-black text-amber-400">Victoria, ${state.userName}!</h2>
+          <p class="text-sm text-slate-300 mt-1 mb-5">Trefferquote: <b>${acc}%</b> • +${bonus} Denare • Streak: ${state.streak} 🔥</p>
+          <button onclick="exitSessionNow()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Zurück zur Arena</button>
+        </div>`;
+      currentSession = null;
+    }
+
+    /*************************************************************************
+     * 5. HAUPTANSICHTEN (ARENA DARK TEMPLE, SPIELE, MISSIONEN, SCHATZ, ELTERN)
+     *************************************************************************/
+    let activeTab = 'home';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('text-amber-400', 'bg-amber-500/15', 'border', 'border-amber-500/40', 'font-bold');
+        b.classList.add('opacity-75', 'font-medium');
+      });
+      const act = document.getElementById(`nav-${tab}`);
+      if (act) {
+        act.classList.add('text-amber-400', 'bg-amber-500/15', 'border', 'border-amber-500/40', 'font-bold');
+        act.classList.remove('opacity-75', 'font-medium');
+      }
+      if (tab === 'home') renderHome();
+      if (tab === 'arcade') renderArcade();
+      if (tab === 'missions') renderMissions();
+      if (tab === 'shop') renderShop();
+      if (tab === 'parents') renderParents();
+    }
+
+    function renderHome() {
+      const l3 = getLesson3MasteryStats();
+      const pct = Math.round((l3.mastered / Math.max(1, l3.total)) * 100);
+      const allStars = isAllStarsModeActive();
+      const rot = getCurrentGameRotationInfo();
+      const userName = state.userName || 'Niklas';
+
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <!-- HERO TORBOGEN -->
+          <div class="gold-border-card rounded-3xl p-4 relative overflow-hidden">
+            <div class="meander-strip mb-3"></div>
+            <div class="flex items-center gap-3">
+              <div class="w-24 h-24 shrink-0 rounded-2xl bg-slate-900/60 border border-amber-400/50 flex items-center justify-center overflow-hidden">
+                <img src="./assets/marcus-wave.png" alt="Mentor Marcus" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=text-5xl>🛡️</span>'" />
+              </div>
+              <div class="flex-1 bg-slate-900/55 border border-amber-400/35 rounded-2xl p-3">
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-400 mb-0.5">Mentor Marcus</div>
+                <p class="text-xs leading-relaxed text-slate-100">
+                  Salve, <b>${userName}</b>! ${state.dailyStats.dailyClaimed ? 'Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?' : 'Bereit für deine 22 Aufgaben in der Latein-Arena?'}
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-amber-400/20 flex items-center justify-between text-xs font-bold">
+              <span class="text-amber-300">Heutiges Training</span>
+              <span class="text-emerald-400">${l3.mastered} / ${l3.total} ${allStars ? 'All-Stars aktiv!' : 'Lektion 3'}</span>
+            </div>
+            <div class="h-2.5 mt-1.5 bg-slate-900 rounded-full overflow-hidden border border-amber-500/30">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-emerald-400" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <!-- TRAINING KACHELN & CTA -->
+          <div class="gold-border-card rounded-3xl p-4">
+            <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+              <div class="p-2.5 rounded-2xl bg-sky-500/15 border border-sky-400/35">
+                <div class="text-xs font-black text-sky-300">12 VOK.</div>
+                <div class="text-[10px] text-slate-300">${allStars ? 'All-Stars' : 'Fokus L3'}</div>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-purple-500/15 border border-purple-400/35">
+                <div class="text-xs font-black text-purple-300">8 GRAM.</div>
+                <div class="text-[10px] text-slate-300">Konj. &amp; Pron.</div>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/35">
+                <div class="text-xs font-black text-amber-300">2 HIST.</div>
+                <div class="text-[10px] text-slate-300">Faktencheck</div>
+              </div>
+            </div>
+            <button onclick="startNewSession()" class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-b from-red-700 to-red-900 border-2 border-amber-400 text-white font-roman font-black text-base tracking-wider shadow-lg">
+              ⚔️ ${state.dailyStats.dailyClaimed ? 'BONUS-TRAINING STARTEN' : 'ARENA STARTEN'}
+            </button>
+          </div>
+
+          <!-- SPIEL DER WOCHE -->
+          <div onclick="switchTab('arcade')" class="gold-border-card rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer relative overflow-hidden">
+            <div class="flex items-center gap-3 z-10">
+              <span class="text-3xl">${rot.game.icon}</span>
+              <div>
+                <div class="text-[10px] font-black uppercase text-amber-400">Spiel der Woche · Woche ${rot.game.weekNum}</div>
+                <div class="font-extrabold text-sm text-white">${rot.game.title}</div>
+                <div class="text-[11px] ${state.dailyStats.arcadeUnlocked ? 'text-emerald-400 font-bold' : 'text-slate-300'}">
+                  ${state.dailyStats.arcadeUnlocked ? 'OFFEN – Jetzt spielen →' : `Ab 80 % Trefferquote • Wechsel in ${rot.daysLeft}d`}
+                </div>
+              </div>
+            </div>
+            <span class="text-amber-400 font-bold text-lg z-10">→</span>
+          </div>
+        </div>`;
+    }
+
+    function renderArcade() {
+      const rot = getCurrentGameRotationInfo();
+      const g = rot.game;
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="gold-border-card rounded-3xl p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">${g.subtitle}</span>
+            <h2 class="font-roman text-xl font-black text-white mt-2">${g.icon} ${g.title}</h2>
+            <p class="text-xs text-slate-300 mt-1 mb-4">${g.desc}</p>
+            ${state.dailyStats.arcadeUnlocked ? `
+              <button onclick="playQuickMiniRound('${g.id}')" class="btn-3d w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-black">Runde spielen (+25 Denare)</button>
+            ` : `
+              <div class="p-3 rounded-2xl bg-slate-900/70 border border-slate-700 text-xs text-slate-300 mb-3">Schließe heute ein Training mit mind. 80 % ab, um das Spiel freizuschalten.</div>
+              <button onclick="startNewSession()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Training starten</button>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function playQuickMiniRound(gameId) {
+      const mult = state.arcadeUpgrades.includes('upg_quadriga') ? 2 : 1;
+      const gain = 25 * mult;
+      state.denare += gain;
+      state.arcadeHighscores[gameId] = (state.arcadeHighscores[gameId] || 0) + 100;
+      saveState();
+      launchConfetti();
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">🎉</div><h3 class="font-roman text-xl font-black text-amber-400">Stark gespielt!</h3><p class="text-sm text-slate-200 my-3">+${gain} Denare gutgeschrieben!</p><button onclick="closeModal(); renderArcade();" class="btn-3d w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">Super!</button></div>`);
+    }
+
+    function renderMissions() {
+      const ws = state.weeklyStats;
+      const list = [
+        { id: 'w_l3_25', title: 'Vokabel-Profi', desc: '25 Vokabeln richtig diese Woche', p: Math.min(ws.l3Correct, 25), t: 25, r: 150, icon: '📚' },
+        { id: 'w_conj_20', title: 'Grammatik-Detektiv', desc: '20 Grammatik-Aufgaben gelöst', p: Math.min(ws.conjSolved, 20), t: 20, r: 120, icon: '⚙️' },
+        { id: 'w_days_5', title: 'Ausdauer-Legionär', desc: 'An 5 Tagen trainiert', p: Math.min(ws.daysTrained.length, 5), t: 5, r: 180, icon: '🔥' }
+      ];
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-3 animate-pop">
+          <div class="gold-border-card rounded-3xl p-4"><h2 class="font-roman text-lg font-black text-amber-400">Missionen</h2></div>
+          ${list.map(m => `
+            <div class="card-surface rounded-3xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2"><span class="text-2xl">${m.icon}</span><div><div class="font-extrabold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
+                <span class="text-xs font-black text-amber-400">+${m.r} 🪙</span>
+              </div>
+              <div class="h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderShop() {
+      const showFamily = !!state.familyModeEnabled;
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop">
+          ${showFamily ? `
+            <div class="gold-border-card rounded-3xl p-4">
+              <h2 class="font-roman text-base font-black text-orange-400 mb-2">🔥 Exklusive Streak-Meilensteine</h2>
+              ${STREAK_MILESTONES.map(ms => {
+                const ok = state.streak >= ms.reqStreak;
+                return `<div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
+                  <div><div class="font-bold text-sm">${ms.icon} ${ms.title}</div><div class="text-[11px] text-slate-400">Streak: ${state.streak}/${ms.reqStreak} Tage</div></div>
+                  ${ok ? `<button onclick="claimStreak('${ms.id}')" class="px-3 py-1.5 rounded-xl bg-orange-500 text-slate-950 font-black text-xs">Einlösen</button>` : `<span class="text-xs text-slate-500">🔒</span>`}
+                </div>`;
+              }).join('')}
+            </div>
+
+            <div class="gold-border-card rounded-3xl p-4">
+              <h2 class="font-roman text-base font-black text-amber-400 mb-1">🎟️ Familien-Gutscheine (Denare)</h2>
+              <p class="text-[11px] text-rose-300 mb-3">🚫 Ranzen-Packen ist exklusiv dem 7-Tage-Streak vorbehalten.</p>
+              ${state.vouchers.map(v => `
+                <div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 mb-2">
+                  <div class="font-bold text-sm">${v.icon} ${v.title}</div>
+                  <div class="text-[11px] text-slate-400 mb-2">${v.desc}</div>
+                  <button onclick="buyVoucher('${v.id}')" ${state.denare < v.costDenare ? 'disabled' : ''} class="w-full py-2 rounded-xl font-black text-xs ${state.denare >= v.costDenare ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}">${v.costDenare} 🪙 einlösen</button>
+                </div>`).join('')}
+            </div>
+          ` : `
+            <div class="card-surface rounded-3xl p-4 text-xs text-slate-300">
+              <strong class="text-amber-400">Klassen-Modus aktiv:</strong> Sammle Denare und schalte alle Upgrades und Titel frei!
+            </div>
+          `}
+
+          <div class="gold-border-card rounded-3xl p-4">
+            <h2 class="font-roman text-base font-black text-amber-400 mb-3">🎮 Spiele-Upgrades & Schutz</h2>
+            ${CHARIOT_UPGRADES.map(u => {
+              const owned = state.arcadeUpgrades.includes(u.id);
+              return `<div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
+                <div><div class="font-bold text-sm">${u.icon} ${u.name}</div><div class="text-[11px] text-slate-400">${u.desc}</div></div>
+                ${owned ? '<span class="text-xs font-bold text-emerald-400">Aktiv ✓</span>' : `<button onclick="buyUpgrade('${u.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">${u.price} 🪙</button>`}
+              </div>`;
+            }).join('')}
+            <div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-700 flex items-center justify-between gap-2">
+              <div><div class="font-bold text-sm">❄️ Streak-Retter (${state.streakFreeze}x)</div><div class="text-[11px] text-slate-400">Schützt deinen Streak 1 Tag lang</div></div>
+              <button onclick="if(state.denare>=150){state.denare-=150;state.streakFreeze++;saveState();renderShop();}" class="px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-black text-xs">150 🪙</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function buyUpgrade(id) {
+      const u = CHARIOT_UPGRADES.find(x => x.id === id);
+      if (!u || state.denare < u.price || state.arcadeUpgrades.includes(id)) return;
+      state.denare -= u.price; state.arcadeUpgrades.push(id); saveState(); launchConfetti(); renderShop();
+    }
+
+    function claimStreak(id) {
+      const ms = STREAK_MILESTONES.find(x => x.id === id);
+      if (!ms || state.streak < ms.reqStreak) return;
+      state.claimedStreakMilestones.push(id); saveState(); launchConfetti();
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">${ms.icon}</div><h3 class="font-roman text-xl font-black text-amber-400">${ms.title}</h3><p class="text-xs text-slate-300 my-3">Zeige diesen Bildschirm Mama oder Papa zum Einlösen!</p><button onclick="closeModal(); renderShop();" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">OK</button></div>`);
+    }
+
+    function buyVoucher(id) {
+      const v = state.vouchers.find(x => x.id === id);
+      if (!v || state.denare < v.costDenare) return;
+      state.denare -= v.costDenare; saveState(); launchConfetti();
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">${v.icon}</div><h3 class="font-roman text-xl font-black text-amber-400">${v.title}</h3><p class="text-xs text-slate-300 my-3">Code: <b>SPQR-${Math.floor(1000+Math.random()*9000)}</b><br/>🚫 Ranzen-Packen ausgeschlossen!</p><button onclick="closeModal(); renderShop();" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">OK</button></div>`);
+    }
+
+    /*************************************************************************
+     * 6. ELTERN-MENÜ (PIN: 2026) – FAMILIEN-MODUS, STREAK-KULANZ & BACKUP
+     *************************************************************************/
+    let parentUnlocked = false;
+
+    function renderParents() {
+      const c = document.getElementById('app-content');
+      if (!parentUnlocked) {
+        c.innerHTML = `
+          <div class="gold-border-card rounded-3xl p-6 text-center animate-pop mt-4">
+            <div class="text-4xl mb-2">🛡️</div>
+            <h2 class="font-roman text-xl font-black text-amber-400 mb-1">Eltern-Bereich</h2>
+            <p class="text-xs text-slate-400 mb-4">PIN eingeben (Standard: <b>2026</b>)</p>
+            <input id="parent-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-40 text-center text-2xl font-black p-3 rounded-2xl border-2 border-slate-600 bg-slate-900 mb-4 text-white" onkeydown="if(event.key==='Enter') checkParentPin()" />
+            <button onclick="checkParentPin()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Entsperren</button>
+          </div>`;
+        return;
+      }
+
+      c.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="gold-border-card rounded-3xl p-4 flex items-center justify-between">
+            <div><h2 class="font-roman text-lg font-black text-amber-400">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Familien-Modus, Streak-Kulanz & Backup</p></div>
+            <button onclick="parentUnlocked=false; renderParents();" class="px-3 py-1.5 rounded-xl border border-slate-600 text-xs font-bold">Sperren</button>
+          </div>
+
+          <!-- FAMILIEN-MODUS SCHALTER -->
+          <div class="card-surface rounded-3xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div>
+              <div class="text-[11px] text-slate-400">${state.familyModeEnabled ? 'Aktiv (Ranzen, Roblox & Co. sichtbar)' : 'Aus (Klassen-Modus für Mitschüler)'}</div>
+            </div>
+            <button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-black text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">
+              ${state.familyModeEnabled ? 'AN' : 'AUS'}
+            </button>
+          </div>
+
+          <!-- STREAK-KULANZ -->
+          <div class="card-surface rounded-3xl p-4">
+            <div class="font-extrabold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div>
+            <p class="text-[11px] text-slate-400 mb-3">Falls der Streak durch Geräte-/Dateiprobleme unterbrochen wurde:</p>
+            <div class="flex gap-2">
+              <input id="streak-restore-val" type="number" min="0" value="${state.streak || 11}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
+              <button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">Speichern</button>
+            </div>
+          </div>
+
+          <!-- SPIEL-ROTATION -->
+          <div class="card-surface rounded-3xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="font-extrabold text-sm text-white">🎮 Wochenspiel-Steuerung</div>
+              <button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">Heute öffnen</button>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button onclick="state.manualGameWeek=null; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${!state.manualGameWeek ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-slate-700'}">Auto</button>
+              ${WEEKLY_GAMES.map(w => `<button onclick="state.manualGameWeek=${w.weekNum}; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${state.manualGameWeek===w.weekNum ? 'bg-amber-500 border-amber-300 text-slate-950' : 'border-slate-700'}">${w.icon} W${w.weekNum}</button>`).join('')}
+            </div>
+          </div>
+
+          <!-- BACKUP -->
+          <div class="card-surface rounded-3xl p-4">
+            <h3 class="font-extrabold text-sm mb-2">💾 Spielstand-Backup</h3>
+            <textarea id="backup-json-area" rows="3" class="w-full p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-[10px] font-mono text-slate-300 mb-2">${JSON.stringify(state)}</textarea>
+            <div class="flex gap-2">
+              <button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">Kopieren</button>
+              <button onclick="importBackupCode()" class="flex-1 py-2.5 rounded-xl border border-slate-600 font-black text-xs">Importieren</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function checkParentPin() {
+      const inp = document.getElementById('parent-pin-input');
+      if (inp && inp.value === '2026') { parentUnlocked = true; renderParents(); }
+      else if (inp) { inp.classList.add('animate-shake', 'border-rose-500'); setTimeout(() => inp.classList.remove('animate-shake', 'border-rose-500'), 400); }
+    }
+
+    function restoreStreak() {
+      const v = parseInt(document.getElementById('streak-restore-val').value, 10);
+      if (Number.isFinite(v) && v >= 0) {
+        state.streak = v;
+        state.lastActiveDate = getTodayStr();
+        saveState();
+        renderParents();
+      }
+    }
+
+    function copyBackupCode() {
+      const a = document.getElementById('backup-json-area');
+      if (!a) return;
+      a.select();
+      document.execCommand('copy');
+    }
+
+    function importBackupCode() {
+      const a = document.getElementById('backup-json-area');
+      if (!a) return;
+      try {
+        const parsed = JSON.parse(a.value.trim());
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        state = loadState();
+        saveState();
+        renderParents();
+      } catch (e) {}
+    }
+
+    /*************************************************************************
+     * 7. PROFIL, MODALS, KONFETTI & SERVICE WORKER
+     *************************************************************************/
+    function openProfileCustomizer() {
+      openModal(`
+        <h3 class="font-roman text-xl font-black text-amber-400 mb-3">🎨 Dein Arena-Profil</h3>
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-400 mb-1">Vorname</div>
+          <div class="flex gap-2">
+            <input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
+            <button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">OK</button>
+          </div>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div>
+          <div class="space-y-2">
+            ${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-2xl border-2 text-left ${state.activeTheme===t.id ? 'border-amber-400 bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-extrabold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}
+          </div>
+        </div>
+        <button onclick="closeModal(); switchTab(activeTab);" class="btn-3d w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black">Fertig</button>
+      `);
+    }
+
+    function openModal(html) {
+      const o = document.getElementById('modal-overlay');
+      document.getElementById('modal-box').innerHTML = html;
+      o.classList.remove('hidden'); o.classList.add('flex');
+    }
+    function closeModal() {
+      const o = document.getElementById('modal-overlay');
+      o.classList.add('hidden'); o.classList.remove('flex');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 65 }, () => ({ x: Math.random() * canvas.width, y: -20, r: Math.random() * 5 + 3, d: Math.random() * 4 + 2, c: ['#f59e0b', '#10b981', '#38bdf8', '#a855f7'][Math.floor(Math.random() * 4)] }));
+      let f = 0;
+      (function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.fill(); p.y += p.d; });
+        if (++f < 90) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      })();
+    }
+
+    window.onload = function () {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      updateHeaderUI();
+      renderHome();
+      if (isFirstTimeUser) {
+        openModal(`
+          <div class="text-center">
+            <h2 class="font-roman text-2xl font-black text-amber-400 mb-2">Salve, junger Römer!</h2>
+            <p class="text-xs text-slate-300 mb-4">Verrate deinen Vornamen, um deine Latein-Arena zu starten:</p>
+            <input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-2xl border-2 border-amber-400 bg-slate-900 text-center text-white font-bold mb-4" />
+            <button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Arena betreten ⚔️</button>
+          </div>`);
+      }
+    };
+  </script>
+</body>
+</html>
