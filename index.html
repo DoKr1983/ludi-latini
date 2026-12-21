@@ -677,18 +677,22 @@
     }
 
     function showFeedback(ok, title, msg) {
-      currentSession.answered = true;
-      if (ok) { currentSession.correctCount++; state.xp += 10; state.denare += 5; }
-      saveState();
-      const fb = document.getElementById('feedback-area');
-      fb.classList.remove('hidden');
-      fb.innerHTML = `
-        <div class="rounded-3xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
-          <div class="font-black text-lg mb-1">${ok ? '🎉' : '💡'} ${title}</div>
-          <p class="text-sm opacity-90 mb-4">${msg}</p>
-          <button onclick="nextTask()" class="btn-3d w-full py-3 rounded-2xl font-black text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button>
-        </div>`;
-    }
+  currentSession.answered = true;
+  if (ok) { currentSession.correctCount++; state.xp += 10; state.denare += 5; }
+  saveState();
+  const fb = document.getElementById('feedback-area');
+  fb.classList.remove('hidden');
+  const marcusImg = ok ? './assets/marcus-enc.png' : './assets/marcus-tip.png'; // <-- hier
+  fb.innerHTML = `
+    <div class="rounded-3xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
+      <div class="flex items-center gap-3 mb-2">
+        <img src="${marcusImg}" alt="Marcus" class="w-14 h-14 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
+        <div class="font-black text-lg">${ok ? '🎉' : '💡'} ${title}</div>
+      </div>
+      <p class="text-sm opacity-90 mb-4">${msg}</p>
+      <button onclick="nextTask()" class="btn-3d w-full py-3 rounded-2xl font-black text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button>
+    </div>`;
+}
 
     function nextTask() {
       currentSession.currentIndex++;
@@ -717,7 +721,7 @@
       launchConfetti();
       document.getElementById('app-content').innerHTML = `
         <div class="gold-border-card rounded-3xl p-6 text-center animate-pop mt-4">
-          <div class="text-5xl mb-2">🏆</div>
+          <img src="./assets/marcus-cheer.png" alt="Marcus jubelt" class="w-24 h-24 mx-auto mb-2 object-contain" onerror="this.outerHTML='<div class=text-5xl mb-2>🏆</div>'" />
           <h2 class="font-roman text-2xl font-black text-amber-400">Victoria, ${state.userName}!</h2>
           <p class="text-sm text-slate-300 mt-1 mb-5">Trefferquote: <b>${acc}%</b> • +${bonus} Denare • Streak: ${state.streak} 🔥</p>
           <button onclick="exitSessionNow()" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black">Zurück zur Arena</button>
