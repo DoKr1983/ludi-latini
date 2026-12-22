@@ -307,6 +307,17 @@
       filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6));
     }
 
+    /* === MINI-GAME CANVAS === */
+    .arcade-canvas {
+      width: 100%;
+      height: 250px;
+      border-radius: 14px;
+      border: 2px solid rgba(230, 195, 106, 0.7);
+      background: linear-gradient(180deg, #0b1629 0%, #162642 100%);
+      display: block;
+      touch-action: none;
+    }
+
     /* === FOOTER KOMPLETT GOLD === */
     #bottom-nav .nav-btn {
       color: var(--gold);
@@ -1256,7 +1267,7 @@
             <p class="text-xs text-slate-300 mb-4">${g.desc}</p>
             ${ownedForGame.length ? `<div class="mb-3 flex flex-wrap gap-1.5">${ownedForGame.map(u => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">${u.icon} ${u.name}</span>`).join('')}</div>` : ''}
             ${state.dailyStats.arcadeUnlocked ? `
-              <button onclick="playQuickMiniRound('${g.id}')" class="btn-roman-cta">
+              <button onclick="openMiniGameModal('${g.id}')" class="btn-roman-cta">
                 <span>▶ Jetzt spielen (+Denare)</span>
               </button>
               <p class="text-[11px] text-slate-400 mt-2 text-center">Runden heute: ${state.dailyStats.arcadeRoundsToday || 0} (ab 4. Runde/Tag reduzierte Denare-Ausbeute)</p>
@@ -1284,7 +1295,277 @@
         </div>`;
     }
 
-    function playQuickMiniRound(gameId) {
+    let miniGameLoop = null;
+    let miniGameState = null;
+
+    function stopMiniGameLoop() {
+      if (miniGameLoop) {
+        cancelAnimationFrame(miniGameLoop);
+        miniGameLoop = null;
+      }
+      if (miniGameState && miniGameState.timerId) {
+        clearInterval(miniGameState.timerId);
+      }
+      miniGameState = null;
+    }
+
+    function closeMiniGameModal() {
+      stopMiniGameLoop();
+      closeModal();
+      renderArcade();
+    }
+
+    function openMiniGameModal(gameId) {
+      stopMiniGameLoop();
+      const gameMeta = WEEKLY_GAMES.find(w => w.id === gameId) || WEEKLY_GAMES[0];
+      const controlsHint = {
+        race: 'Tippe links/rechts (oder ←/→), um Hindernissen auszuweichen.',
+        amphora: 'Ziehe oder tippe links/rechts (oder ←/→), um Amphoren zu fangen.',
+        catapult: 'Ziele & klicke/tippe ins Feld (oder Leertaste), um Ziele zu treffen.',
+        temple: 'Tippe aufs Feld (oder ↑/Leertaste), um über Säulen zu springen.'
+      }[gameId] || 'Spiele die Runde zu Ende!';
+
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-roman text-base font-bold text-[#e6c36a]">${gameMeta.icon} ${gameMeta.title}</h3>
+            <span id="mg-hud" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 border border-[#e6c36a]/50 text-[#e6c36a]">15s • 0 Pkt</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mb-3">${controlsHint}</p>
+          <canvas id="mini-game-canvas" width="420" height="250" class="arcade-canvas mb-3"></canvas>
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <button type="button" onclick="miniGameAction('left')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-600 font-bold text-sm">◀ Links</button>
+            <button type="button" onclick="miniGameAction('center')" class="py-2.5 rounded-xl bg-amber-500/20 border border-[#e6c36a]/60 font-bold text-xs text-[#e6c36a]">⚡ Aktion</button>
+            <button type="button" onclick="miniGameAction('right')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-600 font-bold text-sm">Rechts ▶</button>
+          </div>
+          <button type="button" onclick="closeMiniGameModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Abbrechen</button>
+        </div>
+      `);
+
+      startMiniGameEngine(gameId);
+    }
+
+    function miniGameAction(dir) {
+      if (!miniGameState || miniGameState.finished) return;
+      const s = miniGameState;
+      if (s.gameId === 'race') {
+        if (dir === 'left') s.lane = Math.max(0, s.lane - 1);
+        if (dir === 'right') s.lane = Math.min(2, s.lane + 1);
+      } else if (s.gameId === 'amphora') {
+        if (dir === 'left') s.playerX = Math.max(36, s.playerX - 58);
+        if (dir === 'right') s.playerX = Math.min(384, s.playerX + 58);
+      } else if (s.gameId === 'temple') {
+        if (s.vy === 0) s.vy = -11.5;
+      } else if (s.gameId === 'catapult') {
+        if (dir === 'left') s.aimAngle = Math.max(-0.55, s.aimAngle - 0.14);
+        if (dir === 'right') s.aimAngle = Math.min(0.55, s.aimAngle + 0.14);
+        fireCatapultShot();
+      }
+    }
+
+    function fireCatapultShot() {
+      const s = miniGameState;
+      if (!s || s.shots.length >= 3) return;
+      const speed = 8.8;
+      s.shots.push({
+        x: 65,
+        y: 205,
+        vx: Math.cos(s.aimAngle) * speed,
+        vy: -Math.abs(Math.sin(s.aimAngle) * speed) - 4.2
+      });
+    }
+
+    function startMiniGameEngine(gameId) {
+      const canvas = document.getElementById('mini-game-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const hasBoost = (gameId === 'race' && state.arcadeUpgrades.includes('upg_horses'));
+      const hasShield = (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_shield'));
+
+      miniGameState = {
+        gameId,
+        timeLeft: 15,
+        score: 0,
+        hits: 0,
+        finished: false,
+        lane: 1,
+        playerX: 210,
+        playerY: 205,
+        vy: 0,
+        shield: hasShield ? 1 : 0,
+        aimAngle: 0.25,
+        items: [],
+        shots: [],
+        spawnTick: 0,
+        timerId: null
+      };
+
+      const onPointer = (e) => {
+        if (!miniGameState || miniGameState.finished) return;
+        const rect = canvas.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const relY = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        if (gameId === 'race') {
+          miniGameState.lane = relX < canvas.width / 3 ? 0 : relX < (canvas.width * 2) / 3 ? 1 : 2;
+        } else if (gameId === 'amphora') {
+          miniGameState.playerX = Math.max(36, Math.min(canvas.width - 36, relX));
+        } else if (gameId === 'temple') {
+          if (miniGameState.vy === 0) miniGameState.vy = -11.5;
+        } else if (gameId === 'catapult') {
+          const dx = Math.max(30, relX - 65);
+          const dy = Math.max(10, 205 - relY);
+          miniGameState.aimAngle = Math.max(-0.35, Math.min(0.65, Math.atan2(dy, dx) * 0.6));
+          fireCatapultShot();
+        }
+      };
+
+      const onKey = (e) => {
+        if (!miniGameState || miniGameState.finished) return;
+        if (e.key === 'ArrowLeft') miniGameAction('left');
+        if (e.key === 'ArrowRight') miniGameAction('right');
+        if (e.key === 'ArrowUp' || e.key === ' ') {
+          e.preventDefault();
+          if (gameId === 'catapult') fireCatapultShot();
+          else miniGameAction('center');
+        }
+      };
+
+      canvas.addEventListener('pointerdown', onPointer);
+      window.addEventListener('keydown', onKey);
+
+      miniGameState.timerId = setInterval(() => {
+        if (!miniGameState || miniGameState.finished) return;
+        miniGameState.timeLeft -= 1;
+        const hud = document.getElementById('mg-hud');
+        if (hud) hud.textContent = `${Math.max(0, miniGameState.timeLeft)}s • ${miniGameState.score} Pkt`;
+        if (miniGameState.timeLeft <= 0) {
+          window.removeEventListener('keydown', onKey);
+          finishMiniGameRound();
+        }
+      }, 1000);
+
+      function step() {
+        if (!miniGameState || miniGameState.finished) return;
+        const s = miniGameState;
+        s.spawnTick++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = 'rgba(230, 195, 106, 0.22)';
+        ctx.lineWidth = 2;
+        if (gameId === 'race') {
+          [140, 280].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 250); ctx.stroke(); });
+          if (s.spawnTick % (hasBoost ? 34 : 28) === 0) {
+            s.items.push({ lane: Math.floor(Math.random() * 3), y: -20, kind: Math.random() < 0.35 ? 'coin' : 'rock' });
+          }
+          const laneX = [70, 210, 350];
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const it = s.items[i];
+            it.y += 4.4;
+            ctx.font = '26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(it.kind === 'coin' ? '🪙' : '🪨', laneX[it.lane], it.y);
+            if (it.lane === s.lane && it.y > 175 && it.y < 230) {
+              if (it.kind === 'coin') { s.score += 25; s.hits++; }
+              else { s.score = Math.max(0, s.score - 15); }
+              s.items.splice(i, 1);
+            } else if (it.y > 270) {
+              s.items.splice(i, 1);
+            }
+          }
+          ctx.font = '32px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(state.arcadeUpgrades.includes('upg_quadriga') ? '👑' : '🐎', laneX[s.lane], 215);
+        } else if (gameId === 'amphora') {
+          if (s.spawnTick % 26 === 0) {
+            s.items.push({ x: 35 + Math.random() * 350, y: -15, bad: Math.random() < 0.25 });
+          }
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const it = s.items[i];
+            it.y += 3.9;
+            ctx.font = '26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(it.bad ? '💣' : '🏺', it.x, it.y);
+            if (Math.abs(it.x - s.playerX) < 34 && it.y > 182 && it.y < 228) {
+              if (it.bad) s.score = Math.max(0, s.score - 15);
+              else { s.score += 20; s.hits++; }
+              s.items.splice(i, 1);
+            } else if (it.y > 270) {
+              s.items.splice(i, 1);
+            }
+          }
+          ctx.font = '34px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(state.arcadeUpgrades.includes('upg_amphora_skin') ? '🏆' : '🧺', s.playerX, 216);
+        } else if (gameId === 'catapult') {
+          if (s.items.length === 0 || s.spawnTick % 55 === 0) {
+            s.items.push({ x: 260 + Math.random() * 125, y: 55 + Math.random() * 130, r: 22 });
+          }
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const t = s.items[i];
+            ctx.font = '30px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🎯', t.x, t.y + 10);
+          }
+          for (let j = s.shots.length - 1; j >= 0; j--) {
+            const sh = s.shots[j];
+            sh.x += sh.vx;
+            sh.y += sh.vy;
+            sh.vy += 0.22;
+            ctx.font = '20px sans-serif';
+            ctx.fillText(state.arcadeUpgrades.includes('upg_catapult_fire') ? '🔥' : '🪨', sh.x, sh.y);
+            let hitAny = false;
+            for (let i = s.items.length - 1; i >= 0; i--) {
+              const t = s.items[i];
+              if (Math.hypot(sh.x - t.x, sh.y - t.y) < 30) {
+                s.score += 35; s.hits++; s.items.splice(i, 1); hitAny = true; break;
+              }
+            }
+            if (hitAny || sh.x > 440 || sh.y > 265) s.shots.splice(j, 1);
+          }
+          ctx.font = '32px sans-serif';
+          ctx.fillText('🏹', 52, 215);
+        } else {
+          ctx.fillStyle = 'rgba(212, 166, 70, 0.35)';
+          ctx.fillRect(0, 222, canvas.width, 6);
+          if (s.spawnTick % 46 === 0) {
+            s.items.push({ x: 430, passed: false });
+          }
+          s.playerY += s.vy;
+          if (s.playerY < 205) s.vy += 0.65;
+          else { s.playerY = 205; s.vy = 0; }
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const ob = s.items[i];
+            ob.x -= 5.6;
+            ctx.font = '28px sans-serif';
+            ctx.fillText('🏛️', ob.x, 218);
+            if (Math.abs(ob.x - 85) < 24 && s.playerY > 184) {
+              if (s.shield > 0) { s.shield--; s.items.splice(i, 1); }
+              else { s.score = Math.max(0, s.score - 15); s.items.splice(i, 1); }
+            } else if (!ob.passed && ob.x < 85) {
+              ob.passed = true; s.score += 25; s.hits++;
+            } else if (ob.x < -30) {
+              s.items.splice(i, 1);
+            }
+          }
+          ctx.font = '34px sans-serif';
+          ctx.fillText(s.shield > 0 ? '🛡️' : '🏃', 85, s.playerY + 10);
+        }
+
+        const hud = document.getElementById('mg-hud');
+        if (hud) hud.textContent = `${Math.max(0, s.timeLeft)}s • ${s.score} Pkt`;
+        miniGameLoop = requestAnimationFrame(step);
+      }
+
+      miniGameLoop = requestAnimationFrame(step);
+    }
+
+    function finishMiniGameRound() {
+      if (!miniGameState || miniGameState.finished) return;
+      const s = miniGameState;
+      s.finished = true;
+      stopMiniGameLoop();
+
+      const gameId = s.gameId;
       let baseGain = state.dailyStats.arcadeRoundsToday >= 3 ? 5 : 12;
       let mult = 1;
       if (gameId === 'race' && state.arcadeUpgrades.includes('upg_quadriga')) mult = 2;
@@ -1297,14 +1578,26 @@
         (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_sandals'))
       ) ? 5 : 0;
 
-      const gain = Math.round(baseGain * mult) + bonus;
+      const perfFactor = s.hits > 0 ? 1 : 0.5;
+      const gain = Math.max(2, Math.round(baseGain * mult * perfFactor) + bonus);
+      const xpGain = s.hits > 0 ? 15 : 5;
+
       state.denare += gain;
-      state.xp += 15;
+      state.xp += xpGain;
       state.dailyStats.arcadeRoundsToday = (state.dailyStats.arcadeRoundsToday || 0) + 1;
-      state.arcadeHighscores[gameId] = (state.arcadeHighscores[gameId] || 0) + 100;
+      state.arcadeHighscores[gameId] = Math.max(state.arcadeHighscores[gameId] || 0, s.score);
       saveState();
-      launchConfetti();
-      openModal(`<div class="text-center"><div class="text-4xl mb-2">🎉</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">Stark gespielt!</h3><p class="text-sm text-slate-200 my-3">+${gain} Denare &amp; +15 XP gutgeschrieben!</p><button onclick="closeModal(); renderArcade();" class="btn-roman-cta">Super!</button></div>`);
+      if (s.hits > 0) launchConfetti();
+
+      openModal(`
+        <div class="text-center">
+          <div class="text-4xl mb-2">${s.hits > 0 ? '🎉' : '🏛️'}</div>
+          <h3 class="font-roman text-xl font-bold text-[#e6c36a]">Runde beendet!</h3>
+          <p class="text-xs text-slate-300 mt-1">Punkte: <b>${s.score}</b> • Treffer: <b>${s.hits}</b></p>
+          <p class="text-sm text-slate-200 my-3">+${gain} Denare &amp; +${xpGain} XP gutgeschrieben!</p>
+          <button onclick="closeMiniGameModal()" class="btn-roman-cta">Super!</button>
+        </div>
+      `);
     }
 
     function renderMissions() {
