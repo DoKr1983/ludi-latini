@@ -276,6 +276,22 @@
     }
     .animate-shake { animation: shake 0.35s ease-in-out; }
 
+    @keyframes bubblePop {
+      0% { transform: scale(0.85) translateY(8px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .victory-speech-bubble {
+      position: relative;
+      background: linear-gradient(180deg, #fdf6e3 0%, #f1e3c6 100%);
+      color: #1e293b;
+      border: 2px solid #c99d43;
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      animation: bubblePop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
     #confetti-canvas {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 100;
@@ -629,7 +645,8 @@
         vouchers: JSON.parse(JSON.stringify(DEFAULT_DENARE_VOUCHERS)),
         claimedStreakMilestones: [],
         arcadeUpgrades: [],
-        arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0 }
+        arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0 },
+        lastVictoryQuote: null
       };
     }
 
@@ -1010,6 +1027,61 @@
       switchTab('home');
     }
 
+    /*************************************************************************
+     * 4b. VIDEO-CLIPS & DYNAMISCHE SPRECHBLASEN (SESSION-ENDE)
+     *************************************************************************/
+    const VIDEO_CLIPS = {
+      marcus_victoria: {
+        src: './assets/video-marcus-victoria.mp4',
+        poster: './assets/marcus-cheer.webp',
+        label: 'Marcus feiert deinen Sieg'
+      }
+    };
+
+    const VICTORY_QUOTES_SPECIAL = [
+      'Perfectum! Starke Leistung, {name}!',
+      'Optime! Das hat gesessen, {name}!'
+    ];
+
+    const VICTORY_QUOTES_STANDARD = [
+      'Bene! Kurze Lektion, sauber erledigt.',
+      'Gratulor! Richtig gut durchgezogen heute.',
+      'Validus! Das sitzt schon richtig gut.'
+    ];
+
+    function pickVictoryQuote(acc) {
+      const name = state.userName || 'Niklas';
+      const last = state.lastVictoryQuote || '';
+      const useSpecial = acc >= 95 && Math.random() < 0.85;
+      const pool = (useSpecial ? VICTORY_QUOTES_SPECIAL : VICTORY_QUOTES_STANDARD)
+        .map(q => q.replace('{name}', name));
+
+      let candidates = pool.filter(q => q !== last);
+      if (candidates.length === 0) candidates = pool;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      state.lastVictoryQuote = chosen;
+      return chosen;
+    }
+
+    function renderVictoryMediaHtml() {
+      const clip = VIDEO_CLIPS.marcus_victoria;
+      return `
+        <div class="relative w-36 h-36 mx-auto rounded-2xl overflow-hidden border-2 border-[#e6c36a]/70 bg-slate-950/70 shadow-lg shrink-0">
+          <video
+            id="victory-marcus-video"
+            src="${clip.src}"
+            poster="${clip.poster}"
+            autoplay
+            muted
+            playsinline
+            preload="metadata"
+            class="w-full h-full object-cover block"
+            onerror="this.outerHTML='<img src=\'${clip.poster}\' alt=\'Marcus jubelt\' class=\'w-full h-full object-contain p-2\' />'"
+          ></video>
+        </div>
+      `;
+    }
+
     function finishSession() {
       if (timerInterval) clearInterval(timerInterval);
       const today = getTodayStr();
@@ -1032,9 +1104,16 @@
       state.xp += isFirstSessionToday ? 60 : 25;
       saveState();
       launchConfetti();
+      const victoryQuote = pickVictoryQuote(acc);
+      saveState();
       document.getElementById('app-content').innerHTML = `
         <div class="card-roman-frame p-6 text-center animate-pop mt-4">
-          <img src="./assets/marcus-cheer.webp" alt="Marcus jubelt" class="w-24 h-24 mx-auto mb-2 object-contain" onerror="this.outerHTML='<div class=text-5xl mb-2>🏆</div>'" />
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+            ${renderVictoryMediaHtml()}
+            <div class="victory-speech-bubble text-left max-w-[220px]">
+              <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${victoryQuote}</p>
+            </div>
+          </div>
           <h2 class="font-roman text-2xl font-bold text-[#e6c36a]">Victoria, ${state.userName}!</h2>
           <p class="text-sm text-slate-300 mt-1 mb-3">Trefferquote: <b>${acc}%</b> • +${bonus} Denare • Streak: ${state.streak} 🔥</p>
           <div class="p-3 rounded-2xl text-xs font-bold mb-5 ${state.dailyStats.arcadeUnlocked ? 'bg-emerald-500/15 border border-emerald-400/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-400/40 text-amber-200'}">
@@ -1414,6 +1493,20 @@
           </div>
 
           <div class="card-surface rounded-2xl p-4">
+            <div class="font-bold text-sm text-white mb-1">🪙 Denare korrigieren</div>
+            <p class="text-[11px] text-slate-400 mb-2">Aktueller Stand: <b>${state.denare} Denare</b></p>
+            <div class="flex gap-2 mb-2">
+              <button onclick="adjustDenare(-50)" class="flex-1 py-2 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">-50</button>
+              <button onclick="adjustDenare(50)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+50</button>
+              <button onclick="adjustDenare(100)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+100</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="denare-restore-val" type="number" min="0" value="${state.denare}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
+              <button onclick="restoreDenare()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <div class="font-bold text-sm text-white">🎮 Wochenspiel-Steuerung</div>
               <button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Heute öffnen</button>
@@ -1449,6 +1542,21 @@
         saveState();
         renderParents();
       }
+    }
+
+    function restoreDenare() {
+      const v = parseInt(document.getElementById('denare-restore-val').value, 10);
+      if (Number.isFinite(v) && v >= 0) {
+        state.denare = v;
+        saveState();
+        renderParents();
+      }
+    }
+
+    function adjustDenare(delta) {
+      state.denare = Math.max(0, (state.denare || 0) + delta);
+      saveState();
+      renderParents();
     }
 
     function copyBackupCode() {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ludi-latini-v2';
+const CACHE_NAME = 'ludi-latini-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -22,13 +22,29 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  const url = new URL(req.url);
+
+  // Videos (MP4/WebM) und Range-Requests direkt ans Netzwerk durchreichen,
+  // damit das Streaming/Abspielen auf iOS & Android nicht durch den Cache blockiert wird.
+  if (
+    req.method !== 'GET' ||
+    req.headers.has('range') ||
+    url.pathname.endsWith('.mp4') ||
+    url.pathname.endsWith('.webm')
+  ) {
+    return;
+  }
+
   event.respondWith(
-    fetch(event.request)
+    fetch(req)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(req))
   );
 });
