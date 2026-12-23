@@ -873,6 +873,7 @@
       return {
         userName: userName,
         familyModeEnabled: false,
+        romanMirrorEnabled: false,
         cycleStartDate: getTodayStr(),
         manualGameWeek: null,
         denare: 100,
@@ -906,6 +907,7 @@
           ...base, ...parsed,
           userName: (parsed.userName && parsed.userName.trim()) ? parsed.userName.trim() : 'Niklas',
           familyModeEnabled: !!parsed.familyModeEnabled,
+          romanMirrorEnabled: !!parsed.romanMirrorEnabled,
           activeTheme: ['theme_schiefer', 'theme_purpur', 'theme_torchlight'].includes(parsed.activeTheme) ? parsed.activeTheme : 'theme_schiefer',
           vocabProgress: parsed.vocabProgress || {},
           verbMastery: parsed.verbMastery || {},
@@ -1527,6 +1529,7 @@
           </div>
 
           <!-- RÖMER-SPIEGEL (FOTO-UMKLEIDE GEGEN DENARE) -->
+          ${state.romanMirrorEnabled ? `
           <div onclick="openRomanMirrorModal()" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
             <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Römer-Spiegel • 400 🪙</div>
             <div class="flex items-center justify-between gap-3 mt-1">
@@ -1540,6 +1543,7 @@
               <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Öffnen →</span>
             </div>
           </div>
+          ` : ''}
         </div>`;
     }
 
@@ -1904,6 +1908,7 @@
           <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">⚙️ Konjugationen (Meisterschaft)</h3><div class="space-y-2">${a.conjStats.map(cs => `<div class="flex items-center justify-between gap-3 text-xs"><div class="min-w-0 flex-1"><div class="flex justify-between mb-0.5"><span class="font-semibold text-slate-200 truncate">${cs.label}</span><span class="text-slate-400 ml-2 shrink-0">${cs.masteredVerbs}/${cs.totalVerbs} Verben</span></div><div class="h-1.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:${cs.pct}%"></div></div></div></div>`).join('')}</div></div>
           <div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><h3 class="font-bold text-sm text-rose-300">🎯 Wackelkandidaten &amp; Lücken</h3><span class="text-[10px] text-slate-400">Top 6</span></div>${a.weakVocabs.length ? `<div class="space-y-1.5">${a.weakVocabs.map(w => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs"><div class="min-w-0"><span class="font-bold text-white">${w.v.displayLa}</span><span class="text-slate-400 ml-1.5">– ${w.v.de}</span></div><span class="text-[10px] font-bold shrink-0 ${w.wrong > 0 ? 'text-rose-300' : 'text-amber-300'}">${w.wrong > 0 ? `${w.wrong}× Fehler` : 'Noch offen'}</span></div>`).join('')}</div>` : `<p class="text-xs text-emerald-300">Aktuell keine auffälligen Wackelkandidaten – super Stand!</p>`}<div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400"><span>Arcade-Rekord: <b class="text-slate-200">${a.bestArcade.score} Pkt</b> (${a.bestArcade.title})</span><span>Runden heute: ${state.dailyStats.arcadeRoundsToday || 0}</span></div></div>
           <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div><div class="text-[11px] text-slate-400">${state.familyModeEnabled ? 'Aktiv (Ranzen, Roblox & Co. sichtbar)' : 'Aus (Klassen-Modus für Mitschüler)'}</div></div><button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">${state.familyModeEnabled ? 'AN' : 'AUS'}</button></div>
+          <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">🪞 Römer-Spiegel freischalten</div><div class="text-[11px] text-slate-400">${state.romanMirrorEnabled ? 'Aktiv (auf der Arena-Startseite sichtbar)' : 'Deaktiviert (muss erst hier freigeschaltet werden)'}</div></div><button onclick="state.romanMirrorEnabled=!state.romanMirrorEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.romanMirrorEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">${state.romanMirrorEnabled ? 'AN' : 'AUS'}</button></div>
           <div class="card-surface rounded-2xl p-4"><div class="font-bold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div><div class="flex gap-2 mt-2"><input id="streak-restore-val" type="number" min="0" value="${state.streak || 11}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" /><button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button></div></div>
           <div class="card-surface rounded-2xl p-4"><div class="font-bold text-sm text-white mb-1">🪙 Denare korrigieren</div><p class="text-[11px] text-slate-400 mb-2">Aktueller Stand: <b>${state.denare} Denare</b></p><div class="flex gap-2 mb-2"><button onclick="adjustDenare(-50)" class="flex-1 py-2 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">-50</button><button onclick="adjustDenare(50)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+50</button><button onclick="adjustDenare(100)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+100</button></div><div class="flex gap-2"><input id="denare-restore-val" type="number" min="0" value="${state.denare}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" /><button onclick="restoreDenare()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button></div></div>
           <div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="font-bold text-sm text-white">🎮 Wochenspiel-Steuerung</div><button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Heute öffnen</button></div><div class="grid grid-cols-5 gap-1.5"><button onclick="state.manualGameWeek=null; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${!state.manualGameWeek ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-slate-700'}">Auto</button>${WEEKLY_GAMES.map(w => `<button onclick="state.manualGameWeek=${w.weekNum}; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${state.manualGameWeek===w.weekNum ? 'bg-amber-500 border-amber-300 text-slate-950' : 'border-slate-700'}">${w.icon} W${w.weekNum}</button>`).join('')}</div></div>
@@ -1939,6 +1944,10 @@
     };
 
     function openRomanMirrorModal() {
+      if (!state.romanMirrorEnabled) {
+        openModal(`<div class="text-center"><div class="text-4xl mb-2">🔒</div><h3 class="font-roman text-lg font-bold text-[#e6c36a] mb-2">Römer-Spiegel deaktiviert</h3><p class="text-xs text-slate-300 mb-4">Dieses Modul ist standardmäßig deaktiviert und muss erst im Eltern-Bereich freigeschaltet werden.</p><button onclick="closeModal()" class="btn-roman-cta">OK</button></div>`);
+        return;
+      }
       const canAfford = (state.denare || 0) >= ROMAN_MIRROR_COST;
       const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
       openModal(`
@@ -2039,7 +2048,7 @@
       const prompt = `${roleObj.prompt} ${roleObj.id === 'gladiator' && mirrorDraft.noHelmet ? 'Keep the face and hair clearly visible without a helmet.' : ''} Preserve the person's identity, face, body proportions, pose, and background.`;
 
       // Denare erst nach erfolgreicher Antwort oder direkt als Demo-Proxy-Aufruf abziehen:
-      const endpoint = 'https://ludi-roma-mirror.doreen-kretzschmar.workers.dev' || '/api/roman-mirror';
+      const endpoint = 'https://ludi-roma-mirror.doreen-kretzschmar.workers.dev/';
       mirrorDraft.statusMsg = '⏳ Verbindung zum Römer-Atelier wird aufgebaut...';
       openRomanMirrorModal();
 
@@ -2053,19 +2062,113 @@
         const data = await resp.json();
         if (!data || !data.image) throw new Error('Kein Bild im Proxy-Response');
 
+        const framedImage = await applyRomanFrameAndLogo(data.image, roleObj.label);
+
         state.denare -= ROMAN_MIRROR_COST;
         state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
         saveState();
-        mirrorDraft.resultDataUrl = data.image;
+        mirrorDraft.resultDataUrl = framedImage;
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen.`;
         launchConfetti();
         openRomanMirrorModal();
       } catch (err) {
-        mirrorDraft.statusMsg = `Fehler bei <code>${endpoint}</code>: <b>${String(err?.message || err)}</b> (keine Denare abgezogen).`;
+        mirrorDraft.statusMsg = `Noch kein Backend-Proxy unter <code>${endpoint}</code> verbunden (es wurden <b>keine</b> Denare abgezogen). Für echte Bildbearbeitung einfach einen Cloudflare/Vercel-Worker anbinden.`;
         openRomanMirrorModal();
       }
     }
 
+    function loadImageSafe(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function applyRomanFrameAndLogo(imageDataUrl, roleLabel) {
+      const baseImg = await loadImageSafe(imageDataUrl);
+
+      // 3:4 Ziel-Canvas (z.B. 900x1200 oder skaliert nach Bildgröße)
+      const targetW = Math.max(900, Math.min(1200, baseImg.width));
+      const targetH = Math.round(targetW * 4 / 3);
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+
+      // Dunkler Hintergrund
+      ctx.fillStyle = '#080f1a';
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      // Erzeugtes Bild im 3:4-Canvas per "cover" zentriert einpassen
+      const imgRatio = baseImg.width / baseImg.height;
+      const targetRatio = targetW / targetH;
+      let drawW, drawH, offsetX, offsetY;
+      if (imgRatio > targetRatio) {
+        drawH = targetH;
+        drawW = drawH * imgRatio;
+        offsetX = (targetW - drawW) / 2;
+        offsetY = 0;
+      } else {
+        drawW = targetW;
+        drawH = drawW / imgRatio;
+        offsetX = 0;
+        offsetY = (targetH - drawH) / 2;
+      }
+      ctx.drawImage(baseImg, offsetX, offsetY, drawW, drawH);
+
+      // Rahmen-Overlay (./assets/rahmen_ludi_latini.png) mit sauberem Fallback
+      try {
+        const frameImg = await loadImageSafe('./assets/rahmen_ludi_latini.png');
+        ctx.drawImage(frameImg, 0, 0, targetW, targetH);
+      } catch (frameErr) {
+        // Fallback: klassischer goldener Römer-Rahmen per Canvas
+        const pad = Math.round(targetW * 0.045);
+        ctx.strokeStyle = '#e6c36a';
+        ctx.lineWidth = Math.max(4, Math.round(pad * 0.16));
+        ctx.strokeRect(pad * 0.35, pad * 0.35, targetW - pad * 0.7, targetH - pad * 0.7);
+
+        ctx.strokeStyle = 'rgba(230, 195, 106, 0.75)';
+        ctx.lineWidth = Math.max(2, Math.round(pad * 0.07));
+        ctx.strokeRect(pad * 0.68, pad * 0.68, targetW - pad * 1.36, targetH - pad * 1.36);
+
+        const cornerSize = Math.max(12, Math.round(pad * 0.34));
+        const corners = [
+          [pad * 0.35, pad * 0.35],
+          [targetW - pad * 0.35, pad * 0.35],
+          [pad * 0.35, targetH - pad * 0.35],
+          [targetW - pad * 0.35, targetH - pad * 0.35]
+        ];
+        ctx.fillStyle = '#e6c36a';
+        corners.forEach(([cx, cy]) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-cornerSize / 2, -cornerSize / 2, cornerSize, cornerSize);
+          ctx.restore();
+        });
+
+        if (roleLabel) {
+          const fontSize = Math.max(18, Math.round(targetW * 0.032));
+          ctx.font = `bold ${fontSize}px Cinzel, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const bannerW = Math.min(targetW * 0.7, ctx.measureText(roleLabel).width + 48);
+          const bannerH = fontSize + 20;
+          ctx.fillStyle = 'rgba(8, 15, 26, 0.85)';
+          ctx.fillRect((targetW - bannerW) / 2, pad * 0.55, bannerW, bannerH);
+          ctx.strokeStyle = '#e6c36a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect((targetW - bannerW) / 2, pad * 0.55, bannerW, bannerH);
+          ctx.fillStyle = '#e6c36a';
+          ctx.fillText(roleLabel, targetW / 2, pad * 0.55 + bannerH / 2);
+        }
+      }
+
+      return canvas.toDataURL('image/png');
+    }
     function openProfileCustomizer() {
       openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-1">Vorname</div><div class="flex gap-2"><input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" /><button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button></div></div><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div><div class="space-y-2">${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}</div></div><button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>`);
     }
