@@ -2027,53 +2027,6 @@
      *************************************************************************/
     const ROMAN_MIRROR_COST = 400;
     const ROMAN_MIRROR_GALLERY_DB = 'ludi_latini_mirror_gallery_v1';
-    function loadMirrorGallery() {
-      try {
-        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveMirrorGalleryItem(item) {
-      const img = item && (item.image || item.imageDataUrl);
-      if (!img) return loadMirrorGallery();
-
-      const roleId = item.roleId || item.role || 'civis';
-      const roleObj = (typeof ROMAN_MIRROR_ROLES !== 'undefined'
-        ? ROMAN_MIRROR_ROLES.find(r => r.id === roleId)
-        : null) || {};
-      const label = item.label || roleObj.label || 'Römer';
-      const bannerTitle = item.bannerTitle || roleObj.bannerTitle || label;
-      const dateStr = item.date || (typeof getTodayStr === 'function' ? getTodayStr() : new Date().toISOString().slice(0, 10));
-
-      const gallery = loadMirrorGallery();
-      const entry = {
-        id: item.id || `m_${Date.now()}`,
-        createdAt: item.createdAt || new Date().toISOString(),
-        roleId,
-        role: roleId,
-        label,
-        bannerTitle,
-        date: dateStr,
-        image: img,
-        imageDataUrl: img
-      };
-
-      gallery.unshift(entry);
-      const trimmed = gallery.slice(0, 6);
-      for (let i = trimmed.length; i > 0; i--) {
-        try {
-          localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(trimmed.slice(0, i)));
-          return trimmed.slice(0, i);
-        } catch (e) {
-          // Falls localStorage voll ist, ältesten Eintrag verwerfen
-        }
-      }
-      return [];
-    }
     const ROMAN_MIRROR_ROLES = [
       { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
       { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
@@ -2104,21 +2057,34 @@
     }
 
     function saveMirrorGalleryItem(item) {
-      let items = loadMirrorGallery();
-      items = [item, ...items].slice(0, 12); // max 12 Bilder lokal speichern (Quota-Schutz)
-      try {
-        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
-      } catch (e) {
-        // Falls localStorage voll ist, älteste Einträge entfernen
-        while (items.length > 1) {
-          items.pop();
-          try {
-            localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
-            break;
-          } catch (e2) {}
+      const img = item && (item.image || item.imageDataUrl);
+      if (!img) return loadMirrorGallery();
+
+      const roleId = item.roleId || item.role || 'civis';
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === roleId) || {};
+      const entry = {
+        id: item.id || `mg_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        createdAt: item.createdAt || new Date().toISOString(),
+        roleId,
+        label: item.label || roleObj.label || 'Römer',
+        bannerTitle: item.bannerTitle || roleObj.bannerTitle || roleObj.label || 'LUDI LATINI',
+        date: item.date || getTodayStr(),
+        image: img
+      };
+
+      let items = [entry, ...loadMirrorGallery().filter(x => x && x.id !== entry.id)].slice(0, 12);
+      for (let i = items.length; i > 0; i--) {
+        try {
+          const subset = items.slice(0, i);
+          localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(subset));
+          mirrorDraft.galleryItems = subset;
+          return subset;
+        } catch (e) {
+          // localStorage voll -> ältesten Eintrag verwerfen und erneut versuchen
         }
       }
-      mirrorDraft.galleryItems = items;
+      mirrorDraft.galleryItems = [];
+      return [];
     }
 
     function deleteMirrorGalleryItem(id) {
@@ -2143,10 +2109,10 @@
             <span class="text-[10px] text-slate-400 shrink-0">${item.date || ''}</span>
           </div>
           <div class="rounded-xl overflow-hidden border-2 border-[#e6c36a]/70 bg-slate-950">
-            <img src="${item.image}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
+            <img src="${item.image || item.imageDataUrl}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <a href="${item.image}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.png" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
+            <a href="${item.image || item.imageDataUrl}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.png" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
             <button type="button" onclick="deleteMirrorGalleryItem('${item.id}')" class="py-2.5 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">🗑 Löschen</button>
           </div>
           <button type="button" onclick="openRomanMirrorModal('gallery')" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">← Zurück zur Galerie</button>
@@ -2329,22 +2295,14 @@
         saveState();
 
         // In lokale Galerie speichern
-        saveMirrorGalleryItem({
+        mirrorDraft.resultDataUrl = framedImage;
+        mirrorDraft.galleryItems = saveMirrorGalleryItem({
           id: `mg_${Date.now()}`,
           roleId: roleObj.id,
           label: roleObj.label,
           bannerTitle: roleObj.bannerTitle || roleObj.label,
           date: getTodayStr(),
           image: framedImage
-        });
-
-        mirrorDraft.resultDataUrl = framedImage;
-        mirrorDraft.galleryItems = saveMirrorGalleryItem({
-         roleId: roleObj.id,
-         label: roleObj.label,
-         bannerTitle: roleObj.bannerTitle || roleObj.label,
-         date: getTodayStr(),
-         image: framedImage
         });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
