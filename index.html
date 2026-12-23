@@ -2045,6 +2045,30 @@
       galleryItems: []
     };
 
+    function compressDataUrlForGallery(dataUrl, maxW = 720, quality = 0.78) {
+      return new Promise((resolve) => {
+        if (!dataUrl || typeof dataUrl !== 'string') return resolve(dataUrl);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#080f1a';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (e) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
     function loadMirrorGallery() {
       try {
         const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
@@ -2112,7 +2136,7 @@
             <img src="${item.image || item.imageDataUrl}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <a href="${item.image || item.imageDataUrl}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.png" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
+            <a href="${item.image || item.imageDataUrl}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.jpg" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
             <button type="button" onclick="deleteMirrorGalleryItem('${item.id}')" class="py-2.5 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">🗑 Löschen</button>
           </div>
           <button type="button" onclick="openRomanMirrorModal('gallery')" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">← Zurück zur Galerie</button>
@@ -2145,7 +2169,7 @@
               ${mirrorDraft.galleryItems.map(item => `
                 <button type="button" onclick="openMirrorLightbox('${item.id}')" class="group text-left rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-900/80 hover:border-[#e6c36a] transition">
                   <div class="aspect-[3/4] w-full bg-slate-950 overflow-hidden">
-                    <img src="${item.image}" alt="${item.bannerTitle || 'Römer-Bild'}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                    <img src="${item.image || item.imageDataUrl}" alt="${item.bannerTitle || 'Römer-Bild'}" class="w-full h-full object-cover group-hover:scale-105 transition" />
                   </div>
                   <div class="p-1.5">
                     <div class="text-[10px] font-bold text-[#e6c36a] truncate">${item.label || item.roleId}</div>
@@ -2227,7 +2251,7 @@
             </button>
           </div>
           ${mirrorDraft.resultDataUrl ? `
-            <a href="${mirrorDraft.resultDataUrl}" download="roemer-spiegel-${roleObj.id}.png" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">⬇ Bild herunterladen</a>
+            <a href="${mirrorDraft.resultDataUrl}" download="roemer-spiegel-${roleObj.id}.jpg" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">⬇ Bild herunterladen</a>
           ` : ''}
           <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
         </div>
@@ -2294,7 +2318,8 @@
         state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
         saveState();
 
-        // In lokale Galerie speichern
+        // In lokale Galerie speichern (komprimiertes JPEG, damit viele Bilder in localStorage passen)
+        const galleryImage = await compressDataUrlForGallery(framedImage, 720, 0.78);
         mirrorDraft.resultDataUrl = framedImage;
         mirrorDraft.galleryItems = saveMirrorGalleryItem({
           id: `mg_${Date.now()}`,
@@ -2302,7 +2327,7 @@
           label: roleObj.label,
           bannerTitle: roleObj.bannerTitle || roleObj.label,
           date: getTodayStr(),
-          image: framedImage
+          image: galleryImage
         });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
@@ -2399,7 +2424,7 @@
         ctx.fillText(labelText, targetW / 2, pillY + pillH / 2 + 1);
       }
 
-      return canvas.toDataURL('image/png');
+      return canvas.toDataURL('image/jpeg', 0.85);
     }
     function openProfileCustomizer() {
       openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-1">Vorname</div><div class="flex gap-2"><input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" /><button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button></div></div><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div><div class="space-y-2">${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}</div></div><button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>`);
