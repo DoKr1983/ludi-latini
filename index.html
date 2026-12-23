@@ -2039,7 +2039,7 @@
       const prompt = `${roleObj.prompt} ${roleObj.id === 'gladiator' && mirrorDraft.noHelmet ? 'Keep the face and hair clearly visible without a helmet.' : ''} Preserve the person's identity, face, body proportions, pose, and background.`;
 
       // Denare erst nach erfolgreicher Antwort oder direkt als Demo-Proxy-Aufruf abziehen:
-      const endpoint = https://ludi-roma-mirror.doreen-kretzschmar.workers.dev || '/api/roman-mirror';
+      const endpoint = 'https://ludi-roma-mirror.doreen-kretzschmar.workers.dev' || '/api/roman-mirror';
       mirrorDraft.statusMsg = '⏳ Verbindung zum Römer-Atelier wird aufgebaut...';
       openRomanMirrorModal();
 
