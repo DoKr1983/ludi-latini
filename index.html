@@ -889,7 +889,7 @@
         vouchers: JSON.parse(JSON.stringify(DEFAULT_DENARE_VOUCHERS)),
         claimedStreakMilestones: [],
         arcadeUpgrades: [],
-        arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0 },
+        arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0 }, romanMirrorHistory: [],
         lastVictoryQuote: null
       };
     }
@@ -914,7 +914,7 @@
           vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : base.vouchers,
           claimedStreakMilestones: parsed.claimedStreakMilestones || [],
           arcadeUpgrades: parsed.arcadeUpgrades || [],
-          arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0, ...(parsed.arcadeHighscores || {}) }
+          arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0, ...(parsed.arcadeHighscores || {}) }, romanMirrorHistory: Array.isArray(parsed.romanMirrorHistory) ? parsed.romanMirrorHistory.slice(0, 6) : []
         };
         if (merged.weekKey !== getMondayWeekKey()) {
           merged.weekKey = getMondayWeekKey();
@@ -1525,6 +1525,21 @@
               <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
             </div>
           </div>
+
+          <!-- RÖMER-SPIEGEL (FOTO-UMKLEIDE GEGEN DENARE) -->
+          <div onclick="openRomanMirrorModal()" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Römer-Spiegel • 400 🪙</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-12 h-12 rounded-full bg-amber-500/20 border border-[#e6c36a]/60 flex items-center justify-center text-2xl shrink-0">🪞</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">Zieh dir römische Kleidung an</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Ganzkörperfoto hochladen • 5 Rollen • 400 Denare</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Öffnen →</span>
+            </div>
+          </div>
         </div>`;
     }
 
@@ -1906,6 +1921,151 @@
     /*************************************************************************
      * 7. PROFIL, MODALS, KONFETTI & SERVICE WORKER
      *************************************************************************/
+    const ROMAN_MIRROR_COST = 400;
+    const ROMAN_MIRROR_ROLES = [
+      { id: 'civis', label: 'Civis (Bürger)', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
+      { id: 'matrona', label: 'Matrona (Frau)', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
+      { id: 'puer', label: 'Puer (Kind)', hint: 'Tunica, Bulla, Soleae', prompt: 'Dress the child in authentic ancient Roman boy attire (tunic, golden bulla amulet on a cord, soleae sandals).' },
+      { id: 'servus', label: 'Servus (Arbeiter)', hint: 'Kurze Tunica, Soleae', prompt: 'Dress the person in simple ancient Roman laborer/servant attire (short plain linen tunic, soleae sandals).' },
+      { id: 'gladiator', label: 'Gladiator', hint: 'Galea, Scutum, Gladius', prompt: 'Dress the person in authentic ancient Roman gladiator gear (armored manica, scutum shield, gladius, optional galea helmet).' }
+    ];
+
+    let mirrorDraft = {
+      roleId: 'civis',
+      noHelmet: true,
+      photoDataUrl: null,
+      resultDataUrl: null,
+      statusMsg: ''
+    };
+
+    function openRomanMirrorModal() {
+      const canAfford = (state.denare || 0) >= ROMAN_MIRROR_COST;
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-roman text-lg font-bold text-[#e6c36a]">🪞 Römer-Spiegel</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 border border-[#e6c36a]/60 text-[#e6c36a]">${ROMAN_MIRROR_COST} 🪙 / Bild</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Lade ein Ganzkörperfoto hoch und wähle eine Rolle. Gesicht, Pose und Hintergrund bleiben möglichst erhalten – die Umwandlung kostet <b>${ROMAN_MIRROR_COST} Denare</b> (aktuell: <b>${state.denare} 🪙</b>).
+          </p>
+
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">1. Rolle wählen</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${ROMAN_MIRROR_ROLES.map(r => `
+                <button type="button" onclick="mirrorDraft.roleId='${r.id}'; openRomanMirrorModal();" class="p-2 rounded-xl border text-left transition ${mirrorDraft.roleId === r.id ? 'border-[#e6c36a] bg-amber-500/20 text-white' : 'border-slate-700 bg-slate-900/60 text-slate-300'}">
+                  <div class="text-xs font-bold leading-tight">${r.label}</div>
+                  <div class="text-[10px] text-slate-400">${r.hint}</div>
+                </button>
+              `).join('')}
+            </div>
+            ${mirrorDraft.roleId === 'gladiator' ? `
+              <label class="mt-2 flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" ${mirrorDraft.noHelmet ? 'checked' : ''} onchange="mirrorDraft.noHelmet=this.checked;" class="rounded" />
+                <span>Helm abnehmen (Gesicht gut erkennbar)</span>
+              </label>
+            ` : ''}
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">2. Ganzkörperfoto wählen</div>
+            <input id="mirror-file-inp" type="file" accept="image/*" onchange="onMirrorFileSelected(event)" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
+            ${mirrorDraft.photoDataUrl ? `
+              <div class="grid grid-cols-2 gap-2 mt-2.5">
+                <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-900/70 p-1.5 text-center">
+                  <div class="text-[10px] text-slate-400 mb-1">Original</div>
+                  <img src="${mirrorDraft.photoDataUrl}" alt="Original" class="w-full h-36 object-cover rounded-lg" />
+                </div>
+                <div class="rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-900/70 p-1.5 text-center">
+                  <div class="text-[10px] text-[#e6c36a] mb-1">Römer-Vorschau</div>
+                  ${mirrorDraft.resultDataUrl
+                    ? `<img src="${mirrorDraft.resultDataUrl}" alt="Ergebnis" class="w-full h-36 object-cover rounded-lg" />`
+                    : `<div class="h-36 flex items-center justify-center text-[11px] text-slate-400 px-2">Nach Zahlung von ${ROMAN_MIRROR_COST} 🪙 bereit</div>`
+                  }
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${mirrorDraft.statusMsg ? `<div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-400/40 text-xs text-amber-200">${mirrorDraft.statusMsg}</div>` : ''}
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="runRomanMirrorTransformation()" ${(!mirrorDraft.photoDataUrl || !canAfford) ? 'disabled' : ''} class="flex-1 btn-roman-cta text-xs ${(!mirrorDraft.photoDataUrl || !canAfford) ? 'opacity-50 cursor-not-allowed' : ''}">
+              ${canAfford ? `🪙 Für ${ROMAN_MIRROR_COST} Denare anziehen` : `Zu wenig Denare (${ROMAN_MIRROR_COST} nötig)`}
+            </button>
+          </div>
+          ${mirrorDraft.resultDataUrl ? `
+            <a href="${mirrorDraft.resultDataUrl}" download="roemer-spiegel-${roleObj.id}.png" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">⬇ Bild herunterladen</a>
+          ` : ''}
+          <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
+        </div>
+      `);
+    }
+
+    function onMirrorFileSelected(evt) {
+      const file = evt.target && evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1024;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          mirrorDraft.photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          mirrorDraft.resultDataUrl = null;
+          mirrorDraft.statusMsg = 'Foto geladen. Jetzt Rolle prüfen und für 400 Denare umwandeln.';
+          openRomanMirrorModal();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runRomanMirrorTransformation() {
+      if (!mirrorDraft.photoDataUrl) return;
+      if ((state.denare || 0) < ROMAN_MIRROR_COST) {
+        mirrorDraft.statusMsg = `Nicht genug Denare! Du brauchst ${ROMAN_MIRROR_COST} 🪙.`;
+        openRomanMirrorModal();
+        return;
+      }
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
+      const prompt = `${roleObj.prompt} ${roleObj.id === 'gladiator' && mirrorDraft.noHelmet ? 'Keep the face and hair clearly visible without a helmet.' : ''} Preserve the person's identity, face, body proportions, pose, and background.`;
+
+      // Denare erst nach erfolgreicher Antwort oder direkt als Demo-Proxy-Aufruf abziehen:
+      const endpoint = window.ROMAN_MIRROR_ENDPOINT || '/api/roman-mirror';
+      mirrorDraft.statusMsg = '⏳ Verbindung zum Römer-Atelier wird aufgebaut...';
+      openRomanMirrorModal();
+
+      try {
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: mirrorDraft.photoDataUrl, roleId: roleObj.id, prompt })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (!data || !data.image) throw new Error('Kein Bild im Proxy-Response');
+
+        state.denare -= ROMAN_MIRROR_COST;
+        state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
+        saveState();
+        mirrorDraft.resultDataUrl = data.image;
+        mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen.`;
+        launchConfetti();
+        openRomanMirrorModal();
+      } catch (err) {
+        mirrorDraft.statusMsg = `Noch kein Backend-Proxy unter <code>${endpoint}</code> verbunden (es wurden <b>keine</b> Denare abgezogen). Für echte Bildbearbeitung einfach einen Cloudflare/Vercel-Worker anbinden.`;
+        openRomanMirrorModal();
+      }
+    }
+
     function openProfileCustomizer() {
       openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-1">Vorname</div><div class="flex gap-2"><input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" /><button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button></div></div><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div><div class="space-y-2">${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}</div></div><button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>`);
     }
