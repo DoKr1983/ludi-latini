@@ -405,6 +405,18 @@
     </div>
   </header>
 
+  <!-- WEIHNACHTS- / SATURNALIEN-BANNER (24.12. - 26.12.) -->
+  <div id="christmas-top-banner" class="hidden max-w-lg w-full mx-auto px-3.5 pt-2">
+    <div class="p-2.5 rounded-xl border border-[#e6c36a] bg-gradient-to-r from-[#800d1d] via-[#b91c1c] to-[#6b1111] text-center shadow-md animate-pop">
+      <div class="font-roman text-xs font-bold text-[#fff3d1] flex items-center justify-center gap-1.5">
+        <span>🌟</span><span>Felix natalis Christi! – Io Saturnalia!</span><span>🎄</span>
+      </div>
+      <p class="text-[10px] text-amber-200 mt-0.5 font-medium leading-tight">
+        Frohe Weihnachten! Im alten Rom feierte man in dieser Zeit die Saturnalien.
+      </p>
+    </div>
+  </div>
+
   <!-- MAIN CONTENT AREA -->
   <main id="app-content" class="flex-1 max-w-lg w-full mx-auto px-3.5 pt-3.5 pb-6"></main>
 
@@ -436,6 +448,67 @@
   </div>
 
   <script>
+    /*************************************************************************
+     * FEIERTAGS-CHECK: 24.12. - 26.12. (automatisch aktiv)
+     *************************************************************************/
+    const DEBUG_CHRISTMAS = false; // Zum Testen außerhalb des 24.–26.12. kurz auf true setzen
+
+    function isChristmasWindow() {
+      if (DEBUG_CHRISTMAS) return true;
+      const d = new Date();
+      return d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25 || d.getDate() === 26);
+    }
+
+    const SATURNALIEN_IMAGE_SRC = './assets/historie-saturnalien.webp';
+
+    const SATURNALIEN_HOTSPOTS = [
+      {
+        id: 'cerei',
+        num: 1,
+        x: 11,
+        y: 66,
+        la: 'Cerei',
+        de: 'Kerzen & Lichter',
+        desc: 'In den dunklen Wintertagen zündeten die Römer überall Wachskerzen (cerei) an – ganz ähnlich wie heute unsere Advents- und Weihnachtskerzen.'
+      },
+      {
+        id: 'sigillaria',
+        num: 2,
+        x: 19,
+        y: 79,
+        la: 'Sigillaria',
+        de: 'Kleine Geschenke',
+        desc: 'Man schenkte sich kleine Ton- oder Wachsfiguren (sigillaria), Nüsse und Glücksbringer – ein früher Brauch des Schenkens im Dezember.'
+      },
+      {
+        id: 'cena',
+        num: 3,
+        x: 56,
+        y: 62,
+        la: 'Cena & Gemeinschaft',
+        de: 'Festmahl',
+        desc: 'Familie, Freunde und Gäste feierten gemeinsam mit einem großen Essen, Obst, Nüssen und viel Gelächter.'
+      },
+      {
+        id: 'rollentausch',
+        num: 4,
+        x: 47,
+        y: 50,
+        la: 'Libertas Decembri',
+        de: 'Rollentausch',
+        desc: 'Während der Saturnalien galt eine gelockerte Ordnung: Sklaven durften oft mitfeiern und mit am Tisch sitzen.'
+      },
+      {
+        id: 'sol_invictus',
+        num: 5,
+        x: 68,
+        y: 12,
+        la: 'Sol Invictus',
+        de: 'Wintersonnenwende',
+        desc: 'Am 25. Dezember feierte man in der Spätantike den „unbesiegten Sonnengott“ – im 4. Jahrhundert wurde daraus das christliche Geburtsfest Jesu (Weihnachten).'
+      }
+    ];
+
     /*************************************************************************
      * 1. LEHRPLAN-DATENBANK: PONTES SALVE! BIS LEKTION 3 + PRONOMEN
      *************************************************************************/
@@ -968,6 +1041,11 @@
       document.getElementById('header-title-badge').innerHTML = `<span>${r.current.icon} ${r.current.name}</span> <span class="opacity-60">✎</span>`;
       const dot = document.getElementById('arcade-badge-dot');
       if (state.dailyStats.arcadeUnlocked) dot.classList.remove('hidden'); else dot.classList.add('hidden');
+      const xmasBanner = document.getElementById('christmas-top-banner');
+      if (xmasBanner) {
+        if (isChristmasWindow()) xmasBanner.classList.remove('hidden');
+        else xmasBanner.classList.add('hidden');
+      }
       applyTheme();
     }
 
@@ -1436,6 +1514,7 @@
       }
       if (tab === 'home') renderHome();
       if (tab === 'atlas') renderAtlas();
+      if (tab === 'saturnalien') renderSaturnalien();
       if (tab === 'arcade') renderArcade();
       if (tab === 'missions') renderMissions();
       if (tab === 'shop') renderShop();
@@ -1460,7 +1539,12 @@
               </div>
               <div class="marcus-speech-bubble">
                 <p class="text-[11.5px] sm:text-xs leading-snug font-semibold text-slate-900">
-                  ${state.dailyStats.arcadeUnlocked ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?` : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`}
+                  ${isChristmasWindow()
+                    ? `<b>Io Saturnalia &amp; Frohe Weihnachten, ${userName}!</b> 🎁 Als mein Geschenk bleibt dein <b>Streak über alle 3 Feiertage (24.–26.12.) automatisch geschützt</b> – genieß die Zeit mit deiner Familie!`
+                    : (state.dailyStats.arcadeUnlocked
+                        ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?`
+                        : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`)
+                  }
                 </p>
               </div>
             </div>
@@ -1521,6 +1605,23 @@
             </div>
           </div>
 
+          ${isChristmasWindow() ? `
+          <!-- SEPARATES WEIHNACHTS-SPECIAL: SATURNALIEN VS. WEIHNACHTEN (24.12. - 26.12.) -->
+          <div onclick="openSaturnalienSpecial()" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">🎄 Special • 24.–26.12.</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-12 h-12 rounded-full bg-amber-500/20 border border-[#e6c36a]/60 flex items-center justify-center text-2xl shrink-0">🕯️</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">Saturnalien vs. Weihnachten</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Interaktives Bild mit 5 Pins • ohne Quiz</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
+            </div>
+          </div>
+          ` : ''}
+
           <!-- NEUER HISTORIE-ATLAS EINSTIEG -->
           <div onclick="switchTab('atlas')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
             <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Historie-Atlas • Neu</div>
@@ -1552,6 +1653,72 @@
             </div>
           </div>
           ` : ''}
+        </div>`;
+    }
+
+    let saturnalienSelectedId = 'cerei';
+    let saturnalienAnimateDesc = false;
+
+    function openSaturnalienSpecial() {
+      switchTab('saturnalien');
+    }
+
+    function selectSaturnalienPin(id) {
+      saturnalienSelectedId = id;
+      saturnalienAnimateDesc = true;
+      renderSaturnalien();
+    }
+
+    function renderSaturnalien() {
+      if (!isChristmasWindow()) {
+        switchTab('home');
+        return;
+      }
+      const sel = SATURNALIEN_HOTSPOTS.find(h => h.id === saturnalienSelectedId) || SATURNALIEN_HOTSPOTS[0];
+      const animClass = saturnalienAnimateDesc ? 'room-desc-animate' : '';
+      saturnalienAnimateDesc = false;
+
+      const pinsHtml = SATURNALIEN_HOTSPOTS.map(h => {
+        const isActive = h.id === saturnalienSelectedId;
+        return `<button type="button" onclick="selectSaturnalienPin('${h.id}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
+      }).join('');
+
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl card-surface text-xs font-bold">← Arena</button>
+            <h2 class="font-roman text-base sm:text-lg font-bold text-[#e6c36a] text-center">Saturnalien &amp; Weihnachten</h2>
+            <span class="w-14"></span>
+          </div>
+
+          <div class="card-roman-frame p-4 space-y-3">
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Weihnachten im heutigen Sinn gab es im alten Rom noch nicht. Doch rund um den <b class="text-[#e6c36a]">24.–26. Dezember</b> feierte man die <b>Saturnalien</b> und später <b>Sol Invictus</b>. Tippe auf die Pins im Bild:
+            </p>
+            <div class="atlas-stage bg-[#0b1320]">
+              <img src="${SATURNALIEN_IMAGE_SRC}" alt="Römische Saturnalien und Weihnachten" class="w-full h-auto block" />
+              ${pinsHtml}
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40 ${animClass}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${SATURNALIEN_HOTSPOTS.map(h => `<button type="button" onclick="selectSaturnalienPin('${h.id}')" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === saturnalienSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.de}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4 space-y-2 text-xs text-slate-300">
+            <h3 class="font-roman text-sm font-bold text-[#e6c36a]">Frohe Weihnachten auf Latein</h3>
+            <p>Im klassischen Latein gab es kein wörtliches „Frohe Weihnachten!“, im Kirchen- und Neulatein nutzt man aber:</p>
+            <ul class="space-y-1 pl-4 list-disc text-slate-200">
+              <li><b>Felix natalis Christi!</b> – Frohe Weihnachten!</li>
+              <li><b>Io Saturnalia!</b> – Der historische Festruf im alten Rom</li>
+            </ul>
+          </div>
         </div>`;
     }
 
@@ -2027,6 +2194,53 @@
      *************************************************************************/
     const ROMAN_MIRROR_COST = 400;
     const ROMAN_MIRROR_GALLERY_DB = 'ludi_latini_mirror_gallery_v1';
+    function loadMirrorGallery() {
+      try {
+        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMirrorGalleryItem(item) {
+      const img = item && (item.image || item.imageDataUrl);
+      if (!img) return loadMirrorGallery();
+
+      const roleId = item.roleId || item.role || 'civis';
+      const roleObj = (typeof ROMAN_MIRROR_ROLES !== 'undefined'
+        ? ROMAN_MIRROR_ROLES.find(r => r.id === roleId)
+        : null) || {};
+      const label = item.label || roleObj.label || 'Römer';
+      const bannerTitle = item.bannerTitle || roleObj.bannerTitle || label;
+      const dateStr = item.date || (typeof getTodayStr === 'function' ? getTodayStr() : new Date().toISOString().slice(0, 10));
+
+      const gallery = loadMirrorGallery();
+      const entry = {
+        id: item.id || `m_${Date.now()}`,
+        createdAt: item.createdAt || new Date().toISOString(),
+        roleId,
+        role: roleId,
+        label,
+        bannerTitle,
+        date: dateStr,
+        image: img,
+        imageDataUrl: img
+      };
+
+      gallery.unshift(entry);
+      const trimmed = gallery.slice(0, 6);
+      for (let i = trimmed.length; i > 0; i--) {
+        try {
+          localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(trimmed.slice(0, i)));
+          return trimmed.slice(0, i);
+        } catch (e) {
+          // Falls localStorage voll ist, ältesten Eintrag verwerfen
+        }
+      }
+      return [];
+    }
     const ROMAN_MIRROR_ROLES = [
       { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
       { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
@@ -2045,30 +2259,6 @@
       galleryItems: []
     };
 
-    function compressDataUrlForGallery(dataUrl, maxW = 720, quality = 0.78) {
-      return new Promise((resolve) => {
-        if (!dataUrl || typeof dataUrl !== 'string') return resolve(dataUrl);
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#080f1a';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          try {
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          } catch (e) {
-            resolve(dataUrl);
-          }
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
-    }
-
     function loadMirrorGallery() {
       try {
         const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
@@ -2081,34 +2271,21 @@
     }
 
     function saveMirrorGalleryItem(item) {
-      const img = item && (item.image || item.imageDataUrl);
-      if (!img) return loadMirrorGallery();
-
-      const roleId = item.roleId || item.role || 'civis';
-      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === roleId) || {};
-      const entry = {
-        id: item.id || `mg_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-        createdAt: item.createdAt || new Date().toISOString(),
-        roleId,
-        label: item.label || roleObj.label || 'Römer',
-        bannerTitle: item.bannerTitle || roleObj.bannerTitle || roleObj.label || 'LUDI LATINI',
-        date: item.date || getTodayStr(),
-        image: img
-      };
-
-      let items = [entry, ...loadMirrorGallery().filter(x => x && x.id !== entry.id)].slice(0, 12);
-      for (let i = items.length; i > 0; i--) {
-        try {
-          const subset = items.slice(0, i);
-          localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(subset));
-          mirrorDraft.galleryItems = subset;
-          return subset;
-        } catch (e) {
-          // localStorage voll -> ältesten Eintrag verwerfen und erneut versuchen
+      let items = loadMirrorGallery();
+      items = [item, ...items].slice(0, 12); // max 12 Bilder lokal speichern (Quota-Schutz)
+      try {
+        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+      } catch (e) {
+        // Falls localStorage voll ist, älteste Einträge entfernen
+        while (items.length > 1) {
+          items.pop();
+          try {
+            localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+            break;
+          } catch (e2) {}
         }
       }
-      mirrorDraft.galleryItems = [];
-      return [];
+      mirrorDraft.galleryItems = items;
     }
 
     function deleteMirrorGalleryItem(id) {
@@ -2133,10 +2310,10 @@
             <span class="text-[10px] text-slate-400 shrink-0">${item.date || ''}</span>
           </div>
           <div class="rounded-xl overflow-hidden border-2 border-[#e6c36a]/70 bg-slate-950">
-            <img src="${item.image || item.imageDataUrl}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
+            <img src="${item.image}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <a href="${item.image || item.imageDataUrl}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.jpg" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
+            <a href="${item.image}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.png" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
             <button type="button" onclick="deleteMirrorGalleryItem('${item.id}')" class="py-2.5 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">🗑 Löschen</button>
           </div>
           <button type="button" onclick="openRomanMirrorModal('gallery')" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">← Zurück zur Galerie</button>
@@ -2169,7 +2346,7 @@
               ${mirrorDraft.galleryItems.map(item => `
                 <button type="button" onclick="openMirrorLightbox('${item.id}')" class="group text-left rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-900/80 hover:border-[#e6c36a] transition">
                   <div class="aspect-[3/4] w-full bg-slate-950 overflow-hidden">
-                    <img src="${item.image || item.imageDataUrl}" alt="${item.bannerTitle || 'Römer-Bild'}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                    <img src="${item.image}" alt="${item.bannerTitle || 'Römer-Bild'}" class="w-full h-full object-cover group-hover:scale-105 transition" />
                   </div>
                   <div class="p-1.5">
                     <div class="text-[10px] font-bold text-[#e6c36a] truncate">${item.label || item.roleId}</div>
@@ -2251,7 +2428,7 @@
             </button>
           </div>
           ${mirrorDraft.resultDataUrl ? `
-            <a href="${mirrorDraft.resultDataUrl}" download="roemer-spiegel-${roleObj.id}.jpg" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">⬇ Bild herunterladen</a>
+            <a href="${mirrorDraft.resultDataUrl}" download="roemer-spiegel-${roleObj.id}.png" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">⬇ Bild herunterladen</a>
           ` : ''}
           <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
         </div>
@@ -2318,16 +2495,23 @@
         state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
         saveState();
 
-        // In lokale Galerie speichern (komprimiertes JPEG, damit viele Bilder in localStorage passen)
-        const galleryImage = await compressDataUrlForGallery(framedImage, 720, 0.78);
-        mirrorDraft.resultDataUrl = framedImage;
-        mirrorDraft.galleryItems = saveMirrorGalleryItem({
+        // In lokale Galerie speichern
+        saveMirrorGalleryItem({
           id: `mg_${Date.now()}`,
           roleId: roleObj.id,
           label: roleObj.label,
           bannerTitle: roleObj.bannerTitle || roleObj.label,
           date: getTodayStr(),
-          image: galleryImage
+          image: framedImage
+        });
+
+        mirrorDraft.resultDataUrl = framedImage;
+        mirrorDraft.galleryItems = saveMirrorGalleryItem({
+         roleId: roleObj.id,
+         label: roleObj.label,
+         bannerTitle: roleObj.bannerTitle || roleObj.label,
+         date: getTodayStr(),
+         image: framedImage
         });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
@@ -2424,7 +2608,7 @@
         ctx.fillText(labelText, targetW / 2, pillY + pillH / 2 + 1);
       }
 
-      return canvas.toDataURL('image/jpeg', 0.85);
+      return canvas.toDataURL('image/png');
     }
     function openProfileCustomizer() {
       openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-1">Vorname</div><div class="flex gap-2"><input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" /><button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button></div></div><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div><div class="space-y-2">${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}</div></div><button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>`);
@@ -2443,6 +2627,10 @@
 
     window.onload = function () {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      if (isChristmasWindow() && state.streak > 0) {
+        state.lastActiveDate = getTodayStr();
+        saveState();
+      }
       updateHeaderUI(); renderHome();
       if (isFirstTimeUser) {
         openModal(`<div class="text-center"><h2 class="font-roman text-2xl font-bold text-[#e6c36a] mb-2">Salve, junger Römer!</h2><p class="text-xs text-slate-300 mb-4">Verrate deinen Vornamen, um deine Latein-Arena zu starten:</p><input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-xl border-2 border-[#e6c36a] bg-slate-900 text-center text-white font-bold mb-4" /><button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-roman-cta"><img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" /><span>Arena betreten</span></button></div>`);
