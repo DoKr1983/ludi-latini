@@ -539,7 +539,12 @@
 
       // LEKTION 3
       { id: 'l3_equus', lesson: 3, la: 'equus', displayLa: 'equus, equum m.', de: 'Pferd', altDe: [] },
-      { id: 'l3_ego', lesson: 3, la: 'ego', displayLa: 'ego / mē; tū / tē; nōs; vōs', de: 'ich / mich; du / dich; wir / uns; ihr / euch', altDe: ['ich', 'mich', 'du', 'dich', 'wir', 'uns', 'ihr', 'euch'] },
+      { id: 'l3_ego', lesson: 3, la: 'ego', displayLa: 'ego', de: 'ich', altDe: [] },
+      { id: 'l3_me', lesson: 3, la: 'me', displayLa: 'mē', de: 'mich', altDe: [] },
+      { id: 'l3_tu', lesson: 3, la: 'tu', displayLa: 'tū', de: 'du', altDe: [] },
+      { id: 'l3_te', lesson: 3, la: 'te', displayLa: 'tē', de: 'dich', altDe: [] },
+      { id: 'l3_nos', lesson: 3, la: 'nos', displayLa: 'nōs', de: 'wir / uns', altDe: ['wir', 'uns'] },
+      { id: 'l3_vos', lesson: 3, la: 'vos', displayLa: 'vōs', de: 'ihr / euch', altDe: ['ihr', 'euch'] },
       { id: 'l3_lepus', lesson: 3, la: 'lepus', displayLa: 'lepus, leporem m.', de: 'Hase', altDe: [] },
       { id: 'l3_canis', lesson: 3, la: 'canis', displayLa: 'canis, canem m.', de: 'Hund', altDe: [] },
       { id: 'l3_delectare', lesson: 3, la: 'delectare', displayLa: 'dēlectāre, dēlectō', de: 'erfreuen', altDe: ['freude machen'] },
@@ -549,7 +554,9 @@
       { id: 'l3_villa', lesson: 3, la: 'villa', displayLa: 'vīlla, vīllam f.', de: 'Landhaus, Landgut', altDe: ['landhaus', 'landgut', 'villa'] },
       { id: 'l3_salutare', lesson: 3, la: 'salutare', displayLa: 'salūtāre, salūtō', de: 'grüßen', altDe: ['begrüßen'] },
       { id: 'l3_iam', lesson: 3, la: 'iam', displayLa: 'iam (Adv.)', de: 'schon, gleich, jetzt', altDe: ['schon', 'gleich', 'jetzt'] },
-      { id: 'l3_eum', lesson: 3, la: 'eum', displayLa: 'eum / eam; eōs / eās', de: 'ihn / sie (Sg.); sie (Pl.)', altDe: ['ihn', 'sie'] },
+      { id: 'l3_eum', lesson: 3, la: 'eum', displayLa: 'eum', de: 'ihn', altDe: [] },
+      { id: 'l3_eam', lesson: 3, la: 'eam', displayLa: 'eam', de: 'sie (Sg.)', altDe: ['sie'] },
+      { id: 'l3_eos', lesson: 3, la: 'eos', displayLa: 'eōs / eās', de: 'sie (Pl.)', altDe: ['sie'] },
       { id: 'l3_uxor', lesson: 3, la: 'uxor', displayLa: 'uxor, uxōrem f.', de: 'Ehefrau', altDe: ['frau', 'gattin'] },
       { id: 'l3_cena', lesson: 3, la: 'cena', displayLa: 'cēna, cēnam f.', de: 'Mahlzeit', altDe: ['essen', 'hauptmahlzeit'] },
       { id: 'l3_parare', lesson: 3, la: 'parare', displayLa: 'parāre, parō', de: 'vorbereiten, zubereiten', altDe: ['vorbereiten', 'zubereiten'] },
@@ -594,18 +601,92 @@
     const PRONOUN_TASKS = [
       { id: 'pr_1', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „ego“ (ich)?', options: ['mē (mich)', 'tē (dich)', 'nōs (uns)', 'eum (ihn)'], correct: 'mē (mich)', explanation: 'ego (ich) → Akkusativ: mē (mich).' },
       { id: 'pr_2', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „tū“ (du)?', options: ['tē (dich)', 'mē (mich)', 'vōs (euch)', 'eam (sie)'], correct: 'tē (dich)', explanation: 'tū (du) → Akkusativ: tē (dich).' },
-      { id: 'pr_3', badge: 'Arbeitsheft S. 13', question: 'Was bedeutet „Vōs quaerō“?', options: ['Ich suche euch.', 'Ihr sucht mich.', 'Wir suchen dich.', 'Er sucht sie.'], correct: 'Ich suche euch.', explanation: 'quaerō = ich suche, vōs = euch (Akk. Pl.).' },
-      { id: 'pr_4', badge: 'Arbeitsheft S. 13', question: '„Mē dēlectant.“ – Was heißt das auf Deutsch?', options: ['Sie erfreuen mich.', 'Ich erfreue sie.', 'Sie erfreuen uns.', 'Er erfreut dich.'], correct: 'Sie erfreuen mich.', explanation: 'dēlectant = sie erfreuen, mē = mich.' },
       { id: 'pr_5', badge: 'Objektpronomen', question: 'Wie lautet „sie (Plural feminin)“ im Akkusativ?', options: ['eās', 'eōs', 'eam', 'eum'], correct: 'eās', explanation: '3. Person Akk.: eum (ihn), eam (sie Sg. f.), eōs (sie Pl. m.), eās (sie Pl. f.).' },
       { id: 'pr_6', badge: 'Formen-Training', inputMode: true, question: 'Schreibe das lateinische Objektpronomen für „uns“:', correct: 'nos', explanation: 'Bei nōs (wir/uns) und vōs (ihr/euch) sind Nom. und Akk. gleich.' }
     ];
 
+    const PRONOUN_VERB_POOL = [
+      { laObj: 'mē', deObj: 'mich', laObjShort: 'mich' },
+      { laObj: 'tē', deObj: 'dich', laObjShort: 'dich' },
+      { laObj: 'nōs', deObj: 'uns', laObjShort: 'uns' },
+      { laObj: 'vōs', deObj: 'euch', laObjShort: 'euch' },
+      { laObj: 'eum', deObj: 'ihn', laObjShort: 'ihn' },
+      { laObj: 'eam', deObj: 'sie', laObjShort: 'sie' },
+      { laObj: 'eōs', deObj: 'sie', laObjShort: 'sie' }
+    ];
+
+    const VERB_SENTENCE_POOL = [
+      { stemLa: 'dēlect', sg3: 'dēlectat', pl3: 'dēlectant', sg3De: 'erfreut', pl3De: 'erfreuen', sg1: 'dēlectō', sg1De: 'erfreue' },
+      { stemLa: 'quaer', sg3: 'quaerit', pl3: 'quaerunt', sg3De: 'sucht', pl3De: 'suchen', sg1: 'quaerō', sg1De: 'suche' },
+      { stemLa: 'voc', sg3: 'vocat', pl3: 'vocant', sg3De: 'ruft', pl3De: 'rufen', sg1: 'vocō', sg1De: 'rufe' },
+      { stemLa: 'vid', sg3: 'videt', pl3: 'vident', sg3De: 'sieht', pl3De: 'sehen', sg1: 'videō', sg1De: 'sehe' },
+      { stemLa: 'am', sg3: 'amat', pl3: 'amant', sg3De: 'liebt', pl3De: 'lieben', sg1: 'amō', sg1De: 'liebe' },
+      { stemLa: 'adiuv', sg3: 'adiuvat', pl3: 'adiuvant', sg3De: 'hilft', pl3De: 'helfen', sg1: 'adiuvō', sg1De: 'helfe' },
+      { stemLa: 'salūt', sg3: 'salūtat', pl3: 'salūtant', sg3De: 'grüßt', pl3De: 'grüßen', sg1: 'salūtō', sg1De: 'grüße' }
+    ];
+
+    function buildDynamicPronounSentenceTask() {
+      const obj = shuffle(PRONOUN_VERB_POOL)[0];
+      const verb = shuffle(VERB_SENTENCE_POOL)[0];
+      const mode = shuffle(['sg3', 'pl3', 'sg1'])[0];
+
+      let laSentence = '';
+      let correctDe = '';
+      let explanation = '';
+
+      if (mode === 'sg3') {
+        laSentence = `${obj.laObj} ${verb.sg3}.`;
+        correctDe = `Er/Sie ${verb.sg3De} ${obj.deObj}.`;
+        explanation = `${obj.laObj} = ${obj.deObj}, ${verb.sg3} = er/sie ${verb.sg3De}.`;
+      } else if (mode === 'pl3') {
+        laSentence = `${obj.laObj} ${verb.pl3}.`;
+        correctDe = `Sie ${verb.pl3De} ${obj.deObj}.`;
+        explanation = `${obj.laObj} = ${obj.deObj}, ${verb.pl3} = sie ${verb.pl3De}.`;
+      } else {
+        const safeObj = obj.laObj === 'mē' ? { laObj: 'vōs', deObj: 'euch' } : obj;
+        laSentence = `${safeObj.laObj} ${verb.sg1}.`;
+        correctDe = `Ich ${verb.sg1De} ${safeObj.deObj}.`;
+        explanation = `${safeObj.laObj} = ${safeObj.deObj}, ${verb.sg1} = ich ${verb.sg1De}.`;
+      }
+
+      const distractors = shuffle([
+        `Ich ${verb.sg1De} ${obj.laObj === 'mē' ? 'euch' : 'mich'}.`,
+        `Sie ${verb.pl3De} ${obj.laObj === 'nōs' ? 'euch' : 'uns'}.`,
+        `Er ${verb.sg3De} ${obj.laObj === 'tē' ? 'mich' : 'dich'}.`,
+        `Wir ${verb.pl3De} ${obj.deObj}.`
+      ]).filter(d => d !== correctDe).slice(0, 3);
+
+      return {
+        category: 'grammar',
+        grammarSubType: 'mc',
+        badge: 'Satz-Variante • Pronomen & Verb',
+        question: `„${laSentence}“ – Was heißt das auf Deutsch?`,
+        options: shuffle([correctDe, ...distractors]),
+        correct: correctDe,
+        explanation
+      };
+    }
+
     const HISTORY_QUESTIONS = [
+      // Lektion 3 – Villa rustica & Landwirtschaft
       { id: 'h_l3_1', lesson: 3, tag: 'Lektion 3 • Villa rustica', question: 'Wer leitete auf einer römischen villa rustica als Gutsverwalter die Sklaven und Arbeiter an?', options: ['Der vilicus', 'Der paedagogus', 'Der praetor', 'Der pater familias in Rom'], correct: 'Der vilicus', explanation: 'Der Gutsverwalter auf dem Landgut hieß vilicus.' },
+      { id: 'h_l3_1b', lesson: 3, tag: 'Lektion 3 • Zuordnung', question: 'Welche Aufgabe hatte der vilicus auf dem Landgut?', options: ['Er überwachte Arbeit, Ernte und Sklaven vor Ort.', 'Er leitete Senatssitzungen in Rom.', 'Er unterrichtete nur Mädchen im Lesen.', 'Er baute Aquädukte in Germanien.'], correct: 'Er überwachte Arbeit, Ernte und Sklaven vor Ort.', explanation: 'Der vilicus vertrat den oft abwesenden Grundherrn.' },
       { id: 'h_l3_2', lesson: 3, tag: 'Lektion 3 • Fehler-Detektiv', question: 'Was stimmt NICHT? „In Italien baute man vor allem Kartoffeln, Wein, Oliven, Obst und Gemüse an.“', options: ['Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', 'Oliven wuchsen nur in Germanien.', 'Wein war unbekannt.', 'Gemüse war verboten.'], correct: 'Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', explanation: 'Kartoffeln kamen erst viel später nach Europa. Hauptgetreide war Weizen.' },
+      { id: 'h_l3_2b', lesson: 3, tag: 'Lektion 3 • Richtig oder Falsch', question: 'Stimmt die Aussage: „Weizen, Oliven und Wein gehörten zu den wichtigsten Erzeugnissen in Italien.“', options: ['Ja, das stimmt.', 'Nein, Weizen war verboten.', 'Nein, nur Reis wurde angebaut.', 'Nein, das galt nur für Ägypten.'], correct: 'Ja, das stimmt.', explanation: 'Getreide (v. a. Weizen), Oliven und Wein bildeten die Basis.' },
       { id: 'h_l3_6', lesson: 3, tag: 'Lektion 3 • Landwirtschaft', question: 'Wie nannte man besonders große landwirtschaftliche Großbetriebe?', options: ['Latifundien', 'Insulae', 'Tabernae', 'Latrinae'], correct: 'Latifundien', explanation: 'Riesige Großbetriebe hießen Latifundien.' },
+      { id: 'h_l3_7', lesson: 3, tag: 'Lektion 3 • Alltag auf dem Land', question: 'Warum lebten viele wohlhabende Römer zeitweise auf einer villa rustica?', options: ['Zur Erholung, Verwaltung der Güter und wegen der Ernte.', 'Weil Städte im Sommer geschlossen waren.', 'Um Steuern zu sparen.', 'Weil es dort keine Sklaven gab.'], correct: 'Zur Erholung, Verwaltung der Güter und wegen der Ernte.', explanation: 'Die Villa rustica verband Wirtschaft und Landleben.' },
+      { id: 'h_l3_8', lesson: 3, tag: 'Lektion 3 • Tiere & Arbeit', question: 'Wofür wurden Ochsen (boves) auf dem Landgut besonders gebraucht?', options: ['Zum Pflügen und Ziehen schwerer Lasten.', 'Als Wachhunde vor dem Tor.', 'Für Wagenrennen im Circus.', 'Als Reittiere für Boten.'], correct: 'Zum Pflügen und Ziehen schwerer Lasten.', explanation: 'Rinder/Ochsen waren unverzichtbare Zugtiere.' },
+
+      // Lektion 2 – Namen, Familie & Haus
       { id: 'h_l2_2', lesson: 2, tag: 'Lektion 2 • Namen', question: 'Publius Cornelius Priscus: Welcher Teil ist das Nomen gentile (Familienname)?', options: ['Cornelius', 'Publius', 'Priscus', 'Alle drei'], correct: 'Cornelius', explanation: 'Publius = Praenomen, Cornelius = Nomen gentile, Priscus = Cognomen.' },
-      { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus mit Atrium?', options: ['domus', 'insula', 'taberna', 'latrina'], correct: 'domus', explanation: 'Die domus war das Stadthaus reicher Römer.' }
+      { id: 'h_l2_2b', lesson: 2, tag: 'Lektion 2 • Namenssystem', question: 'Wofür stand bei einem römischen Mann das Praenomen (z. B. Publius)?', options: ['Für den persönlichen Rufnamen.', 'Für den Stamm der Ehefrau.', 'Für den Geburtsort.', 'Für den Rang im Militär.'], correct: 'Für den persönlichen Rufnamen.', explanation: 'Das Praenomen war der Vorname innerhalb der Familie.' },
+      { id: 'h_l2_3', lesson: 2, tag: 'Lektion 2 • Haus & Hof', question: 'Wo befand sich im römischen Haus meist das Wasserbecken (Impluvium)?', options: ['Im Atrium', 'In der Culina', 'Im Schlafzimmer', 'Auf dem Dachboden'], correct: 'Im Atrium', explanation: 'Durch die Dachöffnung fiel Regenwasser ins Impluvium im Atrium.' },
+      { id: 'h_l2_4', lesson: 2, tag: 'Lektion 2 • Säulenhof', question: 'Was bezeichnet das Peristylium?', options: ['Einen von Säulen umgebenen Innenhof/Garten.', 'Eine öffentliche Thermenanlage.', 'Den Marktplatz der Stadt.', 'Ein römisches Kriegsschiff.'], correct: 'Einen von Säulen umgebenen Innenhof/Garten.', explanation: 'Das Peristylium war der grüne Säulenhof im hinteren Hausteil.' },
+
+      // Lektion 1 – Wohnen & Gesellschaft
+      { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus mit Atrium?', options: ['domus', 'insula', 'taberna', 'latrina'], correct: 'domus', explanation: 'Die domus war das Stadthaus reicher Römer.' },
+      { id: 'h_l1_2', lesson: 1, tag: 'Lektion 1 • Mietshaus', question: 'Was war eine insula im antiken Rom?', options: ['Ein mehrstöckiges Mietshaus für viele Familien.', 'Eine kleine Insel im Tiber.', 'Ein Tempel für Jupiter.', 'Ein Triumphbogen.'], correct: 'Ein mehrstöckiges Mietshaus für viele Familien.', explanation: 'Insulae waren Wohnblöcke, oft ohne eigenes Wasser.' },
+      { id: 'h_l1_3', lesson: 1, tag: 'Lektion 1 • Handel', question: 'Was fand man typischerweise in einer taberna?', options: ['Läden, Werkstätten oder Imbissstände.', 'Gerichtsverhandlungen.', 'Gladiatorenkämpfe.', 'Bibliotheken.'], correct: 'Läden, Werkstätten oder Imbissstände.', explanation: 'Tabernae lagen oft straßenseitig an Häusern.' }
     ];
 
     /*************************************************************************
@@ -898,9 +979,10 @@
         });
       }
 
-      shuffle(PRONOUN_TASKS).slice(0, 2).forEach(p => {
+      shuffle(PRONOUN_TASKS).slice(0, 1).forEach(p => {
         grammars.push({ category: 'grammar', grammarSubType: p.inputMode ? 'input' : 'mc', badge: p.badge, question: p.question, options: p.options ? shuffle(p.options) : [], correct: p.correct, explanation: p.explanation });
       });
+      grammars.push(buildDynamicPronounSentenceTask());
 
       const histories = shuffle(HISTORY_QUESTIONS).slice(0, 2).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
 
