@@ -298,6 +298,58 @@
       background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
       animation: shake 0.35s ease-in-out;
     }
+    @keyframes targetPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.85), 0 3px 10px rgba(0, 0, 0, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(234, 179, 8, 0), 0 3px 10px rgba(0, 0, 0, 0.6); }
+    }
+    .hotspot-pin.quiz-target {
+      background: linear-gradient(180deg, #eab308 0%, #a16207 100%);
+      color: #1c1406;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+      animation: targetPulse 1.3s ease-in-out infinite;
+      z-index: 12;
+    }
+    .clothing-stage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(230, 195, 106, 0.75);
+      background: #f3ead8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .clothing-label-wrap {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .clothing-label-input {
+      width: 96px;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 8px;
+      border: 2px solid #d4a646;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      outline: none;
+    }
+    .clothing-label-input:focus {
+      border-color: #38bdf8;
+      background: rgba(15, 23, 42, 0.98);
+    }
+    .clothing-label-input.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.95); }
+    .clothing-label-input.err { border-color: #ef4444; background: rgba(127, 29, 29, 0.95); }
 
     /* === MINI-GAME CANVAS === */
     .arcade-canvas {
@@ -671,12 +723,71 @@
       }
     ];
 
-    const CLOTHING_QUIZ = [
-      { q: 'Wer durfte bei offiziellen Anlässen die Toga tragen?', correct: 'civis', hint: 'Nur freie römische Bürger.' },
-      { q: 'Wer trug eine Stola und eine Palla?', correct: 'matrona', hint: 'Typisch für verheiratete römische Frauen.' },
-      { q: 'Wer trug die goldene Bulla als Schutzamulett?', correct: 'puer', hint: 'Freigeborene römische Jungen.' },
-      { q: 'Wer trug bei der Arbeit eine einfache kurze Tunica und keine Toga?', correct: 'servus', hint: 'Sklaven und Arbeiter.' },
-      { q: 'Wer kämpfte mit Helm (galea), Schild (scutum) und Kurzschwert?', correct: 'gladiator', hint: 'Der Kämpfer in der Arena.' }
+    const CLOTHING_LABEL_DB = [
+      {
+        id: 'civis',
+        name: 'Römischer Bürger (Civis)',
+        img: './assets/kleidung-civis.webp',
+        parts: [
+          { key: 'toga', x: 30, y: 42, display: 'Toga', accepted: ['toga'] },
+          { key: 'tunica', x: 68, y: 54, display: 'Tunica', accepted: ['tunica', 'tunika'] },
+          { key: 'calcei', x: 52, y: 88, display: 'Calcei', accepted: ['calcei', 'schuhe', 'stiefel'] }
+        ]
+      },
+      {
+        id: 'matrona',
+        name: 'Römische Frau (Matrona)',
+        img: './assets/kleidung-matrona.webp',
+        parts: [
+          { key: 'palla', x: 30, y: 36, display: 'Palla', accepted: ['palla', 'umhang', 'schal'] },
+          { key: 'stola', x: 66, y: 58, display: 'Stola', accepted: ['stola', 'kleid', 'gewand'] },
+          { key: 'tunica', x: 52, y: 84, display: 'Tunica', accepted: ['tunica', 'tunika'] }
+        ]
+      },
+      {
+        id: 'puer',
+        name: 'Römisches Kind (Puer)',
+        img: './assets/kleidung-puer.webp',
+        parts: [
+          { key: 'bulla', x: 52, y: 28, display: 'Bulla', accepted: ['bulla', 'amulett', 'schutzamulett'] },
+          { key: 'tunica', x: 50, y: 54, display: 'Tunica', accepted: ['tunica', 'tunika'] },
+          { key: 'soleae', x: 50, y: 88, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
+        ]
+      },
+      {
+        id: 'servus',
+        name: 'Sklave / Arbeiter (Servus)',
+        img: './assets/kleidung-servus.webp',
+        parts: [
+          { key: 'tunica', x: 52, y: 52, display: 'Tunica', accepted: ['tunica', 'tunika', 'kurze tunica', 'arbeits-tunica'] },
+          { key: 'soleae', x: 50, y: 88, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
+        ]
+      },
+      {
+        id: 'gladiator',
+        name: 'Gladiator',
+        img: './assets/kleidung-gladiator.webp',
+        parts: [
+          { key: 'galea', x: 50, y: 18, display: 'Galea', accepted: ['galea', 'helm'] },
+          { key: 'manica', x: 26, y: 44, display: 'Manica', accepted: ['manica', 'armschutz'] },
+          { key: 'scutum', x: 74, y: 54, display: 'Scutum', accepted: ['scutum', 'schild'] },
+          { key: 'gladius', x: 28, y: 72, display: 'Gladius', accepted: ['gladius', 'schwert', 'kurzschwert'] }
+        ]
+      }
+    ];
+
+    const CLOTHING_TEXT_QUESTIONS = [
+      { id: 'ct_toga', item: 'Toga', correctIds: ['civis'], explanation: 'Die weiße Toga durften nur freie römische Bürger (civis) bei offiziellen Anlässen tragen.' },
+      { id: 'ct_stola', item: 'Stola', correctIds: ['matrona'], explanation: 'Die Stola war das lange Gewand der verheirateten römischen Frau (matrona).' },
+      { id: 'ct_palla', item: 'Palla', correctIds: ['matrona'], explanation: 'Die Palla war der große Umhang/Schal der römischen Frau (matrona).' },
+      { id: 'ct_bulla', item: 'Bulla', correctIds: ['puer'], explanation: 'Die goldene Bulla war das Schutzamulett freigeborener römischer Jungen (puer).' },
+      { id: 'ct_calcei', item: 'Calcei', correctIds: ['civis'], explanation: 'Calcei waren die geschlossenen Schuhe freier römischer Bürger zur Toga.' },
+      { id: 'ct_tunica', item: 'Tunica', correctIds: ['civis', 'matrona', 'puer', 'servus'], explanation: 'Die Tunica war das Grundkleidungsstück fast aller Römer (Bürger, Frauen, Kinder und Sklaven).' },
+      { id: 'ct_soleae', item: 'Soleae', correctIds: ['puer', 'servus'], explanation: 'Soleae (schlichte Sandalen) wurden u. a. von Kindern und Sklaven getragen.' },
+      { id: 'ct_galea', item: 'Galea', correctIds: ['gladiator'], explanation: 'Die Galea (Helm) gehörte zur Schutzausrüstung des Gladiators.' },
+      { id: 'ct_manica', item: 'Manica', correctIds: ['gladiator'], explanation: 'Die Manica war der Armschutz des Gladiators.' },
+      { id: 'ct_scutum', item: 'Scutum', correctIds: ['gladiator'], explanation: 'Das Scutum (Schild) nutzte der Gladiator in der Arena.' },
+      { id: 'ct_gladius', item: 'Gladius', correctIds: ['gladiator'], explanation: 'Der Gladius (Kurzschwert) war die Waffe des Gladiators.' }
     ];
 
     /*************************************************************************
@@ -959,10 +1070,46 @@
       });
       grammars.push(buildDynamicPronounSentenceTask());
 
-      const histories = shuffle(HISTORY_QUESTIONS).slice(0, 2).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
+      const histories = shuffle(HISTORY_QUESTIONS).slice(0, 1).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
+
+      // Domus-Grundriss-Aufgabe (50% Multiple Choice / 50% Freitext DE oder LA)
+      const domusTarget = shuffle(DOMUS_HOTSPOTS)[0];
+      const domusIsInput = Math.random() < 0.5;
+      const domusWrong = shuffle(DOMUS_HOTSPOTS.filter(h => h.id !== domusTarget.id)).slice(0, 3);
+      const domusAccepted = [
+        ...domusTarget.la.split('/').map(s => s.trim()),
+        ...domusTarget.de.split(/[/&]/).map(s => s.trim())
+      ].filter(Boolean);
+      const domusTask = {
+        category: 'domus_pin',
+        subType: domusIsInput ? 'input' : 'mc',
+        target: domusTarget,
+        options: shuffle([`${domusTarget.la} (${domusTarget.de})`, ...domusWrong.map(w => `${w.la} (${w.de})`)]),
+        correct: `${domusTarget.la} (${domusTarget.de})`,
+        acceptedAnswers: domusAccepted,
+        explanation: `Der markierte Raum ist: <b>${domusTarget.la}</b> (${domusTarget.de}). ${domusTarget.desc}`
+      };
+
+      // Kleidung Bild-Beschriftung (großes Bild mit Freitextfeldern)
+      const clothingType = shuffle(CLOTHING_LABEL_DB)[0];
+      const clothingLabelTask = {
+        category: 'clothing_label',
+        person: clothingType,
+        explanation: `${clothingType.name}: ${clothingType.parts.map(p => `<b>${p.display}</b>`).join(', ')}.`
+      };
+
+      // Kleidung Textfrage (Mehrfachauswahl: welche Person(en) trugen ...?)
+      const ctQ = shuffle(CLOTHING_TEXT_QUESTIONS)[0];
+      const clothingMultiTask = {
+        category: 'clothing_multi',
+        item: ctQ.item,
+        correctIds: ctQ.correctIds,
+        selectedIds: [],
+        explanation: ctQ.explanation
+      };
 
       currentSession = {
-        tasks: shuffle([...vocabs, ...grammars, ...histories]),
+        tasks: shuffle([...vocabs, ...grammars, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
         currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false,
         isBonusRound: state.dailyStats.sessionsCompleted >= 1
       };
@@ -1022,6 +1169,48 @@
         } else {
           bodyHtml += `<input id="task-inp" type="text" placeholder="Pronomen eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
         }
+      } else if (t.category === 'domus_pin') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-amber-400 mb-1">Stadtvilla (Domus) • Raum erkennen</p>
+          <h2 class="text-lg font-bold mb-3 text-white">Wie heißt der markierte Raum auf dem Grundriss?</h2>
+          <div class="atlas-stage mb-4">
+            <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
+            <div class="hotspot-pin quiz-target" style="left:${t.target.x}%; top:${t.target.y}%;">?</div>
+          </div>`;
+        if (t.subType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Deutsch oder Latein eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        }
+      } else if (t.category === 'clothing_label') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-sky-300 mb-1">Kleidung • Bild beschriften</p>
+          <h2 class="text-lg font-bold mb-1 text-white">${t.person.name}</h2>
+          <p class="text-xs text-slate-400 mb-3">Trage die passenden Kleidungsstücke (Latein oder Deutsch) direkt in die Felder ein:</p>
+          <div class="clothing-stage mb-4">
+            <img src="${t.person.img}" alt="${t.person.name}" class="w-full h-auto block" />
+            ${t.person.parts.map((p, idx) => `
+              <div class="clothing-label-wrap" style="left:${p.x}%; top:${p.y}%;">
+                <input id="cl-inp-${idx}" type="text" placeholder="${idx + 1}. ?" class="clothing-label-input" autocomplete="off" />
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="submitClothingLabel()" class="btn-roman-cta">✓ Prüfen</button>`;
+      } else if (t.category === 'clothing_multi') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-purple-300 mb-1">Kleidung • Wer trug was?</p>
+          <h2 class="text-lg font-bold mb-1 text-white">Wer trug: <span class="text-[#e6c36a]">${t.item}</span>?</h2>
+          <p class="text-xs text-slate-400 mb-4">Wähle alle passenden Personen aus (auch Mehrfachauswahl möglich):</p>
+          <div class="grid grid-cols-2 gap-2.5 mb-4">
+            ${ROMAN_CLOTHING_DB.map(c => {
+              const sel = t.selectedIds.includes(c.id);
+              return `<button type="button" onclick="toggleClothingMulti('${c.id}')" class="p-3 rounded-2xl border-2 text-left transition flex items-center gap-2 ${sel ? 'border-[#e6c36a] bg-amber-500/20 text-white' : 'border-slate-700 bg-slate-800/60 text-slate-300'}">
+                <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs shrink-0 ${sel ? 'bg-[#e6c36a] border-[#e6c36a] text-slate-950 font-bold' : 'border-slate-500'}">${sel ? '✓' : ''}</span>
+                <span class="text-xs font-bold leading-tight">${c.name}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <button onclick="submitClothingMulti()" class="btn-roman-cta">✓ Prüfen</button>`;
       } else {
         bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
       }
@@ -1084,6 +1273,52 @@
       if (t.vocabId) recordVocabResult(t.vocabId, ok);
       if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
       showFeedback(ok, ok ? 'Stark! Richtig!' : 'Leider daneben', t.explanation);
+    }
+
+    function submitClothingLabel() {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      let correctParts = 0;
+      t.person.parts.forEach((p, idx) => {
+        const inp = document.getElementById(`cl-inp-${idx}`);
+        const val = normalizeLatin(inp ? inp.value : '');
+        const isOk = val && p.accepted.some(a => {
+          const na = normalizeLatin(a);
+          return val === na || (na.length >= 4 && levenshtein(val, na) === 1);
+        });
+        if (inp) {
+          inp.classList.add(isOk ? 'ok' : 'err');
+          inp.disabled = true;
+        }
+        if (isOk) correctParts++;
+      });
+      const allOk = correctParts === t.person.parts.length;
+      showFeedback(
+        allOk,
+        allOk ? 'Perfekt beschriftet!' : `${correctParts} von ${t.person.parts.length} richtig`,
+        t.explanation
+      );
+    }
+
+    function toggleClothingMulti(id) {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      if (t.selectedIds.includes(id)) {
+        t.selectedIds = t.selectedIds.filter(x => x !== id);
+      } else {
+        t.selectedIds.push(id);
+      }
+      renderSessionTask();
+    }
+
+    function submitClothingMulti() {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      if (!t.selectedIds.length) return;
+      const sel = [...t.selectedIds].sort().join(',');
+      const cor = [...t.correctIds].sort().join(',');
+      const ok = sel === cor;
+      showFeedback(ok, ok ? 'Optime! Alle richtig!' : 'Nicht ganz richtig', t.explanation);
     }
 
     function showFeedback(ok, title, msg) {
@@ -1284,7 +1519,7 @@
                 <img src="./assets/icon-historie.webp" alt="Historie-Atlas" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>🏛️</span>'" />
                 <div class="min-w-0">
                   <div class="font-bold text-sm text-white leading-snug">Stadtvilla &amp; Römische Kleidung</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss + Bildkarten-Quiz</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss &amp; Bildkarten zum Entdecken</div>
                 </div>
               </div>
               <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
@@ -1294,13 +1529,7 @@
     }
 
     let atlasTab = 'domus'; // 'domus' | 'kleidung'
-    let domusMode = 'explore'; // 'explore' | 'quiz'
     let domusSelectedId = 'atrium';
-    let domusQuizTarget = null;
-    let domusQuizFeedback = '';
-    let clothingMode = 'explore'; // 'explore' | 'quiz'
-    let clothingQuizIdx = 0;
-    let clothingQuizFeedback = '';
 
     function renderAtlas() {
       const domusContent = atlasTab === 'domus' ? renderDomusSection() : renderClothingSection();
@@ -1323,126 +1552,43 @@
 
     function renderDomusSection() {
       const sel = DOMUS_HOTSPOTS.find(h => h.id === domusSelectedId) || DOMUS_HOTSPOTS[0];
-      if (domusMode === 'quiz' && !domusQuizTarget) {
-        domusQuizTarget = DOMUS_HOTSPOTS[Math.floor(Math.random() * DOMUS_HOTSPOTS.length)];
-        domusQuizFeedback = '';
-      }
-
       const pinsHtml = DOMUS_HOTSPOTS.map(h => {
-        const isActive = domusMode === 'explore' && h.id === domusSelectedId;
-        const label = domusMode === 'explore' ? h.num : '?';
-        return `<button type="button" onclick="onDomusPinClick('${h.id}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${domusMode === 'explore' ? h.la : 'Antippen'}">${label}</button>`;
+        const isActive = h.id === domusSelectedId;
+        return `<button type="button" onclick="domusSelectedId='${h.id}'; renderAtlas();" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
       }).join('');
 
       return `
         <div class="card-roman-frame p-4 space-y-3">
-          <div class="flex gap-2">
-            <button onclick="domusMode='explore'; domusQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${domusMode === 'explore' ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🔍 Entdecken</button>
-            <button onclick="domusMode='quiz'; domusQuizTarget=DOMUS_HOTSPOTS[Math.floor(Math.random()*DOMUS_HOTSPOTS.length)]; domusQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${domusMode === 'quiz' ? 'bg-purple-600 border-purple-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🎯 Raum-Quiz</button>
-          </div>
-
           <div class="atlas-stage">
             <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
             ${pinsHtml}
           </div>
-
-          ${domusMode === 'explore' ? `
-            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              ${DOMUS_HOTSPOTS.map(h => `<button onclick="domusSelectedId='${h.id}'; renderAtlas();" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === domusSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.la}</button>`).join('')}
-            </div>
-          ` : `
-            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-400/50">
-              <div class="text-[10px] font-bold uppercase text-purple-300 mb-1">Tippe auf den richtigen Pin im Bild!</div>
-              <div class="font-bold text-sm text-white">${domusQuizTarget.quiz}</div>
-              ${domusQuizFeedback ? `<div class="mt-2.5 text-xs font-bold">${domusQuizFeedback}</div>` : ''}
-            </div>
-          `}
+            <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${DOMUS_HOTSPOTS.map(h => `<button onclick="domusSelectedId='${h.id}'; renderAtlas();" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === domusSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.la}</button>`).join('')}
+          </div>
         </div>`;
-    }
-
-    function onDomusPinClick(id) {
-      if (domusMode === 'explore') {
-        domusSelectedId = id;
-        renderAtlas();
-        return;
-      }
-      if (!domusQuizTarget) return;
-      if (id === domusQuizTarget.id) {
-        state.xp += 10; state.denare += 2; saveState();
-        domusQuizFeedback = `<span class="text-emerald-300">🎉 Richtig! Das ist ${domusQuizTarget.la} (${domusQuizTarget.de}). +10 XP &amp; +2 Denare!</span>`;
-        renderAtlas();
-        setTimeout(() => {
-          domusQuizTarget = DOMUS_HOTSPOTS[Math.floor(Math.random() * DOMUS_HOTSPOTS.length)];
-          domusQuizFeedback = '';
-          if (activeTab === 'atlas' && atlasTab === 'domus' && domusMode === 'quiz') renderAtlas();
-        }, 1200);
-      } else {
-        const clicked = DOMUS_HOTSPOTS.find(h => h.id === id);
-        domusQuizFeedback = `<span class="text-rose-300">💡 Nicht ganz – das war ${clicked.la}. Versuch es nochmal!</span>`;
-        renderAtlas();
-      }
     }
 
     function renderClothingSection() {
-      const q = CLOTHING_QUIZ[clothingQuizIdx % CLOTHING_QUIZ.length];
       return `
-        <div class="card-roman-frame p-4 space-y-3">
-          <div class="flex gap-2">
-            <button onclick="clothingMode='explore'; clothingQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${clothingMode === 'explore' ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">📖 Bildkarten</button>
-            <button onclick="clothingMode='quiz'; clothingQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${clothingMode === 'quiz' ? 'bg-purple-600 border-purple-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🎯 Wer trägt was?</button>
-          </div>
-
-          ${clothingMode === 'explore' ? `
-            <div class="space-y-2.5">
-              ${ROMAN_CLOTHING_DB.map(c => `
-                <div class="flex gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-slate-700 items-center">
-                  <img src="${c.img}" alt="${c.name}" class="w-20 h-20 rounded-xl object-cover border border-[#e6c36a]/50 bg-[#f3ead8] shrink-0" />
-                  <div class="min-w-0">
-                    <div class="font-bold text-sm text-[#e6c36a]">${c.name} <span class="text-xs text-slate-400 font-normal">(${c.la})</span></div>
-                    <div class="text-[11px] font-bold text-sky-300 mb-0.5">${c.items}</div>
-                    <p class="text-[11px] text-slate-300 leading-snug">${c.desc}</p>
-                  </div>
-                </div>`).join('')}
-            </div>
-          ` : `
-            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-400/50 text-center">
-              <div class="text-[10px] font-bold uppercase text-purple-300 mb-1">Frage ${(clothingQuizIdx % CLOTHING_QUIZ.length) + 1} / ${CLOTHING_QUIZ.length}</div>
-              <div class="font-bold text-sm text-white mb-1">${q.q}</div>
-              ${clothingQuizFeedback ? `<div class="mt-2 text-xs font-bold">${clothingQuizFeedback}</div>` : ''}
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              ${ROMAN_CLOTHING_DB.map(c => `
-                <button onclick="answerClothingQuiz('${c.id}')" class="p-2 rounded-xl bg-slate-900/75 border border-slate-700 hover:border-[#e6c36a] transition text-center">
-                  <img src="${c.img}" alt="${c.name}" class="w-full aspect-square object-cover rounded-lg mb-1.5 bg-[#f3ead8]" />
-                  <div class="text-xs font-bold text-slate-100">${c.name}</div>
-                </button>`).join('')}
-            </div>
-          `}
+        <div class="card-roman-frame p-4 space-y-2.5">
+          ${ROMAN_CLOTHING_DB.map(c => `
+            <div class="flex gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-slate-700 items-center">
+              <img src="${c.img}" alt="${c.name}" class="w-20 h-20 rounded-xl object-cover border border-[#e6c36a]/50 bg-[#f3ead8] shrink-0" />
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-[#e6c36a]">${c.name} <span class="text-xs text-slate-400 font-normal">(${c.la})</span></div>
+                <div class="text-[11px] font-bold text-sky-300 mb-0.5">${c.items}</div>
+                <p class="text-[11px] text-slate-300 leading-snug">${c.desc}</p>
+              </div>
+            </div>`).join('')}
         </div>`;
-    }
-
-    function answerClothingQuiz(chosenId) {
-      const q = CLOTHING_QUIZ[clothingQuizIdx % CLOTHING_QUIZ.length];
-      if (chosenId === q.correct) {
-        state.xp += 10; state.denare += 2; saveState();
-        clothingQuizFeedback = `<span class="text-emerald-300">🎉 Richtig! +10 XP &amp; +2 Denare!</span>`;
-        renderAtlas();
-        setTimeout(() => {
-          clothingQuizIdx++;
-          clothingQuizFeedback = '';
-          if (activeTab === 'atlas' && atlasTab === 'kleidung' && clothingMode === 'quiz') renderAtlas();
-        }, 1000);
-      } else {
-        clothingQuizFeedback = `<span class="text-rose-300">💡 Nicht ganz. Tipp: ${q.hint}</span>`;
-        renderAtlas();
-      }
     }
 
     function renderArcade() {
