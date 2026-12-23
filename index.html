@@ -350,6 +350,14 @@
     }
     .clothing-label-input.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.95); }
     .clothing-label-input.err { border-color: #ef4444; background: rgba(127, 29, 29, 0.95); }
+    @keyframes roomDescFlash {
+     0% { transform: translateY(6px); opacity: 0.35; border-color: rgba(230, 195, 106, 1); box-shadow: 0 0 18px rgba(230, 195, 106, 0.55); }
+     50% { transform: translateY(0); opacity: 1; border-color: rgba(230, 195, 106, 0.95); box-shadow: 0 0 12px rgba(230, 195, 106, 0.35); }
+     100% { transform: translateY(0); opacity: 1; border-color: rgba(230, 195, 106, 0.4); box-shadow: none; }
+   }
+   .room-desc-animate {
+    animation: roomDescFlash 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+   }
 
     /* === MINI-GAME CANVAS === */
     .arcade-canvas {
@@ -1569,11 +1577,21 @@
         </div>`;
     }
 
+    let domusAnimateDesc = false;
+
+    function selectDomusRoom(id) {
+      domusSelectedId = id;
+      domusAnimateDesc = true;
+      renderAtlas();
+    }
+
     function renderDomusSection() {
       const sel = DOMUS_HOTSPOTS.find(h => h.id === domusSelectedId) || DOMUS_HOTSPOTS[0];
+      const animClass = domusAnimateDesc ? 'room-desc-animate' : '';
+      domusAnimateDesc = false;
       const pinsHtml = DOMUS_HOTSPOTS.map(h => {
         const isActive = h.id === domusSelectedId;
-        return `<button type="button" onclick="domusSelectedId='${h.id}'; renderAtlas();" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
+        return `<button type="button" onclick="selectDomusRoom('${h.id}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
       }).join('');
 
       return `
@@ -1582,7 +1600,7 @@
             <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
             ${pinsHtml}
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40">
+          <div id="domus-desc-card" class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40 ${animClass}">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
@@ -1590,23 +1608,104 @@
             <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
-            ${DOMUS_HOTSPOTS.map(h => `<button onclick="domusSelectedId='${h.id}'; renderAtlas();" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === domusSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.la}</button>`).join('')}
+            ${DOMUS_HOTSPOTS.map(h => `<button onclick="selectDomusRoom('${h.id}')" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === domusSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.la}</button>`).join('')}
           </div>
         </div>`;
+    }
+
+   const CLOTHING_PART_INFO = {
+      toga: { de: 'Weißes Übergewand', desc: 'Die große weiße Toga war das Erkennungszeichen freier römischer Bürger bei offiziellen Anlässen.' },
+      tunica: { de: 'Unter- / Grundgewand', desc: 'Die Tunica war das bequeme Alltagskleidungsstück fast aller Römer (oft mit Gürtel getragen).' },
+      calcei: { de: 'Geschlossene Schuhe', desc: 'Feste, geschlossene Lederschuhe, die freie Bürger zur Toga trugen.' },
+      palla: { de: 'Umhang / Schal', desc: 'Ein großer, oft bunt gewebter Umhang, den verheiratete Frauen draußen über Kopf und Schultern legten.' },
+      stola: { de: 'Langes Kleid / Gewand', desc: 'Das knöchellange, feine Gewand einer verheirateten römischen Frau (matrona).' },
+      bulla: { de: 'Goldenes Schutzamulett', desc: 'Ein rundes Amulett um den Hals, das freigeborene Jungen vor bösen Geistern schützen sollte.' },
+      soleae: { de: 'Sandalen', desc: 'Schlichte Ledersandalen, die im Haus oder von Kindern und Sklaven getragen wurden.' },
+      galea: { de: 'Helm', desc: 'Der schützende Metallhelm eines Gladiators in der Arena.' },
+      manica: { de: 'Armschutz', desc: 'Eine Schutzhülle aus Leder oder Metall für den Schwertarm des Gladiators.' },
+      scutum: { de: 'Schild', desc: 'Ein großer, gewölbter Schild zum Abwehren gegnerischer Angriffe.' },
+      gladius: { de: 'Kurzschwert', desc: 'Das typische kurze, scharfe Schwert römischer Soldaten und Gladiatoren.' }
+    };
+
+    let clothingModalPersonId = null;
+    let clothingModalPartKey = null;
+    let clothingModalAnimate = false;
+
+    function openClothingInteractiveModal(personId, partKey = null) {
+      const personMeta = ROMAN_CLOTHING_DB.find(c => c.id === personId);
+      const labelMeta = CLOTHING_LABEL_DB.find(c => c.id === personId);
+      if (!personMeta || !labelMeta) return;
+
+      const personChanged = personId !== clothingModalPersonId;
+      const partChanged = !personChanged && partKey && partKey !== clothingModalPartKey;
+      clothingModalPersonId = personId;
+      clothingModalPartKey = partKey || labelMeta.parts[0].key;
+      clothingModalAnimate = !!partChanged;
+
+      const activeIdx = Math.max(0, labelMeta.parts.findIndex(p => p.key === clothingModalPartKey));
+      const activePart = labelMeta.parts[activeIdx];
+      const partInfo = CLOTHING_PART_INFO[activePart.key] || { de: 'Kleidungsstück', desc: personMeta.desc };
+      const animClass = clothingModalAnimate ? 'room-desc-animate' : '';
+      clothingModalAnimate = false;
+
+      const pinsHtml = labelMeta.parts.map((p, idx) => {
+        const isActive = p.key === clothingModalPartKey;
+        return `<button type="button" onclick="openClothingInteractiveModal('${personId}', '${p.key}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${p.x}%; top:${p.y}%;" title="${p.display}">${idx + 1}</button>`;
+      }).join('');
+
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-roman text-base font-bold text-[#e6c36a] leading-tight">${personMeta.name}</h3>
+              <p class="text-[11px] text-slate-400">${personMeta.la} • Tippe auf eine Zahl im Bild</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">✕</button>
+          </div>
+
+          <div class="clothing-stage">
+            <img src="${personMeta.img}" alt="${personMeta.name}" class="w-full h-auto block" />
+            ${pinsHtml}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900/85 border border-[#e6c36a]/40 ${animClass}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-roman font-bold text-base text-[#e6c36a]">${activeIdx + 1}. ${activePart.display}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300">${partInfo.de}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${partInfo.desc}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            ${labelMeta.parts.map((p, idx) => `
+              <button type="button" onclick="openClothingInteractiveModal('${personId}', '${p.key}')" class="text-left px-2.5 py-2 rounded-lg text-[11px] font-semibold border transition ${p.key === clothingModalPartKey ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${idx + 1}. ${p.display}</button>
+            `).join('')}
+          </div>
+
+          <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
+        </div>
+      `);
     }
 
     function renderClothingSection() {
       return `
         <div class="card-roman-frame p-4 space-y-2.5">
+          <p class="text-[11px] text-slate-300 mb-1">Tippe auf ein Bild oder eine Karte, um die Kleidung in der <b class="text-[#e6c36a]">Großansicht</b> interaktiv zu entdecken:</p>
           ${ROMAN_CLOTHING_DB.map(c => `
-            <div class="flex gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-slate-700 items-center">
-              <img src="${c.img}" alt="${c.name}" class="w-20 h-20 rounded-xl object-cover border border-[#e6c36a]/50 bg-[#f3ead8] shrink-0" />
-              <div class="min-w-0">
-                <div class="font-bold text-sm text-[#e6c36a]">${c.name} <span class="text-xs text-slate-400 font-normal">(${c.la})</span></div>
+            <button type="button" onclick="openClothingInteractiveModal('${c.id}')" class="w-full text-left flex gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-slate-700 hover:border-[#e6c36a] active:scale-[0.99] transition items-center group">
+              <div class="relative shrink-0">
+                <img src="${c.img}" alt="${c.name}" class="w-20 h-20 rounded-xl object-cover border border-[#e6c36a]/50 bg-[#f3ead8] group-hover:scale-105 transition" />
+                <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-950/85 border border-[#e6c36a]/60 text-[9px] font-bold text-[#e6c36a]">🔍</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-sm text-[#e6c36a] flex items-center justify-between gap-2">
+                  <span class="truncate">${c.name} <span class="text-xs text-slate-400 font-normal">(${c.la})</span></span>
+                  <span class="text-[10px] text-slate-400 shrink-0">Öffnen →</span>
+                </div>
                 <div class="text-[11px] font-bold text-sky-300 mb-0.5">${c.items}</div>
                 <p class="text-[11px] text-slate-300 leading-snug">${c.desc}</p>
               </div>
-            </div>`).join('')}
+            </button>`).join('')}
         </div>`;
     }
 
@@ -1928,6 +2027,36 @@
      *************************************************************************/
     const ROMAN_MIRROR_COST = 400;
     const ROMAN_MIRROR_GALLERY_DB = 'ludi_latini_mirror_gallery_v1';
+    function loadMirrorGallery() {
+      try {
+        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMirrorGalleryItem(item) {
+      if (!item || !item.imageDataUrl) return loadMirrorGallery();
+      const gallery = loadMirrorGallery();
+      gallery.unshift({
+        id: `m_${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        role: item.role || 'Römer',
+        imageDataUrl: item.imageDataUrl
+      });
+      const trimmed = gallery.slice(0, 6);
+      for (let i = trimmed.length; i > 0; i--) {
+        try {
+          localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(trimmed.slice(0, i)));
+          return trimmed.slice(0, i);
+        } catch (e) {
+          // Falls Speicher voll ist, älteren Eintrag verwerfen
+        }
+      }
+      return [];
+    }
     const ROMAN_MIRROR_ROLES = [
       { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
       { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
@@ -2193,6 +2322,7 @@
         });
 
         mirrorDraft.resultDataUrl = framedImage;
+        mirrorDraft.galleryItems = saveMirrorGalleryItem({ role: mirrorDraft.roleId, imageDataUrl: framedImage });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
         openRomanMirrorModal('studio');
