@@ -1914,6 +1914,75 @@
      *************************************************************************/
     let parentUnlocked = false;
 
+    function buildParentAnalytics() {
+      const totalVocab = VOCABULARY_DB.length;
+      const l3Vocab = VOCABULARY_DB.filter(v => v.lesson === 3);
+      const masteredL3 = l3Vocab.filter(v => getRecent7DayCount(v.id) >= 3).length;
+      const masteredTotal = VOCABULARY_DB.filter(v => getRecent7DayCount(v.id) >= 3).length;
+
+      const vocabEntries = Object.entries(state.vocabProgress || {});
+      const totalCorrectVocab = vocabEntries.reduce((sum, [, e]) => sum + (e.totalCorrect || 0), 0);
+      const totalWrongVocab = vocabEntries.reduce((sum, [, e]) => sum + (e.wrongCount || 0), 0);
+
+      const weakVocabs = VOCABULARY_DB
+        .map(v => {
+          const e = state.vocabProgress[v.id] || {};
+          const recent = getRecent7DayCount(v.id);
+          const wrong = e.wrongCount || 0;
+          const total = e.totalCorrect || 0;
+          return { v, recent, wrong, total, score: wrong * 3 - recent * 2 };
+        })
+        .filter(x => x.wrong > 0 || (x.v.lesson === 3 && x.recent === 0))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6);
+
+      const lessonStats = [0, 1, 2, 3].map(lesson => {
+        const list = VOCABULARY_DB.filter(v => v.lesson === lesson);
+        const done = list.filter(v => getRecent7DayCount(v.id) >= 3).length;
+        const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+        const label = lesson === 0 ? 'Salve!' : `Lektion ${lesson}`;
+        return { lesson, label, done, total: list.length, pct };
+      });
+
+      const conjStats = CONJUGATION_GROUPS.map(g => {
+        const verbs = GRAMMAR_VERBS.filter(v => v.group === g.id);
+        const masteredVerbs = verbs.filter(v => (state.verbMastery[v.inf] || 0) >= 2).length;
+        const totalHits = verbs.reduce((s, v) => s + (state.verbMastery[v.inf] || 0), 0);
+        const maxHits = verbs.length * 2;
+        const pct = maxHits ? Math.min(100, Math.round((totalHits / maxHits) * 100)) : 0;
+        return { id: g.id, label: g.label, masteredVerbs, totalVerbs: verbs.length, pct };
+      });
+
+      const rankInfo = getRankForXp(state.xp);
+      const nextRankPct = rankInfo.next
+        ? Math.max(0, Math.min(100, Math.round(((state.xp - rankInfo.current.minXp) / Math.max(1, rankInfo.next.minXp - rankInfo.current.minXp)) * 100)))
+        : 100;
+
+      const avgAccuracyProxy = (totalCorrectVocab + totalWrongVocab) > 0
+        ? Math.round((totalCorrectVocab / (totalCorrectVocab + totalWrongVocab)) * 100)
+        : (state.dailyStats.bestAccuracyToday || 0);
+
+      const arcadeHighs = state.arcadeHighscores || {};
+      const bestArcade = WEEKLY_GAMES.reduce((best, g) => {
+        const val = arcadeHighs[g.id] || 0;
+        return val > best.score ? { title: g.title, score: val } : best;
+      }, { title: 'Noch keine Runde', score: 0 });
+
+      return {
+        masteredL3,
+        totalL3: l3Vocab.length,
+        masteredTotal,
+        totalVocab,
+        avgAccuracyProxy,
+        lessonStats,
+        conjStats,
+        weakVocabs,
+        rankInfo,
+        nextRankPct,
+        bestArcade
+      };
+    }
+
     function renderParents() {
       const c = document.getElementById('app-content');
       if (!parentUnlocked) {
@@ -1930,10 +1999,98 @@
 
       c.innerHTML = `
         <div class="space-y-4 animate-pop pt-2">
+          ${(() => {
+            const a = buildParentAnalytics();
+            const daysCount = (state.weeklyStats.daysTrained || []).length;
+            return `
           <div class="card-roman-frame p-4 flex items-center justify-between">
-            <div><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Familien-Modus, Streak-Kulanz &amp; Backup</p></div>
+            <div><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Analysen, Familien-Modus, Kulanz &amp; Backup</p></div>
             <button onclick="parentUnlocked=false; renderParents();" class="px-3 py-1.5 rounded-xl border border-slate-600 text-xs font-bold">Sperren</button>
           </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="card-surface rounded-2xl p-3.5">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Lektion 3 gefestigt</div>
+              <div class="text-xl font-bold text-[#e6c36a] mt-0.5">${a.masteredL3} / ${a.totalL3}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Gesamt: ${a.masteredTotal}/${a.totalVocab} Vok.</div>
+            </div>
+            <div class="card-surface rounded-2xl p-3.5">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Trefferquote (Vok.)</div>
+              <div class="text-xl font-bold text-emerald-300 mt-0.5">${a.avgAccuracyProxy}%</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Heute bestes Erg.: ${state.dailyStats.bestAccuracyToday || 0}%</div>
+            </div>
+            <div class="card-surface rounded-2xl p-3.5">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Wochen-Aktivität</div>
+              <div class="text-xl font-bold text-sky-300 mt-0.5">${daysCount} / 7 Tage</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">L3-Treffer: ${state.weeklyStats.l3Correct || 0} • Gram.: ${state.weeklyStats.conjSolved || 0}</div>
+            </div>
+            <div class="card-surface rounded-2xl p-3.5">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Rang-Fortschritt</div>
+              <div class="text-sm font-bold text-amber-200 mt-0.5">${a.rankInfo.current.icon} ${a.rankInfo.current.name}</div>
+              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-1.5">
+                <div class="h-full bg-amber-400" style="width:${a.nextRankPct}%"></div>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">${a.rankInfo.next ? `Nächster: ${a.rankInfo.next.name} (${a.nextRankPct}%)` : 'Maximalrang erreicht'}</div>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
+            <h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">📚 Vokabel-Fortschritt nach Lektion</h3>
+            <div class="space-y-2.5">
+              ${a.lessonStats.map(ls => `
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-semibold text-slate-200">${ls.label}</span>
+                    <span class="text-slate-400">${ls.done}/${ls.total} (${ls.pct}%)</span>
+                  </div>
+                  <div class="h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div class="h-full bg-sky-400" style="width:${ls.pct}%"></div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
+            <h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">⚙️ Konjugationen (Meisterschaft)</h3>
+            <div class="space-y-2">
+              ${a.conjStats.map(cs => `
+                <div class="flex items-center justify-between gap-3 text-xs">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex justify-between mb-0.5">
+                      <span class="font-semibold text-slate-200 truncate">${cs.label}</span>
+                      <span class="text-slate-400 ml-2 shrink-0">${cs.masteredVerbs}/${cs.totalVerbs} Verben</span>
+                    </div>
+                    <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                      <div class="h-full bg-purple-400" style="width:${cs.pct}%"></div>
+                    </div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-sm text-rose-300">🎯 Wackelkandidaten &amp; Lücken</h3>
+              <span class="text-[10px] text-slate-400">Top 6</span>
+            </div>
+            ${a.weakVocabs.length ? `
+              <div class="space-y-1.5">
+                ${a.weakVocabs.map(w => `
+                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs">
+                    <div class="min-w-0">
+                      <span class="font-bold text-white">${w.v.displayLa}</span>
+                      <span class="text-slate-400 ml-1.5">– ${w.v.de}</span>
+                    </div>
+                    <span class="text-[10px] font-bold shrink-0 ${w.wrong > 0 ? 'text-rose-300' : 'text-amber-300'}">${w.wrong > 0 ? `${w.wrong}× Fehler` : 'Noch offen'}</span>
+                  </div>`).join('')}
+              </div>` : `<p class="text-xs text-emerald-300">Aktuell keine auffälligen Wackelkandidaten – super Stand!</p>`}
+            <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              <span>Arcade-Rekord: <b class="text-slate-200">${a.bestArcade.score} Pkt</b> (${a.bestArcade.title})</span>
+              <span>Runden heute: ${state.dailyStats.arcadeRoundsToday || 0}</span>
+            </div>
+          </div>
+            `;
+          })()}
 
           <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3">
             <div>
