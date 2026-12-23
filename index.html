@@ -2038,21 +2038,38 @@
     }
 
     function saveMirrorGalleryItem(item) {
-      if (!item || !item.imageDataUrl) return loadMirrorGallery();
+      const img = item && (item.image || item.imageDataUrl);
+      if (!img) return loadMirrorGallery();
+
+      const roleId = item.roleId || item.role || 'civis';
+      const roleObj = (typeof ROMAN_MIRROR_ROLES !== 'undefined'
+        ? ROMAN_MIRROR_ROLES.find(r => r.id === roleId)
+        : null) || {};
+      const label = item.label || roleObj.label || 'Römer';
+      const bannerTitle = item.bannerTitle || roleObj.bannerTitle || label;
+      const dateStr = item.date || (typeof getTodayStr === 'function' ? getTodayStr() : new Date().toISOString().slice(0, 10));
+
       const gallery = loadMirrorGallery();
-      gallery.unshift({
-        id: `m_${Date.now()}`,
-        createdAt: new Date().toISOString(),
-        role: item.role || 'Römer',
-        imageDataUrl: item.imageDataUrl
-      });
+      const entry = {
+        id: item.id || `m_${Date.now()}`,
+        createdAt: item.createdAt || new Date().toISOString(),
+        roleId,
+        role: roleId,
+        label,
+        bannerTitle,
+        date: dateStr,
+        image: img,
+        imageDataUrl: img
+      };
+
+      gallery.unshift(entry);
       const trimmed = gallery.slice(0, 6);
       for (let i = trimmed.length; i > 0; i--) {
         try {
           localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(trimmed.slice(0, i)));
           return trimmed.slice(0, i);
         } catch (e) {
-          // Falls Speicher voll ist, älteren Eintrag verwerfen
+          // Falls localStorage voll ist, ältesten Eintrag verwerfen
         }
       }
       return [];
@@ -2322,7 +2339,13 @@
         });
 
         mirrorDraft.resultDataUrl = framedImage;
-        mirrorDraft.galleryItems = saveMirrorGalleryItem({ role: mirrorDraft.roleId, imageDataUrl: framedImage });
+        mirrorDraft.galleryItems = saveMirrorGalleryItem({
+         roleId: roleObj.id,
+         label: roleObj.label,
+         bannerTitle: roleObj.bannerTitle || roleObj.label,
+         date: getTodayStr(),
+         image: framedImage
+        });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
         openRomanMirrorModal('studio');
