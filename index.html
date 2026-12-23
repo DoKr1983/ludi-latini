@@ -1927,12 +1927,13 @@
      * 7. PROFIL, MODALS, KONFETTI & SERVICE WORKER
      *************************************************************************/
     const ROMAN_MIRROR_COST = 400;
+    const ROMAN_MIRROR_GALLERY_DB = 'ludi_latini_mirror_gallery_v1';
     const ROMAN_MIRROR_ROLES = [
-      { id: 'civis', label: 'Civis (Bürger)', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
-      { id: 'matrona', label: 'Matrona (Frau)', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
-      { id: 'puer', label: 'Puer (Kind)', hint: 'Tunica, Bulla, Soleae', prompt: 'Dress the child in authentic ancient Roman boy attire (tunic, golden bulla amulet on a cord, soleae sandals).' },
-      { id: 'servus', label: 'Servus (Arbeiter)', hint: 'Kurze Tunica, Soleae', prompt: 'Dress the person in simple ancient Roman laborer/servant attire (short plain linen tunic, soleae sandals).' },
-      { id: 'gladiator', label: 'Gladiator', hint: 'Galea, Scutum, Gladius', prompt: 'Dress the person in authentic ancient Roman gladiator gear (armored manica, scutum shield, gladius, optional galea helmet).' }
+      { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
+      { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
+      { id: 'puer', label: 'Puer (Kind)', bannerTitle: 'CIVIS ROMANUS - PUER', hint: 'Tunica, Bulla, Soleae', prompt: 'Dress the child in authentic ancient Roman boy attire (knee-length linen tunic with red clavus stripe, golden bulla amulet on a cord, soleae sandals).' },
+      { id: 'servus', label: 'Servus (Arbeiter)', bannerTitle: 'SERVUS ROMANUS', hint: 'Kurze Tunica, Soleae', prompt: 'Dress the person in simple ancient Roman laborer/servant attire (short plain linen tunic, rope belt, soleae sandals).' },
+      { id: 'gladiator', label: 'Gladiator', bannerTitle: 'GLADIATOR ROMANUS', hint: 'Galea, Scutum, Gladius', prompt: 'Dress the person in authentic ancient Roman gladiator gear (armored manica, scutum shield, gladius, optional galea helmet).' }
     ];
 
     let mirrorDraft = {
@@ -1940,31 +1941,139 @@
       noHelmet: true,
       photoDataUrl: null,
       resultDataUrl: null,
-      statusMsg: ''
+      statusMsg: '',
+      tab: 'studio', // 'studio' | 'gallery'
+      galleryItems: []
     };
 
-    function openRomanMirrorModal() {
+    function loadMirrorGallery() {
+      try {
+        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveMirrorGalleryItem(item) {
+      let items = loadMirrorGallery();
+      items = [item, ...items].slice(0, 12); // max 12 Bilder lokal speichern (Quota-Schutz)
+      try {
+        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+      } catch (e) {
+        // Falls localStorage voll ist, älteste Einträge entfernen
+        while (items.length > 1) {
+          items.pop();
+          try {
+            localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+            break;
+          } catch (e2) {}
+        }
+      }
+      mirrorDraft.galleryItems = items;
+    }
+
+    function deleteMirrorGalleryItem(id) {
+      let items = loadMirrorGallery().filter(x => x.id !== id);
+      try {
+        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+      } catch (e) {}
+      mirrorDraft.galleryItems = items;
+      openRomanMirrorModal('gallery');
+    }
+
+    function openMirrorLightbox(id) {
+      const items = loadMirrorGallery();
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === item.roleId);
+      const title = item.bannerTitle || (roleObj ? roleObj.bannerTitle : 'LUDI LATINI');
+      openModal(`
+        <div class="space-y-3 text-center">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-roman text-sm font-bold text-[#e6c36a] truncate">${title}</h3>
+            <span class="text-[10px] text-slate-400 shrink-0">${item.date || ''}</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border-2 border-[#e6c36a]/70 bg-slate-950">
+            <img src="${item.image}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${item.image}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.png" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
+            <button type="button" onclick="deleteMirrorGalleryItem('${item.id}')" class="py-2.5 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">🗑 Löschen</button>
+          </div>
+          <button type="button" onclick="openRomanMirrorModal('gallery')" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">← Zurück zur Galerie</button>
+        </div>
+      `);
+    }
+
+    function openRomanMirrorModal(requestedTab) {
       if (!state.romanMirrorEnabled) {
         openModal(`<div class="text-center"><div class="text-4xl mb-2">🔒</div><h3 class="font-roman text-lg font-bold text-[#e6c36a] mb-2">Römer-Spiegel deaktiviert</h3><p class="text-xs text-slate-300 mb-4">Dieses Modul ist standardmäßig deaktiviert und muss erst im Eltern-Bereich freigeschaltet werden.</p><button onclick="closeModal()" class="btn-roman-cta">OK</button></div>`);
         return;
       }
+      if (requestedTab) mirrorDraft.tab = requestedTab;
+      mirrorDraft.galleryItems = loadMirrorGallery();
+
       const canAfford = (state.denare || 0) >= ROMAN_MIRROR_COST;
       const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
+      const galleryCount = mirrorDraft.galleryItems.length;
+
+      const tabsHtml = `
+        <div class="grid grid-cols-2 gap-1.5 mb-2">
+          <button type="button" onclick="openRomanMirrorModal('studio')" class="py-2 rounded-xl text-xs font-bold border ${mirrorDraft.tab === 'studio' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🪞 Neues Bild</button>
+          <button type="button" onclick="openRomanMirrorModal('gallery')" class="py-2 rounded-xl text-xs font-bold border ${mirrorDraft.tab === 'gallery' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🖼️ Galerie (${galleryCount})</button>
+        </div>
+      `;
+
+      if (mirrorDraft.tab === 'gallery') {
+        const gridHtml = galleryCount > 0
+          ? `<div class="grid grid-cols-2 gap-2.5 max-h-[55vh] overflow-y-auto pr-0.5">
+              ${mirrorDraft.galleryItems.map(item => `
+                <button type="button" onclick="openMirrorLightbox('${item.id}')" class="group text-left rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-900/80 hover:border-[#e6c36a] transition">
+                  <div class="aspect-[3/4] w-full bg-slate-950 overflow-hidden">
+                    <img src="${item.image}" alt="${item.bannerTitle || 'Römer-Bild'}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                  </div>
+                  <div class="p-1.5">
+                    <div class="text-[10px] font-bold text-[#e6c36a] truncate">${item.label || item.roleId}</div>
+                    <div class="text-[9px] text-slate-400">${item.date || ''} • Tippen für Großansicht</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>`
+          : `<div class="p-6 rounded-xl bg-slate-900/60 border border-slate-700 text-center text-xs text-slate-400">Noch keine Bilder in deiner Galerie. Erstelle dein erstes Römer-Foto im Tab <b>Neues Bild</b>!</div>`;
+
+        openModal(`
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-roman text-lg font-bold text-[#e6c36a]">🖼️ Deine Römer-Galerie</h3>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900 border border-[#e6c36a]/40 text-[#e6c36a]">${galleryCount} Bilder</span>
+            </div>
+            ${tabsHtml}
+            ${gridHtml}
+            <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
+          </div>
+        `);
+        return;
+      }
+
       openModal(`
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-roman text-lg font-bold text-[#e6c36a]">🪞 Römer-Spiegel</h3>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 border border-[#e6c36a]/60 text-[#e6c36a]">${ROMAN_MIRROR_COST} 🪙 / Bild</span>
           </div>
+          ${tabsHtml}
           <p class="text-xs text-slate-300 leading-relaxed">
-            Lade ein Ganzkörperfoto hoch und wähle eine Rolle. Gesicht, Pose und Hintergrund bleiben möglichst erhalten – die Umwandlung kostet <b>${ROMAN_MIRROR_COST} Denare</b> (aktuell: <b>${state.denare} 🪙</b>).
+            Lade ein Ganzkörperfoto hoch und wähle eine Rolle. Bestehende Kleidung wird vollständig ersetzt und die Person automatisch passend in den Rahmen eingepasst (<b>${state.denare} 🪙</b> verfügbar).
           </p>
 
           <div>
             <div class="text-[11px] font-bold text-slate-400 mb-1.5">1. Rolle wählen</div>
             <div class="grid grid-cols-2 gap-1.5">
               ${ROMAN_MIRROR_ROLES.map(r => `
-                <button type="button" onclick="mirrorDraft.roleId='${r.id}'; openRomanMirrorModal();" class="p-2 rounded-xl border text-left transition ${mirrorDraft.roleId === r.id ? 'border-[#e6c36a] bg-amber-500/20 text-white' : 'border-slate-700 bg-slate-900/60 text-slate-300'}">
+                <button type="button" onclick="mirrorDraft.roleId='${r.id}'; openRomanMirrorModal('studio');" class="p-2 rounded-xl border text-left transition ${mirrorDraft.roleId === r.id ? 'border-[#e6c36a] bg-amber-500/20 text-white' : 'border-slate-700 bg-slate-900/60 text-slate-300'}">
                   <div class="text-xs font-bold leading-tight">${r.label}</div>
                   <div class="text-[10px] text-slate-400">${r.hint}</div>
                 </button>
@@ -2030,7 +2139,7 @@
           mirrorDraft.photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
           mirrorDraft.resultDataUrl = null;
           mirrorDraft.statusMsg = 'Foto geladen. Jetzt Rolle prüfen und für 400 Denare umwandeln.';
-          openRomanMirrorModal();
+          openRomanMirrorModal('studio');
         };
         img.src = reader.result;
       };
@@ -2041,16 +2150,21 @@
       if (!mirrorDraft.photoDataUrl) return;
       if ((state.denare || 0) < ROMAN_MIRROR_COST) {
         mirrorDraft.statusMsg = `Nicht genug Denare! Du brauchst ${ROMAN_MIRROR_COST} 🪙.`;
-        openRomanMirrorModal();
+        openRomanMirrorModal('studio');
         return;
       }
       const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
-      const prompt = `${roleObj.prompt} ${roleObj.id === 'gladiator' && mirrorDraft.noHelmet ? 'Keep the face and hair clearly visible without a helmet.' : ''} Preserve the person's identity, face, body proportions, pose, and background.`;
+      const prompt = [
+        'IMPORTANT: Completely remove ALL modern clothing (t-shirts, hoodies, pants, trousers, jeans, leggings, socks, modern shoes) first so nothing from the original outfit remains visible anywhere.',
+        roleObj.prompt,
+        roleObj.id === 'gladiator' && mirrorDraft.noHelmet ? 'Keep the face and hair clearly visible without a helmet.' : '',
+        'FRAMING: Use a full-body shot slightly zoomed out with generous headroom above the head and space below the feet and to both sides, so that a decorative picture frame around the edges will never cover the head, shoulders, or feet.',
+        'Preserve the person\'s identity, face, body proportions, pose, and background.'
+      ].filter(Boolean).join(' ');
 
-      // Denare erst nach erfolgreicher Antwort oder direkt als Demo-Proxy-Aufruf abziehen:
       const endpoint = 'https://ludi-roma-mirror.doreen-kretzschmar.workers.dev/';
       mirrorDraft.statusMsg = '⏳ Verbindung zum Römer-Atelier wird aufgebaut...';
-      openRomanMirrorModal();
+      openRomanMirrorModal('studio');
 
       try {
         const resp = await fetch(endpoint, {
@@ -2062,18 +2176,29 @@
         const data = await resp.json();
         if (!data || !data.image) throw new Error('Kein Bild im Proxy-Response');
 
-        const framedImage = await applyRomanFrameAndLogo(data.image, roleObj.label);
+        const framedImage = await applyRomanFrameAndLogo(data.image, roleObj.bannerTitle || roleObj.label);
 
         state.denare -= ROMAN_MIRROR_COST;
         state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
         saveState();
+
+        // In lokale Galerie speichern
+        saveMirrorGalleryItem({
+          id: `mg_${Date.now()}`,
+          roleId: roleObj.id,
+          label: roleObj.label,
+          bannerTitle: roleObj.bannerTitle || roleObj.label,
+          date: getTodayStr(),
+          image: framedImage
+        });
+
         mirrorDraft.resultDataUrl = framedImage;
-        mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen.`;
+        mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
-        openRomanMirrorModal();
+        openRomanMirrorModal('studio');
       } catch (err) {
         mirrorDraft.statusMsg = `Noch kein Backend-Proxy unter <code>${endpoint}</code> verbunden (es wurden <b>keine</b> Denare abgezogen). Für echte Bildbearbeitung einfach einen Cloudflare/Vercel-Worker anbinden.`;
-        openRomanMirrorModal();
+        openRomanMirrorModal('studio');
       }
     }
 
@@ -2087,7 +2212,7 @@
       });
     }
 
-    async function applyRomanFrameAndLogo(imageDataUrl, roleLabel) {
+    async function applyRomanFrameAndLogo(imageDataUrl, bannerTitle) {
       const baseImg = await loadImageSafe(imageDataUrl);
 
       // 3:4 Ziel-Canvas (z.B. 900x1200 oder skaliert nach Bildgröße)
@@ -2098,24 +2223,32 @@
       canvas.height = targetH;
       const ctx = canvas.getContext('2d');
 
-      // Dunkler Hintergrund
+      // Dunkler Hintergrund hinter dem Bild (falls wir leicht rauszoomen)
       ctx.fillStyle = '#080f1a';
       ctx.fillRect(0, 0, targetW, targetH);
 
-      // Erzeugtes Bild im 3:4-Canvas per "cover" zentriert einpassen
+      // Sichtbarer Innenbereich innerhalb des Rahmens (damit Säulen/Banner oben & unten nichts verdecken)
+      const insetLeft = Math.round(targetW * 0.14);
+      const insetRight = Math.round(targetW * 0.14);
+      const insetTop = Math.round(targetH * 0.165);
+      const insetBottom = Math.round(targetH * 0.125);
+      const safeW = targetW - insetLeft - insetRight;
+      const safeH = targetH - insetTop - insetBottom;
+
+      // Bild mit "contain" in den sicheren Innenbereich einpassen (leichtes Rauszoomen statt Abschneiden!)
       const imgRatio = baseImg.width / baseImg.height;
-      const targetRatio = targetW / targetH;
+      const safeRatio = safeW / safeH;
       let drawW, drawH, offsetX, offsetY;
-      if (imgRatio > targetRatio) {
-        drawH = targetH;
-        drawW = drawH * imgRatio;
-        offsetX = (targetW - drawW) / 2;
-        offsetY = 0;
-      } else {
-        drawW = targetW;
+      if (imgRatio > safeRatio) {
+        drawW = safeW;
         drawH = drawW / imgRatio;
-        offsetX = 0;
-        offsetY = (targetH - drawH) / 2;
+        offsetX = insetLeft;
+        offsetY = insetTop + (safeH - drawH) / 2;
+      } else {
+        drawH = safeH;
+        drawW = drawH * imgRatio;
+        offsetX = insetLeft + (safeW - drawW) / 2;
+        offsetY = insetTop;
       }
       ctx.drawImage(baseImg, offsetX, offsetY, drawW, drawH);
 
@@ -2124,47 +2257,35 @@
         const frameImg = await loadImageSafe('./assets/rahmen_ludi_latini.png');
         ctx.drawImage(frameImg, 0, 0, targetW, targetH);
       } catch (frameErr) {
-        // Fallback: klassischer goldener Römer-Rahmen per Canvas
         const pad = Math.round(targetW * 0.045);
         ctx.strokeStyle = '#e6c36a';
         ctx.lineWidth = Math.max(4, Math.round(pad * 0.16));
         ctx.strokeRect(pad * 0.35, pad * 0.35, targetW - pad * 0.7, targetH - pad * 0.7);
+      }
 
-        ctx.strokeStyle = 'rgba(230, 195, 106, 0.75)';
-        ctx.lineWidth = Math.max(2, Math.round(pad * 0.07));
-        ctx.strokeRect(pad * 0.68, pad * 0.68, targetW - pad * 1.36, targetH - pad * 1.36);
+      // Rollen-Bezeichnung unten im Rahmen (z.B. "CIVIS ROMANUS - PUER")
+      if (bannerTitle) {
+        const labelText = bannerTitle.toUpperCase();
+        const fontSize = Math.max(18, Math.round(targetW * 0.028));
+        ctx.font = `700 ${fontSize}px Cinzel, Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
 
-        const cornerSize = Math.max(12, Math.round(pad * 0.34));
-        const corners = [
-          [pad * 0.35, pad * 0.35],
-          [targetW - pad * 0.35, pad * 0.35],
-          [pad * 0.35, targetH - pad * 0.35],
-          [targetW - pad * 0.35, targetH - pad * 0.35]
-        ];
-        ctx.fillStyle = '#e6c36a';
-        corners.forEach(([cx, cy]) => {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(Math.PI / 4);
-          ctx.fillRect(-cornerSize / 2, -cornerSize / 2, cornerSize, cornerSize);
-          ctx.restore();
-        });
+        const pillW = Math.min(targetW * 0.76, ctx.measureText(labelText).width + 52);
+        const pillH = Math.round(fontSize * 1.9);
+        const pillX = (targetW - pillW) / 2;
+        const pillY = Math.round(targetH * 0.895) - pillH / 2;
 
-        if (roleLabel) {
-          const fontSize = Math.max(18, Math.round(targetW * 0.032));
-          ctx.font = `bold ${fontSize}px Cinzel, serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          const bannerW = Math.min(targetW * 0.7, ctx.measureText(roleLabel).width + 48);
-          const bannerH = fontSize + 20;
-          ctx.fillStyle = 'rgba(8, 15, 26, 0.85)';
-          ctx.fillRect((targetW - bannerW) / 2, pad * 0.55, bannerW, bannerH);
-          ctx.strokeStyle = '#e6c36a';
-          ctx.lineWidth = 2;
-          ctx.strokeRect((targetW - bannerW) / 2, pad * 0.55, bannerW, bannerH);
-          ctx.fillStyle = '#e6c36a';
-          ctx.fillText(roleLabel, targetW / 2, pad * 0.55 + bannerH / 2);
-        }
+        ctx.fillStyle = 'rgba(10, 20, 36, 0.90)';
+        ctx.strokeStyle = '#e6c36a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f3d586';
+        ctx.fillText(labelText, targetW / 2, pillY + pillH / 2 + 1);
       }
 
       return canvas.toDataURL('image/png');
