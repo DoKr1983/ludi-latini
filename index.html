@@ -147,33 +147,17 @@
       transition: transform 0.12s ease, filter 0.2s ease;
     }
 
-    .btn-roman-cta:hover {
-      filter: brightness(1.08);
-    }
+    .btn-roman-cta:hover { filter: brightness(1.08); }
+    .btn-roman-cta:active:not(:disabled) { transform: translateY(2px) scale(0.99); }
+    .btn-roman-cta img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
 
-    .btn-roman-cta:active:not(:disabled) {
-      transform: translateY(2px) scale(0.99);
-    }
-
-    .btn-roman-cta img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    /* Theme-Filter gezielt auf Hintergrund/Dekor */
     body.theme-purpur .theme-tinted-asset,
     body.theme-torchlight .theme-tinted-asset {
       filter: hue-rotate(var(--theme-hue)) saturate(1.08);
     }
 
     /* === MENTOR-BEREICH === */
-    .mentor-section-full {
-      margin-left: -14px;
-      margin-right: -14px;
-    }
-
+    .mentor-section-full { margin-left: -14px; margin-right: -14px; }
     .mentor-niche-wrap {
       background: url('./assets/card-mentor-marcus.webp') no-repeat center bottom;
       background-size: cover;
@@ -187,13 +171,8 @@
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
       position: relative;
     }
-
     @media (max-width: 420px) {
-      .mentor-niche-wrap {
-        min-height: 190px;
-        padding: 52px 44px 0px 40px;
-        gap: 8px;
-      }
+      .mentor-niche-wrap { min-height: 190px; padding: 52px 44px 0px 40px; gap: 8px; }
     }
 
     .marcus-speech-bubble {
@@ -208,67 +187,30 @@
       flex: 1;
       min-width: 0;
     }
-
     .marcus-speech-bubble::before {
-      content: '';
-      position: absolute;
-      left: -11px;
-      top: 50%;
-      transform: translateY(-50%);
-      border-width: 8px 11px 8px 0;
-      border-style: solid;
-      border-color: transparent #c99d43 transparent transparent;
+      content: ''; position: absolute; left: -11px; top: 50%; transform: translateY(-50%);
+      border-width: 8px 11px 8px 0; border-style: solid; border-color: transparent #c99d43 transparent transparent;
     }
-
     .marcus-speech-bubble::after {
-      content: '';
-      position: absolute;
-      left: -8px;
-      top: 50%;
-      transform: translateY(-50%);
-      border-width: 6px 9px 6px 0;
-      border-style: solid;
-      border-color: transparent #f6ecd4 transparent transparent;
+      content: ''; position: absolute; left: -8px; top: 50%; transform: translateY(-50%);
+      border-width: 6px 9px 6px 0; border-style: solid; border-color: transparent #f6ecd4 transparent transparent;
     }
 
     .progress-wreath-wrapper {
-      position: relative;
-      width: 152px;
-      height: 152px;
+      position: relative; width: 152px; height: 152px;
       background: url('./assets/laurel-progress-wreath.webp') no-repeat center center;
       background-size: contain;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
     }
 
-    .cat-icon-medallion {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      border-radius: 9999px;
-      flex-shrink: 0;
-    }
+    .cat-icon-medallion { width: 34px; height: 34px; object-fit: contain; border-radius: 9999px; flex-shrink: 0; }
+    .game-medallion { width: 54px; height: 54px; object-fit: contain; border-radius: 9999px; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55)); }
 
-    .game-medallion {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      border-radius: 9999px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
-    }
-
-    .btn-3d {
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
+    .btn-3d { transition: transform 0.1s ease, box-shadow 0.1s ease; }
     .btn-3d:active:not(:disabled) { transform: translateY(3px); }
 
-    @keyframes popIn {
-      0% { transform: scale(0.95); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    @keyframes popIn { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     @keyframes shake {
@@ -284,106 +226,90 @@
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
     .victory-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      border: 2px solid rgba(230, 195, 106, 0.75); background: #080f1a;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); margin-bottom: 16px;
+    }
+    .victory-speech-bubble {
+      position: absolute; top: 10px; right: 10px; max-width: 56%; z-index: 15;
+      background: linear-gradient(180deg, #fdf6e3 0%, #f1e3c6 100%);
+      color: #1e293b; border: 2px solid #c99d43; border-radius: 14px; padding: 8px 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      animation: bubblePop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; text-align: left;
+    }
+    .victory-speech-bubble::before {
+      content: ''; position: absolute; left: 26%; bottom: -11px;
+      border-width: 11px 8px 0 8px; border-style: solid; border-color: #c99d43 transparent transparent transparent;
+    }
+    .victory-speech-bubble::after {
+      content: ''; position: absolute; left: 26%; bottom: -8px; margin-left: 1px;
+      border-width: 9px 7px 0 7px; border-style: solid; border-color: #f1e3c6 transparent transparent transparent;
+    }
+
+    @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .typing-cursor { display: inline-block; width: 2px; height: 1em; background: #9e7322; margin-left: 2px; vertical-align: -2px; animation: cursorBlink 0.75s step-end infinite; }
+
+    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+
+    .progress-ring-track { stroke: rgba(212, 166, 70, 0.18); }
+    .progress-ring-fill { stroke: #eab308; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6)); }
+
+    /* === HISTORIE-ATLAS HOTSPOTS === */
+    .atlas-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 2px solid rgba(230, 195, 106, 0.75);
-      background: #080f1a;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      margin-bottom: 16px;
+      border: 2px solid rgba(230, 195, 106, 0.7);
+      background: #e9dec8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
-
-    .victory-speech-bubble {
+    .hotspot-pin {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      max-width: 56%;
-      z-index: 15;
-      background: linear-gradient(180deg, #fdf6e3 0%, #f1e3c6 100%);
-      color: #1e293b;
-      border: 2px solid #c99d43;
-      border-radius: 14px;
-      padding: 8px 12px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      animation: bubblePop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      text-align: left;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #b91c1c 0%, #6b1111 100%);
+      border: 2px solid #f7e3a6;
+      color: #fff3d1;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      z-index: 5;
     }
-
-    .victory-speech-bubble::before {
-      content: '';
-      position: absolute;
-      left: 26%;
-      bottom: -11px;
-      border-width: 11px 8px 0 8px;
-      border-style: solid;
-      border-color: #c99d43 transparent transparent transparent;
+    .hotspot-pin:hover,
+    .hotspot-pin.active {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: linear-gradient(180deg, #eab308 0%, #a16207 100%);
+      color: #1c1406;
+      z-index: 10;
     }
-
-    .victory-speech-bubble::after {
-      content: '';
-      position: absolute;
-      left: 26%;
-      bottom: -8px;
-      margin-left: 1px;
-      border-width: 9px 7px 0 7px;
-      border-style: solid;
-      border-color: #f1e3c6 transparent transparent transparent;
+    .hotspot-pin.quiz-correct {
+      background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
     }
-
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: #9e7322;
-      margin-left: 2px;
-      vertical-align: -2px;
-      animation: cursorBlink 0.75s step-end infinite;
-    }
-
-    #confetti-canvas {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 100;
-    }
-
-    .progress-ring-track {
-      stroke: rgba(212, 166, 70, 0.18);
-    }
-    .progress-ring-fill {
-      stroke: #eab308;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.5s ease;
-      filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6));
+    .hotspot-pin.quiz-wrong {
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      animation: shake 0.35s ease-in-out;
     }
 
     /* === MINI-GAME CANVAS === */
     .arcade-canvas {
-      width: 100%;
-      height: 250px;
-      border-radius: 14px;
+      width: 100%; height: 250px; border-radius: 14px;
       border: 2px solid rgba(230, 195, 106, 0.7);
       background: linear-gradient(180deg, #0b1629 0%, #162642 100%);
-      display: block;
-      touch-action: none;
+      display: block; touch-action: none;
     }
 
     /* === FOOTER KOMPLETT GOLD === */
-    #bottom-nav .nav-btn {
-      color: var(--gold);
-    }
-    #bottom-nav .nav-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      margin-bottom: 2px;
-      flex-shrink: 0;
-    }
+    #bottom-nav .nav-btn { color: var(--gold); }
+    #bottom-nav .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; margin-bottom: 2px; flex-shrink: 0; }
   </style>
 </head>
 <body class="flex flex-col pb-24">
@@ -606,23 +532,23 @@
     ];
 
     const PRONOUN_VERB_POOL = [
-      { laObj: 'mē', deObj: 'mich', laObjShort: 'mich' },
-      { laObj: 'tē', deObj: 'dich', laObjShort: 'dich' },
-      { laObj: 'nōs', deObj: 'uns', laObjShort: 'uns' },
-      { laObj: 'vōs', deObj: 'euch', laObjShort: 'euch' },
-      { laObj: 'eum', deObj: 'ihn', laObjShort: 'ihn' },
-      { laObj: 'eam', deObj: 'sie', laObjShort: 'sie' },
-      { laObj: 'eōs', deObj: 'sie', laObjShort: 'sie' }
+      { laObj: 'mē', deObj: 'mich' },
+      { laObj: 'tē', deObj: 'dich' },
+      { laObj: 'nōs', deObj: 'uns' },
+      { laObj: 'vōs', deObj: 'euch' },
+      { laObj: 'eum', deObj: 'ihn' },
+      { laObj: 'eam', deObj: 'sie' },
+      { laObj: 'eōs', deObj: 'sie' }
     ];
 
     const VERB_SENTENCE_POOL = [
-      { stemLa: 'dēlect', sg3: 'dēlectat', pl3: 'dēlectant', sg3De: 'erfreut', pl3De: 'erfreuen', sg1: 'dēlectō', sg1De: 'erfreue' },
-      { stemLa: 'quaer', sg3: 'quaerit', pl3: 'quaerunt', sg3De: 'sucht', pl3De: 'suchen', sg1: 'quaerō', sg1De: 'suche' },
-      { stemLa: 'voc', sg3: 'vocat', pl3: 'vocant', sg3De: 'ruft', pl3De: 'rufen', sg1: 'vocō', sg1De: 'rufe' },
-      { stemLa: 'vid', sg3: 'videt', pl3: 'vident', sg3De: 'sieht', pl3De: 'sehen', sg1: 'videō', sg1De: 'sehe' },
-      { stemLa: 'am', sg3: 'amat', pl3: 'amant', sg3De: 'liebt', pl3De: 'lieben', sg1: 'amō', sg1De: 'liebe' },
-      { stemLa: 'adiuv', sg3: 'adiuvat', pl3: 'adiuvant', sg3De: 'hilft', pl3De: 'helfen', sg1: 'adiuvō', sg1De: 'helfe' },
-      { stemLa: 'salūt', sg3: 'salūtat', pl3: 'salūtant', sg3De: 'grüßt', pl3De: 'grüßen', sg1: 'salūtō', sg1De: 'grüße' }
+      { sg3: 'dēlectat', pl3: 'dēlectant', sg3De: 'erfreut', pl3De: 'erfreuen', sg1: 'dēlectō', sg1De: 'erfreue' },
+      { sg3: 'quaerit', pl3: 'quaerunt', sg3De: 'sucht', pl3De: 'suchen', sg1: 'quaerō', sg1De: 'suche' },
+      { sg3: 'vocat', pl3: 'vocant', sg3De: 'ruft', pl3De: 'rufen', sg1: 'vocō', sg1De: 'rufe' },
+      { sg3: 'videt', pl3: 'vident', sg3De: 'sieht', pl3De: 'sehen', sg1: 'videō', sg1De: 'sehe' },
+      { sg3: 'amat', pl3: 'amant', sg3De: 'liebt', pl3De: 'lieben', sg1: 'amō', sg1De: 'liebe' },
+      { sg3: 'adiuvat', pl3: 'adiuvant', sg3De: 'hilft', pl3De: 'helfen', sg1: 'adiuvō', sg1De: 'helfe' },
+      { sg3: 'salūtat', pl3: 'salūtant', sg3De: 'grüßt', pl3De: 'grüßen', sg1: 'salūtō', sg1De: 'grüße' }
     ];
 
     function buildDynamicPronounSentenceTask() {
@@ -668,7 +594,6 @@
     }
 
     const HISTORY_QUESTIONS = [
-      // Lektion 3 – Villa rustica & Landwirtschaft
       { id: 'h_l3_1', lesson: 3, tag: 'Lektion 3 • Villa rustica', question: 'Wer leitete auf einer römischen villa rustica als Gutsverwalter die Sklaven und Arbeiter an?', options: ['Der vilicus', 'Der paedagogus', 'Der praetor', 'Der pater familias in Rom'], correct: 'Der vilicus', explanation: 'Der Gutsverwalter auf dem Landgut hieß vilicus.' },
       { id: 'h_l3_1b', lesson: 3, tag: 'Lektion 3 • Zuordnung', question: 'Welche Aufgabe hatte der vilicus auf dem Landgut?', options: ['Er überwachte Arbeit, Ernte und Sklaven vor Ort.', 'Er leitete Senatssitzungen in Rom.', 'Er unterrichtete nur Mädchen im Lesen.', 'Er baute Aquädukte in Germanien.'], correct: 'Er überwachte Arbeit, Ernte und Sklaven vor Ort.', explanation: 'Der vilicus vertrat den oft abwesenden Grundherrn.' },
       { id: 'h_l3_2', lesson: 3, tag: 'Lektion 3 • Fehler-Detektiv', question: 'Was stimmt NICHT? „In Italien baute man vor allem Kartoffeln, Wein, Oliven, Obst und Gemüse an.“', options: ['Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', 'Oliven wuchsen nur in Germanien.', 'Wein war unbekannt.', 'Gemüse war verboten.'], correct: 'Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', explanation: 'Kartoffeln kamen erst viel später nach Europa. Hauptgetreide war Weizen.' },
@@ -676,17 +601,82 @@
       { id: 'h_l3_6', lesson: 3, tag: 'Lektion 3 • Landwirtschaft', question: 'Wie nannte man besonders große landwirtschaftliche Großbetriebe?', options: ['Latifundien', 'Insulae', 'Tabernae', 'Latrinae'], correct: 'Latifundien', explanation: 'Riesige Großbetriebe hießen Latifundien.' },
       { id: 'h_l3_7', lesson: 3, tag: 'Lektion 3 • Alltag auf dem Land', question: 'Warum lebten viele wohlhabende Römer zeitweise auf einer villa rustica?', options: ['Zur Erholung, Verwaltung der Güter und wegen der Ernte.', 'Weil Städte im Sommer geschlossen waren.', 'Um Steuern zu sparen.', 'Weil es dort keine Sklaven gab.'], correct: 'Zur Erholung, Verwaltung der Güter und wegen der Ernte.', explanation: 'Die Villa rustica verband Wirtschaft und Landleben.' },
       { id: 'h_l3_8', lesson: 3, tag: 'Lektion 3 • Tiere & Arbeit', question: 'Wofür wurden Ochsen (boves) auf dem Landgut besonders gebraucht?', options: ['Zum Pflügen und Ziehen schwerer Lasten.', 'Als Wachhunde vor dem Tor.', 'Für Wagenrennen im Circus.', 'Als Reittiere für Boten.'], correct: 'Zum Pflügen und Ziehen schwerer Lasten.', explanation: 'Rinder/Ochsen waren unverzichtbare Zugtiere.' },
-
-      // Lektion 2 – Namen, Familie & Haus
       { id: 'h_l2_2', lesson: 2, tag: 'Lektion 2 • Namen', question: 'Publius Cornelius Priscus: Welcher Teil ist das Nomen gentile (Familienname)?', options: ['Cornelius', 'Publius', 'Priscus', 'Alle drei'], correct: 'Cornelius', explanation: 'Publius = Praenomen, Cornelius = Nomen gentile, Priscus = Cognomen.' },
       { id: 'h_l2_2b', lesson: 2, tag: 'Lektion 2 • Namenssystem', question: 'Wofür stand bei einem römischen Mann das Praenomen (z. B. Publius)?', options: ['Für den persönlichen Rufnamen.', 'Für den Stamm der Ehefrau.', 'Für den Geburtsort.', 'Für den Rang im Militär.'], correct: 'Für den persönlichen Rufnamen.', explanation: 'Das Praenomen war der Vorname innerhalb der Familie.' },
       { id: 'h_l2_3', lesson: 2, tag: 'Lektion 2 • Haus & Hof', question: 'Wo befand sich im römischen Haus meist das Wasserbecken (Impluvium)?', options: ['Im Atrium', 'In der Culina', 'Im Schlafzimmer', 'Auf dem Dachboden'], correct: 'Im Atrium', explanation: 'Durch die Dachöffnung fiel Regenwasser ins Impluvium im Atrium.' },
       { id: 'h_l2_4', lesson: 2, tag: 'Lektion 2 • Säulenhof', question: 'Was bezeichnet das Peristylium?', options: ['Einen von Säulen umgebenen Innenhof/Garten.', 'Eine öffentliche Thermenanlage.', 'Den Marktplatz der Stadt.', 'Ein römisches Kriegsschiff.'], correct: 'Einen von Säulen umgebenen Innenhof/Garten.', explanation: 'Das Peristylium war der grüne Säulenhof im hinteren Hausteil.' },
-
-      // Lektion 1 – Wohnen & Gesellschaft
       { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus mit Atrium?', options: ['domus', 'insula', 'taberna', 'latrina'], correct: 'domus', explanation: 'Die domus war das Stadthaus reicher Römer.' },
       { id: 'h_l1_2', lesson: 1, tag: 'Lektion 1 • Mietshaus', question: 'Was war eine insula im antiken Rom?', options: ['Ein mehrstöckiges Mietshaus für viele Familien.', 'Eine kleine Insel im Tiber.', 'Ein Tempel für Jupiter.', 'Ein Triumphbogen.'], correct: 'Ein mehrstöckiges Mietshaus für viele Familien.', explanation: 'Insulae waren Wohnblöcke, oft ohne eigenes Wasser.' },
       { id: 'h_l1_3', lesson: 1, tag: 'Lektion 1 • Handel', question: 'Was fand man typischerweise in einer taberna?', options: ['Läden, Werkstätten oder Imbissstände.', 'Gerichtsverhandlungen.', 'Gladiatorenkämpfe.', 'Bibliotheken.'], correct: 'Läden, Werkstätten oder Imbissstände.', explanation: 'Tabernae lagen oft straßenseitig an Häusern.' }
+    ];
+
+    /*************************************************************************
+     * 1b. HISTORIE-ATLAS: STADTVILLA (DOMUS) & RÖMISCHE KLEIDUNG
+     *************************************************************************/
+    const DOMUS_IMAGE_SRC = './assets/historie-domus-grundriss.webp';
+
+    const DOMUS_HOTSPOTS = [
+      { id: 'vestibulum', num: 1, x: 25, y: 72, la: 'Vestibulum / Ianua', de: 'Eingang & Haustür', desc: 'Durch die große Haustür (ianua) betrat man das Haus.', quiz: 'Wo betraten Besucher von der Straße aus die Stadtvilla?' },
+      { id: 'taberna', num: 2, x: 18, y: 58, la: 'Taberna', de: 'Laden / Werkstatt', desc: 'Straßenseitige Räume, oft an Händler oder Handwerker vermietet.', quiz: 'Welcher Raum war zur Straße hin als Laden vermietet?' },
+      { id: 'atrium', num: 3, x: 38, y: 60, la: 'Atrium', de: 'Empfangshalle', desc: 'Der große Haupt- und Empfangsraum der Familie mit Dachöffnung.', quiz: 'Wie heißt die große Empfangshalle im vorderen Hausteil?' },
+      { id: 'impluvium', num: 4, x: 43, y: 64, la: 'Impluvium', de: 'Regenwasserbecken', desc: 'Flaches Becken in der Mitte des Atriums zum Auffangen von Regenwasser.', quiz: 'Wo wurde das Regenwasser im Atrium aufgefangen?' },
+      { id: 'tablinum', num: 5, x: 48, y: 47, la: 'Tablinum', de: 'Arbeitszimmer', desc: 'Hier bewahrte der Hausherr (pater familias) wichtige Dokumente auf.', quiz: 'In welchem Raum arbeitete der Hausherr?' },
+      { id: 'peristylium', num: 6, x: 64, y: 38, la: 'Peristylium', de: 'Säulenhof & Garten', desc: 'Ruhiger Innenhof mit Säulen, Garten und Brunnen für die Familie.', quiz: 'Wo liegt der von Säulen umgebene Gartenhof?' },
+      { id: 'cubiculum', num: 7, x: 56, y: 74, la: 'Cubiculum', de: 'Schlafzimmer', desc: 'Kleine, einfache Schlafräume rund um den Innenhof.', quiz: 'Tippe auf ein Schlafzimmer (cubiculum).' },
+      { id: 'triclinium', num: 8, x: 65, y: 57, la: 'Triclinium', de: 'Speisezimmer', desc: 'Hier speiste man auf drei Liegen (clinae) rund um einen Tisch.', quiz: 'Wo aß die Familie im Liegen?' },
+      { id: 'culina', num: 9, x: 78, y: 46, la: 'Culina', de: 'Küche', desc: 'Hier bereiteten die Sklaven die Mahlzeiten (cena) am Herd zu.', quiz: 'In welchem Raum wurde gekocht?' },
+      { id: 'latrina', num: 10, x: 84, y: 36, la: 'Latrina', de: 'Toilette', desc: 'Die private Toilette lag meist direkt neben der Küche (Abwasser).', quiz: 'Wo befand sich die Toilette (latrina)?' }
+    ];
+
+    const ROMAN_CLOTHING_DB = [
+      {
+        id: 'civis',
+        name: 'Römischer Bürger',
+        la: 'Civis / Togatus',
+        img: './assets/kleidung-civis.webp',
+        items: 'Toga, Tunica, Calcei',
+        desc: 'Freie römische Bürger trugen bei offiziellen Anlässen die große weiße Toga über der Tunica und geschlossene Schuhe (calcei).'
+      },
+      {
+        id: 'matrona',
+        name: 'Römische Frau',
+        la: 'Matrona',
+        img: './assets/kleidung-matrona.webp',
+        items: 'Stola, Palla, Tunica',
+        desc: 'Verheiratete Frauen trugen über der Tunica das lange Gewand (stola) und draußen den großen Umhang/Schal (palla).'
+      },
+      {
+        id: 'puer',
+        name: 'Römisches Kind',
+        la: 'Puer',
+        img: './assets/kleidung-puer.webp',
+        items: 'Tunica, Bulla, Soleae',
+        desc: 'Freigeborene Jungen trugen eine Tunica und das goldene Schutzamulett (bulla) um den Hals.'
+      },
+      {
+        id: 'servus',
+        name: 'Sklave / Arbeiter',
+        la: 'Servus',
+        img: './assets/kleidung-servus.webp',
+        items: 'Kurze Tunica, Soleae',
+        desc: 'Sklaven trugen eine einfache, kurze Arbeits-Tunica und schlichte Sandalen (soleae) – keine Toga!'
+      },
+      {
+        id: 'gladiator',
+        name: 'Gladiator',
+        la: 'Gladiator',
+        img: './assets/kleidung-gladiator.webp',
+        items: 'Galea, Scutum, Gladius',
+        desc: 'Kämpfer in der Arena trugen Schutzausrüstung wie Helm (galea), Armschutz (manica), Schild (scutum) und Kurzschwert (gladius).'
+      }
+    ];
+
+    const CLOTHING_QUIZ = [
+      { q: 'Wer durfte bei offiziellen Anlässen die Toga tragen?', correct: 'civis', hint: 'Nur freie römische Bürger.' },
+      { q: 'Wer trug eine Stola und eine Palla?', correct: 'matrona', hint: 'Typisch für verheiratete römische Frauen.' },
+      { q: 'Wer trug die goldene Bulla als Schutzamulett?', correct: 'puer', hint: 'Freigeborene römische Jungen.' },
+      { q: 'Wer trug bei der Arbeit eine einfache kurze Tunica und keine Toga?', correct: 'servus', hint: 'Sklaven und Arbeiter.' },
+      { q: 'Wer kämpfte mit Helm (galea), Schild (scutum) und Kurzschwert?', correct: 'gladiator', hint: 'Der Kämpfer in der Arena.' }
     ];
 
     /*************************************************************************
@@ -763,10 +753,7 @@
       let current = XP_RANKS[0];
       let next = XP_RANKS[1] || null;
       for (let i = 0; i < XP_RANKS.length; i++) {
-        if (xp >= XP_RANKS[i].minXp) {
-          current = XP_RANKS[i];
-          next = XP_RANKS[i + 1] || null;
-        }
+        if (xp >= XP_RANKS[i].minXp) { current = XP_RANKS[i]; next = XP_RANKS[i + 1] || null; }
       }
       return { current, next };
     }
@@ -805,8 +792,7 @@
         const parsed = JSON.parse(raw);
         const base = defaultState('Niklas');
         const merged = {
-          ...base,
-          ...parsed,
+          ...base, ...parsed,
           userName: (parsed.userName && parsed.userName.trim()) ? parsed.userName.trim() : 'Niklas',
           familyModeEnabled: !!parsed.familyModeEnabled,
           activeTheme: ['theme_schiefer', 'theme_purpur', 'theme_torchlight'].includes(parsed.activeTheme) ? parsed.activeTheme : 'theme_schiefer',
@@ -819,7 +805,6 @@
           arcadeUpgrades: parsed.arcadeUpgrades || [],
           arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0, ...(parsed.arcadeHighscores || {}) }
         };
-
         if (merged.weekKey !== getMondayWeekKey()) {
           merged.weekKey = getMondayWeekKey();
           merged.weeklyStats = { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] };
@@ -828,9 +813,7 @@
           merged.dailyStats = { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 };
         }
         return merged;
-      } catch (e) {
-        return defaultState('Niklas');
-      }
+      } catch (e) { return defaultState('Niklas'); }
     }
 
     function saveState() {
@@ -862,8 +845,6 @@
       document.getElementById('stat-xp').textContent = state.xp.toLocaleString('de-DE');
       const r = getRankForXp(state.xp);
       document.getElementById('header-title-badge').innerHTML = `<span>${r.current.icon} ${r.current.name}</span> <span class="opacity-60">✎</span>`;
-      const rot = getCurrentGameRotationInfo();
-      // Gold-SVG im Footer beibehalten (nicht mit buntem Emoji überschreiben)
       const dot = document.getElementById('arcade-badge-dot');
       if (state.dailyStats.arcadeUnlocked) dot.classList.remove('hidden'); else dot.classList.add('hidden');
       applyTheme();
@@ -965,14 +946,8 @@
         const pIdx = Math.floor(Math.random() * 6);
         const wrong = shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== pIdx)).slice(0, 3);
         grammars.push({
-          category: 'grammar',
-          grammarSubType: 'two_step',
-          step: 1,
-          verb: verb,
-          pIdx: pIdx,
-          badge: 'Konjugation (2 Stufen)',
-          step1Done: false,
-          step1Correct: false,
+          category: 'grammar', grammarSubType: 'two_step', step: 1, verb, pIdx,
+          badge: 'Konjugation (2 Stufen)', step1Done: false, step1Correct: false,
           options: shuffle([verb.deForms[pIdx], ...wrong.map(x => verb.deForms[x])]),
           correct: verb.deForms[pIdx],
           explanation: `${verb.inf} (${verb.meaning}): „${verb.forms[pIdx]}“ = ${verb.deForms[pIdx]} (${PERSON_LABELS[pIdx]}).`
@@ -988,10 +963,7 @@
 
       currentSession = {
         tasks: shuffle([...vocabs, ...grammars, ...histories]),
-        currentIndex: 0,
-        correctCount: 0,
-        secondsRemaining: 600,
-        answered: false,
+        currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false,
         isBonusRound: state.dailyStats.sessionsCompleted >= 1
       };
       document.getElementById('bottom-nav').classList.add('hidden');
@@ -1024,7 +996,6 @@
         const masteryCount = state.verbMastery[t.verb.inf] || 0;
         const showHelp = masteryCount < 2;
         const grpObj = CONJUGATION_GROUPS.find(g => g.id === t.verb.group);
-
         if (t.step === 1) {
           bodyHtml = `
             <div class="flex items-center justify-between gap-2 mb-2">
@@ -1079,43 +1050,21 @@
       const grpObj = CONJUGATION_GROUPS.find(g => g.id === t.verb.group);
       if (ok) {
         state.verbMastery[t.verb.inf] = (state.verbMastery[t.verb.inf] || 0) + 1;
-        state.xp += 10;
-        saveState();
+        state.xp += 10; saveState();
         fb.classList.remove('hidden');
-        fb.innerHTML = `
-          <div class="rounded-2xl p-4 border-2 animate-pop bg-emerald-500/15 border-emerald-500 text-emerald-100">
-            <div class="flex items-center gap-3 mb-2">
-              <img src="./assets/marcus-enc.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
-              <div class="font-bold text-base">🎉 Richtig erkannt! (${grpObj.label})</div>
-            </div>
-            <p class="text-xs opacity-90 mb-3">${state.verbMastery[t.verb.inf] >= 2 ? 'Super! Ab sofort kennst du dieses Verb ohne Hilfe.' : `Stark! Noch ${2 - state.verbMastery[t.verb.inf]}× richtig, dann entfällt die Hilfe.`}</p>
-            <button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-emerald-600 text-sm">Weiter zu Schritt 2 →</button>
-          </div>`;
+        fb.innerHTML = `<div class="rounded-2xl p-4 border-2 animate-pop bg-emerald-500/15 border-emerald-500 text-emerald-100"><div class="flex items-center gap-3 mb-2"><img src="./assets/marcus-enc.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-base">🎉 Richtig erkannt! (${grpObj.label})</div></div><p class="text-xs opacity-90 mb-3">${state.verbMastery[t.verb.inf] >= 2 ? 'Super! Ab sofort kennst du dieses Verb ohne Hilfe.' : `Stark! Noch ${2 - state.verbMastery[t.verb.inf]}× richtig, dann entfällt die Hilfe.`}</p><button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-emerald-600 text-sm">Weiter zu Schritt 2 →</button></div>`;
       } else {
         fb.classList.remove('hidden');
-        fb.innerHTML = `
-          <div class="rounded-2xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100">
-            <div class="flex items-center gap-3 mb-2">
-              <img src="./assets/marcus-tip.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
-              <div class="font-bold text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div>
-            </div>
-            <p class="text-xs opacity-90 mb-3">${grpObj.clue}</p>
-            <button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-rose-600 text-sm">Weiter zu Schritt 2 →</button>
-          </div>`;
+        fb.innerHTML = `<div class="rounded-2xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100"><div class="flex items-center gap-3 mb-2"><img src="./assets/marcus-tip.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div></div><p class="text-xs opacity-90 mb-3">${grpObj.clue}</p><button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-rose-600 text-sm">Weiter zu Schritt 2 →</button></div>`;
       }
     }
 
-    function goToConjStep2() {
-      const t = currentSession.tasks[currentSession.currentIndex];
-      t.step = 2;
-      renderSessionTask();
-    }
+    function goToConjStep2() { currentSession.tasks[currentSession.currentIndex].step = 2; renderSessionTask(); }
 
     function answerTask(optIdx) {
       if (currentSession.answered) return;
       const t = currentSession.tasks[currentSession.currentIndex];
-      const chosen = t.options[optIdx];
-      const ok = chosen === (t.correctAnswer || t.correct);
+      const ok = t.options[optIdx] === (t.correctAnswer || t.correct);
       if (t.vocabId) recordVocabResult(t.vocabId, ok);
       if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
       showFeedback(ok, ok ? 'Optime! Richtig!' : 'Nicht ganz richtig', t.explanation);
@@ -1128,8 +1077,7 @@
       const val = normalizeLatin(inp.value);
       const t = currentSession.tasks[currentSession.currentIndex];
       let ok = false;
-      const list = t.acceptedAnswers || [t.correct];
-      for (const a of list) {
+      for (const a of (t.acceptedAnswers || [t.correct])) {
         const na = normalizeLatin(a);
         if (val === na || (na.length >= 4 && levenshtein(val, na) === 1)) { ok = true; break; }
       }
@@ -1149,120 +1097,51 @@
       saveState();
       const fb = document.getElementById('feedback-area');
       fb.classList.remove('hidden');
-      const marcusImg = ok ? './assets/marcus-enc.webp' : './assets/marcus-tip.webp';
-      fb.innerHTML = `
-        <div class="rounded-2xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}">
-          <div class="flex items-center gap-3 mb-2">
-            <img src="${marcusImg}" alt="Marcus" class="w-14 h-14 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" />
-            <div class="font-bold text-lg">${ok ? '🎉' : '💡'} ${title}</div>
-          </div>
-          <p class="text-sm opacity-90 mb-4">${msg}</p>
-          <button onclick="nextTask()" class="btn-3d w-full py-3 rounded-xl font-bold text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button>
-        </div>`;
+      fb.innerHTML = `<div class="rounded-2xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}"><div class="flex items-center gap-3 mb-2"><img src="${ok ? './assets/marcus-enc.webp' : './assets/marcus-tip.webp'}" alt="Marcus" class="w-14 h-14 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-lg">${ok ? '🎉' : '💡'} ${title}</div></div><p class="text-sm opacity-90 mb-4">${msg}</p><button onclick="nextTask()" class="btn-3d w-full py-3 rounded-xl font-bold text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button></div>`;
     }
 
-    function nextTask() {
-      currentSession.currentIndex++;
-      currentSession.answered = false;
-      renderSessionTask();
-    }
+    function nextTask() { currentSession.currentIndex++; currentSession.answered = false; renderSessionTask(); }
 
     let victoryTypingTimer = null;
-
     function typeVictoryQuote(text) {
-      if (victoryTypingTimer) {
-        clearInterval(victoryTypingTimer);
-        victoryTypingTimer = null;
-      }
+      if (victoryTypingTimer) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; }
       const el = document.getElementById('victory-quote-text');
       if (!el) return;
       el.innerHTML = '<span class="typing-cursor"></span>';
       let i = 0;
       victoryTypingTimer = setInterval(() => {
-        if (!document.getElementById('victory-quote-text')) {
-          clearInterval(victoryTypingTimer);
-          victoryTypingTimer = null;
-          return;
-        }
+        if (!document.getElementById('victory-quote-text')) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; return; }
         i++;
-        const shown = text.slice(0, i);
-        el.innerHTML = i < text.length
-          ? `${shown}<span class="typing-cursor"></span>`
-          : shown;
-        if (i >= text.length) {
-          clearInterval(victoryTypingTimer);
-          victoryTypingTimer = null;
-        }
+        el.innerHTML = i < text.length ? `${text.slice(0, i)}<span class="typing-cursor"></span>` : text;
+        if (i >= text.length) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; }
       }, 36);
     }
 
     function exitSessionNow() {
       if (timerInterval) clearInterval(timerInterval);
-      if (victoryTypingTimer) {
-        clearInterval(victoryTypingTimer);
-        victoryTypingTimer = null;
-      }
+      if (victoryTypingTimer) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; }
       currentSession = null;
       document.getElementById('bottom-nav').classList.remove('hidden');
       switchTab('home');
     }
 
-    /*************************************************************************
-     * 4b. VIDEO-CLIPS & DYNAMISCHE SPRECHBLASEN (SESSION-ENDE)
-     *************************************************************************/
-    const VIDEO_CLIPS = {
-      marcus_victoria: {
-        src: './assets/video-marcus-victoria.mp4',
-        poster: './assets/marcus-cheer.webp',
-        label: 'Marcus feiert deinen Sieg'
-      }
-    };
-
-    const VICTORY_QUOTES_SPECIAL = [
-      'Perfectum! Starke Leistung, {name}!',
-      'Optime! Das hat gesessen, {name}!'
-    ];
-
-    const VICTORY_QUOTES_STANDARD = [
-      'Bene! Kurze Lektion, sauber erledigt.',
-      'Gratulor! Richtig gut durchgezogen heute.',
-      'Validus! Das sitzt schon richtig gut.'
-    ];
+    const VIDEO_CLIPS = { marcus_victoria: { src: './assets/video-marcus-victoria.mp4', poster: './assets/marcus-cheer.webp' } };
+    const VICTORY_QUOTES_SPECIAL = ['Perfectum! Starke Leistung, {name}!', 'Optime! Das hat gesessen, {name}!'];
+    const VICTORY_QUOTES_STANDARD = ['Bene! Kurze Lektion, sauber erledigt.', 'Gratulor! Richtig gut durchgezogen heute.', 'Validus! Das sitzt schon richtig gut.'];
 
     function pickVictoryQuote(acc) {
       const name = state.userName || 'Niklas';
       const last = state.lastVictoryQuote || '';
-      const useSpecial = acc >= 95 && Math.random() < 0.85;
-      const pool = (useSpecial ? VICTORY_QUOTES_SPECIAL : VICTORY_QUOTES_STANDARD)
-        .map(q => q.replace('{name}', name));
-
-      let candidates = pool.filter(q => q !== last);
-      if (candidates.length === 0) candidates = pool;
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      const pool = ((acc >= 95 && Math.random() < 0.85) ? VICTORY_QUOTES_SPECIAL : VICTORY_QUOTES_STANDARD).map(q => q.replace('{name}', name));
+      const cands = pool.filter(q => q !== last);
+      const chosen = (cands.length ? cands : pool)[Math.floor(Math.random() * (cands.length ? cands.length : pool.length))];
       state.lastVictoryQuote = chosen;
       return chosen;
     }
 
     function renderVictoryMediaHtml() {
       const clip = VIDEO_CLIPS.marcus_victoria;
-      return `
-        <div class="victory-stage">
-          <video
-            id="victory-marcus-video"
-            src="${clip.src}"
-            poster="${clip.poster}"
-            autoplay
-            muted
-            playsinline
-            preload="metadata"
-            class="w-full h-full object-cover block"
-            onerror="this.outerHTML='<img src=\'${clip.poster}\' alt=\'Marcus jubelt\' class=\'w-full h-full object-contain p-2\' />'"
-          ></video>
-          <div class="victory-speech-bubble">
-            <p id="victory-quote-text" class="text-[11px] sm:text-xs font-bold text-slate-900 leading-snug"></p>
-          </div>
-        </div>
-      `;
+      return `<div class="victory-stage"><video id="victory-marcus-video" src="${clip.src}" poster="${clip.poster}" autoplay muted playsinline preload="metadata" class="w-full h-full object-cover block" onerror="this.outerHTML='<img src=\'${clip.poster}\' alt=\'Marcus jubelt\' class=\'w-full h-full object-contain p-2\' />'"></video><div class="victory-speech-bubble"><p id="victory-quote-text" class="text-[11px] sm:text-xs font-bold text-slate-900 leading-snug"></p></div></div>`;
     }
 
     function finishSession() {
@@ -1272,23 +1151,14 @@
       const isFirstSessionToday = state.dailyStats.sessionsCompleted === 0;
       state.dailyStats.sessionsCompleted++;
       if (acc > (state.dailyStats.bestAccuracyToday || 0)) state.dailyStats.bestAccuracyToday = acc;
-
       let bonus = isFirstSessionToday ? 25 : 8;
       if (state.lastActiveDate !== today) { state.streak++; state.lastActiveDate = today; }
       if (!state.weeklyStats.daysTrained.includes(today)) state.weeklyStats.daysTrained.push(today);
-      if (!state.dailyStats.dailyClaimed && acc >= 80) {
-        state.dailyStats.dailyClaimed = true;
-        bonus += 25;
-      }
-      const unlockedNow = acc >= 80;
-      if (unlockedNow) state.dailyStats.arcadeUnlocked = true;
-
-      state.denare += bonus;
-      state.xp += isFirstSessionToday ? 60 : 25;
-      saveState();
-      launchConfetti();
+      if (!state.dailyStats.dailyClaimed && acc >= 80) { state.dailyStats.dailyClaimed = true; bonus += 25; }
+      if (acc >= 80) state.dailyStats.arcadeUnlocked = true;
+      state.denare += bonus; state.xp += isFirstSessionToday ? 60 : 25;
       const victoryQuote = pickVictoryQuote(acc);
-      saveState();
+      saveState(); launchConfetti();
       document.getElementById('app-content').innerHTML = `
         <div class="card-roman-frame p-6 text-center animate-pop mt-4">
           ${renderVictoryMediaHtml()}
@@ -1304,7 +1174,7 @@
     }
 
     /*************************************************************************
-     * 5. HAUPTANSICHTEN
+     * 5. HAUPTANSICHTEN & HISTORIE-ATLAS
      *************************************************************************/
     let activeTab = 'home';
 
@@ -1320,6 +1190,7 @@
         act.classList.remove('opacity-75', 'font-medium');
       }
       if (tab === 'home') renderHome();
+      if (tab === 'atlas') renderAtlas();
       if (tab === 'arcade') renderArcade();
       if (tab === 'missions') renderMissions();
       if (tab === 'shop') renderShop();
@@ -1337,7 +1208,6 @@
 
       document.getElementById('app-content').innerHTML = `
         <div class="space-y-6 animate-pop">
-          <!-- MENTOR MARCUS IN DER MARMOR-TEMPELNISCHE (ohne doppelte Rang-Zeile) -->
           <div class="mentor-section-full">
             <div class="mentor-niche-wrap theme-tinted-asset">
               <div class="w-28 h-32 sm:w-32 sm:h-36 shrink-0 flex items-end justify-center overflow-visible">
@@ -1351,18 +1221,13 @@
             </div>
           </div>
 
-          <!-- HEUTIGES TRAINING (3-Linien-Goldrahmen + CSS-Gold-Banner + Icons + Roter CTA) -->
           <div class="card-roman-frame p-4 pt-7 mt-5">
-            <div class="roman-banner text-xs uppercase absolute -top-4 left-1/2 -translate-x-1/2">
-              Heutiges Training
-            </div>
-
+            <div class="roman-banner text-xs uppercase absolute -top-4 left-1/2 -translate-x-1/2">Heutiges Training</div>
             <div class="flex flex-col items-center my-2">
               <div class="progress-wreath-wrapper">
                 <svg class="w-[106px] h-[106px] -rotate-90 absolute" viewBox="0 0 110 110">
                   <circle class="progress-ring-track" stroke-width="6" fill="transparent" r="44" cx="55" cy="55"></circle>
-                  <circle class="progress-ring-fill" stroke-width="6" fill="transparent" r="44" cx="55" cy="55"
-                    stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
+                  <circle class="progress-ring-fill" stroke-width="6" fill="transparent" r="44" cx="55" cy="55" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
                 </svg>
                 <div class="relative z-10 flex flex-col items-center justify-center text-center">
                   <div class="font-roman font-bold text-2xl text-[#e6c36a] leading-none drop-shadow">${l3.mastered}/${l3.total}</div>
@@ -1370,7 +1235,6 @@
                 </div>
               </div>
             </div>
-
             <div class="grid grid-cols-3 gap-2 my-3.5 text-center">
               <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
                 <img src="./assets/icon-vokabeln.webp" alt="Vokabeln" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-vokabeln.png';" />
@@ -1388,18 +1252,14 @@
                 <div class="text-[10px] text-slate-300 leading-tight">Faktencheck</div>
               </div>
             </div>
-
             <button onclick="startNewSession()" class="btn-roman-cta text-sm sm:text-base uppercase">
               <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
               <span>${state.dailyStats.sessionsCompleted >= 1 ? 'Bonus-Training starten' : 'Arena starten'}</span>
             </button>
           </div>
 
-          <!-- SPIEL DER WOCHE -->
           <div onclick="switchTab('arcade')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
-            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">
-              Spiel der Woche • Woche ${rot.game.weekNum}
-            </div>
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Spiel der Woche • Woche ${rot.game.weekNum}</div>
             <div class="flex items-center justify-between gap-3 mt-1">
               <div class="flex items-center gap-3 min-w-0">
                 <img src="./assets/game-woche-${rot.game.weekNum}.webp" alt="${rot.game.title}" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>${rot.game.icon}</span>'" />
@@ -1415,7 +1275,174 @@
               </span>
             </div>
           </div>
+
+          <!-- NEUER HISTORIE-ATLAS EINSTIEG -->
+          <div onclick="switchTab('atlas')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Historie-Atlas • Neu</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="./assets/icon-historie.webp" alt="Historie-Atlas" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>🏛️</span>'" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">Stadtvilla &amp; Römische Kleidung</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss + Bildkarten-Quiz</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
+            </div>
+          </div>
         </div>`;
+    }
+
+    let atlasTab = 'domus'; // 'domus' | 'kleidung'
+    let domusMode = 'explore'; // 'explore' | 'quiz'
+    let domusSelectedId = 'atrium';
+    let domusQuizTarget = null;
+    let domusQuizFeedback = '';
+    let clothingMode = 'explore'; // 'explore' | 'quiz'
+    let clothingQuizIdx = 0;
+    let clothingQuizFeedback = '';
+
+    function renderAtlas() {
+      const domusContent = atlasTab === 'domus' ? renderDomusSection() : renderClothingSection();
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl card-surface text-xs font-bold">← Arena</button>
+            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Historie-Atlas</h2>
+            <span class="w-14"></span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="atlasTab='domus'; renderAtlas();" class="py-2.5 rounded-xl font-bold text-xs border ${atlasTab === 'domus' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">🏛️ Stadtvilla (Domus)</button>
+            <button onclick="atlasTab='kleidung'; renderAtlas();" class="py-2.5 rounded-xl font-bold text-xs border ${atlasTab === 'kleidung' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">👘 Kleidung</button>
+          </div>
+
+          ${domusContent}
+        </div>`;
+    }
+
+    function renderDomusSection() {
+      const sel = DOMUS_HOTSPOTS.find(h => h.id === domusSelectedId) || DOMUS_HOTSPOTS[0];
+      if (domusMode === 'quiz' && !domusQuizTarget) {
+        domusQuizTarget = DOMUS_HOTSPOTS[Math.floor(Math.random() * DOMUS_HOTSPOTS.length)];
+        domusQuizFeedback = '';
+      }
+
+      const pinsHtml = DOMUS_HOTSPOTS.map(h => {
+        const isActive = domusMode === 'explore' && h.id === domusSelectedId;
+        const label = domusMode === 'explore' ? h.num : '?';
+        return `<button type="button" onclick="onDomusPinClick('${h.id}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${domusMode === 'explore' ? h.la : 'Antippen'}">${label}</button>`;
+      }).join('');
+
+      return `
+        <div class="card-roman-frame p-4 space-y-3">
+          <div class="flex gap-2">
+            <button onclick="domusMode='explore'; domusQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${domusMode === 'explore' ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🔍 Entdecken</button>
+            <button onclick="domusMode='quiz'; domusQuizTarget=DOMUS_HOTSPOTS[Math.floor(Math.random()*DOMUS_HOTSPOTS.length)]; domusQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${domusMode === 'quiz' ? 'bg-purple-600 border-purple-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🎯 Raum-Quiz</button>
+          </div>
+
+          <div class="atlas-stage">
+            <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
+            ${pinsHtml}
+          </div>
+
+          ${domusMode === 'explore' ? `
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${DOMUS_HOTSPOTS.map(h => `<button onclick="domusSelectedId='${h.id}'; renderAtlas();" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === domusSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.la}</button>`).join('')}
+            </div>
+          ` : `
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-400/50">
+              <div class="text-[10px] font-bold uppercase text-purple-300 mb-1">Tippe auf den richtigen Pin im Bild!</div>
+              <div class="font-bold text-sm text-white">${domusQuizTarget.quiz}</div>
+              ${domusQuizFeedback ? `<div class="mt-2.5 text-xs font-bold">${domusQuizFeedback}</div>` : ''}
+            </div>
+          `}
+        </div>`;
+    }
+
+    function onDomusPinClick(id) {
+      if (domusMode === 'explore') {
+        domusSelectedId = id;
+        renderAtlas();
+        return;
+      }
+      if (!domusQuizTarget) return;
+      if (id === domusQuizTarget.id) {
+        state.xp += 10; state.denare += 2; saveState();
+        domusQuizFeedback = `<span class="text-emerald-300">🎉 Richtig! Das ist ${domusQuizTarget.la} (${domusQuizTarget.de}). +10 XP &amp; +2 Denare!</span>`;
+        renderAtlas();
+        setTimeout(() => {
+          domusQuizTarget = DOMUS_HOTSPOTS[Math.floor(Math.random() * DOMUS_HOTSPOTS.length)];
+          domusQuizFeedback = '';
+          if (activeTab === 'atlas' && atlasTab === 'domus' && domusMode === 'quiz') renderAtlas();
+        }, 1200);
+      } else {
+        const clicked = DOMUS_HOTSPOTS.find(h => h.id === id);
+        domusQuizFeedback = `<span class="text-rose-300">💡 Nicht ganz – das war ${clicked.la}. Versuch es nochmal!</span>`;
+        renderAtlas();
+      }
+    }
+
+    function renderClothingSection() {
+      const q = CLOTHING_QUIZ[clothingQuizIdx % CLOTHING_QUIZ.length];
+      return `
+        <div class="card-roman-frame p-4 space-y-3">
+          <div class="flex gap-2">
+            <button onclick="clothingMode='explore'; clothingQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${clothingMode === 'explore' ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">📖 Bildkarten</button>
+            <button onclick="clothingMode='quiz'; clothingQuizFeedback=''; renderAtlas();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${clothingMode === 'quiz' ? 'bg-purple-600 border-purple-400 text-white' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🎯 Wer trägt was?</button>
+          </div>
+
+          ${clothingMode === 'explore' ? `
+            <div class="space-y-2.5">
+              ${ROMAN_CLOTHING_DB.map(c => `
+                <div class="flex gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-slate-700 items-center">
+                  <img src="${c.img}" alt="${c.name}" class="w-20 h-20 rounded-xl object-cover border border-[#e6c36a]/50 bg-[#f3ead8] shrink-0" />
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-[#e6c36a]">${c.name} <span class="text-xs text-slate-400 font-normal">(${c.la})</span></div>
+                    <div class="text-[11px] font-bold text-sky-300 mb-0.5">${c.items}</div>
+                    <p class="text-[11px] text-slate-300 leading-snug">${c.desc}</p>
+                  </div>
+                </div>`).join('')}
+            </div>
+          ` : `
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-purple-400/50 text-center">
+              <div class="text-[10px] font-bold uppercase text-purple-300 mb-1">Frage ${(clothingQuizIdx % CLOTHING_QUIZ.length) + 1} / ${CLOTHING_QUIZ.length}</div>
+              <div class="font-bold text-sm text-white mb-1">${q.q}</div>
+              ${clothingQuizFeedback ? `<div class="mt-2 text-xs font-bold">${clothingQuizFeedback}</div>` : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${ROMAN_CLOTHING_DB.map(c => `
+                <button onclick="answerClothingQuiz('${c.id}')" class="p-2 rounded-xl bg-slate-900/75 border border-slate-700 hover:border-[#e6c36a] transition text-center">
+                  <img src="${c.img}" alt="${c.name}" class="w-full aspect-square object-cover rounded-lg mb-1.5 bg-[#f3ead8]" />
+                  <div class="text-xs font-bold text-slate-100">${c.name}</div>
+                </button>`).join('')}
+            </div>
+          `}
+        </div>`;
+    }
+
+    function answerClothingQuiz(chosenId) {
+      const q = CLOTHING_QUIZ[clothingQuizIdx % CLOTHING_QUIZ.length];
+      if (chosenId === q.correct) {
+        state.xp += 10; state.denare += 2; saveState();
+        clothingQuizFeedback = `<span class="text-emerald-300">🎉 Richtig! +10 XP &amp; +2 Denare!</span>`;
+        renderAtlas();
+        setTimeout(() => {
+          clothingQuizIdx++;
+          clothingQuizFeedback = '';
+          if (activeTab === 'atlas' && atlasTab === 'kleidung' && clothingMode === 'quiz') renderAtlas();
+        }, 1000);
+      } else {
+        clothingQuizFeedback = `<span class="text-rose-300">💡 Nicht ganz. Tipp: ${q.hint}</span>`;
+        renderAtlas();
+      }
     }
 
     function renderArcade() {
@@ -1435,16 +1462,11 @@
             <p class="text-xs text-slate-300 mb-4">${g.desc}</p>
             ${ownedForGame.length ? `<div class="mb-3 flex flex-wrap gap-1.5">${ownedForGame.map(u => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">${u.icon} ${u.name}</span>`).join('')}</div>` : ''}
             ${state.dailyStats.arcadeUnlocked ? `
-              <button onclick="openMiniGameModal('${g.id}')" class="btn-roman-cta">
-                <span>▶ Jetzt spielen (+Denare)</span>
-              </button>
+              <button onclick="openMiniGameModal('${g.id}')" class="btn-roman-cta"><span>▶ Jetzt spielen (+Denare)</span></button>
               <p class="text-[11px] text-slate-400 mt-2 text-center">Runden heute: ${state.dailyStats.arcadeRoundsToday || 0} (ab 4. Runde/Tag reduzierte Denare-Ausbeute)</p>
             ` : `
               <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700 text-xs text-slate-300 mb-3">Schließe heute ein Training mit mind. <b>80 % Trefferquote</b> ab, um das Spiel freizuschalten (bisher heute: ${state.dailyStats.bestAccuracyToday || 0}%).</div>
-              <button onclick="startNewSession()" class="btn-roman-cta">
-                <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
-                <span>Arena starten</span>
-              </button>
+              <button onclick="startNewSession()" class="btn-roman-cta"><img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" /><span>Arena starten</span></button>
             `}
           </div>
           <div class="card-surface rounded-2xl p-4">
@@ -1467,21 +1489,12 @@
     let miniGameState = null;
 
     function stopMiniGameLoop() {
-      if (miniGameLoop) {
-        cancelAnimationFrame(miniGameLoop);
-        miniGameLoop = null;
-      }
-      if (miniGameState && miniGameState.timerId) {
-        clearInterval(miniGameState.timerId);
-      }
+      if (miniGameLoop) { cancelAnimationFrame(miniGameLoop); miniGameLoop = null; }
+      if (miniGameState && miniGameState.timerId) clearInterval(miniGameState.timerId);
       miniGameState = null;
     }
 
-    function closeMiniGameModal() {
-      stopMiniGameLoop();
-      closeModal();
-      renderArcade();
-    }
+    function closeMiniGameModal() { stopMiniGameLoop(); closeModal(); renderArcade(); }
 
     function openMiniGameModal(gameId) {
       stopMiniGameLoop();
@@ -1509,38 +1522,22 @@
           <button type="button" onclick="closeMiniGameModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Abbrechen</button>
         </div>
       `);
-
       startMiniGameEngine(gameId);
     }
 
     function miniGameAction(dir) {
       if (!miniGameState || miniGameState.finished) return;
       const s = miniGameState;
-      if (s.gameId === 'race') {
-        if (dir === 'left') s.lane = Math.max(0, s.lane - 1);
-        if (dir === 'right') s.lane = Math.min(2, s.lane + 1);
-      } else if (s.gameId === 'amphora') {
-        if (dir === 'left') s.playerX = Math.max(36, s.playerX - 58);
-        if (dir === 'right') s.playerX = Math.min(384, s.playerX + 58);
-      } else if (s.gameId === 'temple') {
-        if (s.vy === 0) s.vy = -11.5;
-      } else if (s.gameId === 'catapult') {
-        if (dir === 'left') s.aimAngle = Math.max(-0.55, s.aimAngle - 0.14);
-        if (dir === 'right') s.aimAngle = Math.min(0.55, s.aimAngle + 0.14);
-        fireCatapultShot();
-      }
+      if (s.gameId === 'race') { if (dir === 'left') s.lane = Math.max(0, s.lane - 1); if (dir === 'right') s.lane = Math.min(2, s.lane + 1); }
+      else if (s.gameId === 'amphora') { if (dir === 'left') s.playerX = Math.max(36, s.playerX - 58); if (dir === 'right') s.playerX = Math.min(384, s.playerX + 58); }
+      else if (s.gameId === 'temple') { if (s.vy === 0) s.vy = -11.5; }
+      else if (s.gameId === 'catapult') { if (dir === 'left') s.aimAngle = Math.max(-0.55, s.aimAngle - 0.14); if (dir === 'right') s.aimAngle = Math.min(0.55, s.aimAngle + 0.14); fireCatapultShot(); }
     }
 
     function fireCatapultShot() {
       const s = miniGameState;
       if (!s || s.shots.length >= 3) return;
-      const speed = 8.8;
-      s.shots.push({
-        x: 65,
-        y: 205,
-        vx: Math.cos(s.aimAngle) * speed,
-        vy: -Math.abs(Math.sin(s.aimAngle) * speed) - 4.2
-      });
+      s.shots.push({ x: 65, y: 205, vx: Math.cos(s.aimAngle) * 8.8, vy: -Math.abs(Math.sin(s.aimAngle) * 8.8) - 4.2 });
     }
 
     function startMiniGameEngine(gameId) {
@@ -1549,55 +1546,27 @@
       const ctx = canvas.getContext('2d');
       const hasBoost = (gameId === 'race' && state.arcadeUpgrades.includes('upg_horses'));
       const hasShield = (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_shield'));
-
-      miniGameState = {
-        gameId,
-        timeLeft: 15,
-        score: 0,
-        hits: 0,
-        finished: false,
-        lane: 1,
-        playerX: 210,
-        playerY: 205,
-        vy: 0,
-        shield: hasShield ? 1 : 0,
-        aimAngle: 0.25,
-        items: [],
-        shots: [],
-        spawnTick: 0,
-        timerId: null
-      };
+      miniGameState = { gameId, timeLeft: 15, score: 0, hits: 0, finished: false, lane: 1, playerX: 210, playerY: 205, vy: 0, shield: hasShield ? 1 : 0, aimAngle: 0.25, items: [], shots: [], spawnTick: 0, timerId: null };
 
       const onPointer = (e) => {
         if (!miniGameState || miniGameState.finished) return;
         const rect = canvas.getBoundingClientRect();
         const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
         const relY = ((e.clientY - rect.top) / rect.height) * canvas.height;
-        if (gameId === 'race') {
-          miniGameState.lane = relX < canvas.width / 3 ? 0 : relX < (canvas.width * 2) / 3 ? 1 : 2;
-        } else if (gameId === 'amphora') {
-          miniGameState.playerX = Math.max(36, Math.min(canvas.width - 36, relX));
-        } else if (gameId === 'temple') {
-          if (miniGameState.vy === 0) miniGameState.vy = -11.5;
-        } else if (gameId === 'catapult') {
-          const dx = Math.max(30, relX - 65);
-          const dy = Math.max(10, 205 - relY);
-          miniGameState.aimAngle = Math.max(-0.35, Math.min(0.65, Math.atan2(dy, dx) * 0.6));
+        if (gameId === 'race') miniGameState.lane = relX < canvas.width / 3 ? 0 : relX < (canvas.width * 2) / 3 ? 1 : 2;
+        else if (gameId === 'amphora') miniGameState.playerX = Math.max(36, Math.min(canvas.width - 36, relX));
+        else if (gameId === 'temple') { if (miniGameState.vy === 0) miniGameState.vy = -11.5; }
+        else if (gameId === 'catapult') {
+          miniGameState.aimAngle = Math.max(-0.35, Math.min(0.65, Math.atan2(Math.max(10, 205 - relY), Math.max(30, relX - 65)) * 0.6));
           fireCatapultShot();
         }
       };
-
       const onKey = (e) => {
         if (!miniGameState || miniGameState.finished) return;
         if (e.key === 'ArrowLeft') miniGameAction('left');
         if (e.key === 'ArrowRight') miniGameAction('right');
-        if (e.key === 'ArrowUp' || e.key === ' ') {
-          e.preventDefault();
-          if (gameId === 'catapult') fireCatapultShot();
-          else miniGameAction('center');
-        }
+        if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); if (gameId === 'catapult') fireCatapultShot(); else miniGameAction('center'); }
       };
-
       canvas.addEventListener('pointerdown', onPointer);
       window.addEventListener('keydown', onKey);
 
@@ -1606,133 +1575,66 @@
         miniGameState.timeLeft -= 1;
         const hud = document.getElementById('mg-hud');
         if (hud) hud.textContent = `${Math.max(0, miniGameState.timeLeft)}s • ${miniGameState.score} Pkt`;
-        if (miniGameState.timeLeft <= 0) {
-          window.removeEventListener('keydown', onKey);
-          finishMiniGameRound();
-        }
+        if (miniGameState.timeLeft <= 0) { window.removeEventListener('keydown', onKey); finishMiniGameRound(); }
       }, 1000);
 
       function step() {
         if (!miniGameState || miniGameState.finished) return;
-        const s = miniGameState;
-        s.spawnTick++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        ctx.strokeStyle = 'rgba(230, 195, 106, 0.22)';
-        ctx.lineWidth = 2;
+        const s = miniGameState; s.spawnTick++; ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'rgba(230, 195, 106, 0.22)'; ctx.lineWidth = 2;
         if (gameId === 'race') {
           [140, 280].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 250); ctx.stroke(); });
-          if (s.spawnTick % (hasBoost ? 34 : 28) === 0) {
-            s.items.push({ lane: Math.floor(Math.random() * 3), y: -20, kind: Math.random() < 0.35 ? 'coin' : 'rock' });
-          }
+          if (s.spawnTick % (hasBoost ? 34 : 28) === 0) s.items.push({ lane: Math.floor(Math.random() * 3), y: -20, kind: Math.random() < 0.35 ? 'coin' : 'rock' });
           const laneX = [70, 210, 350];
           for (let i = s.items.length - 1; i >= 0; i--) {
-            const it = s.items[i];
-            it.y += 4.4;
-            ctx.font = '26px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(it.kind === 'coin' ? '🪙' : '🪨', laneX[it.lane], it.y);
-            if (it.lane === s.lane && it.y > 175 && it.y < 230) {
-              if (it.kind === 'coin') { s.score += 25; s.hits++; }
-              else { s.score = Math.max(0, s.score - 15); }
-              s.items.splice(i, 1);
-            } else if (it.y > 270) {
-              s.items.splice(i, 1);
-            }
+            const it = s.items[i]; it.y += 4.4; ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.kind === 'coin' ? '🪙' : '🪨', laneX[it.lane], it.y);
+            if (it.lane === s.lane && it.y > 175 && it.y < 230) { if (it.kind === 'coin') { s.score += 25; s.hits++; } else s.score = Math.max(0, s.score - 15); s.items.splice(i, 1); }
+            else if (it.y > 270) s.items.splice(i, 1);
           }
-          ctx.font = '32px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(state.arcadeUpgrades.includes('upg_quadriga') ? '👑' : '🐎', laneX[s.lane], 215);
+          ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.arcadeUpgrades.includes('upg_quadriga') ? '👑' : '🐎', laneX[s.lane], 215);
         } else if (gameId === 'amphora') {
-          if (s.spawnTick % 26 === 0) {
-            s.items.push({ x: 35 + Math.random() * 350, y: -15, bad: Math.random() < 0.25 });
-          }
+          if (s.spawnTick % 26 === 0) s.items.push({ x: 35 + Math.random() * 350, y: -15, bad: Math.random() < 0.25 });
           for (let i = s.items.length - 1; i >= 0; i--) {
-            const it = s.items[i];
-            it.y += 3.9;
-            ctx.font = '26px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(it.bad ? '💣' : '🏺', it.x, it.y);
-            if (Math.abs(it.x - s.playerX) < 34 && it.y > 182 && it.y < 228) {
-              if (it.bad) s.score = Math.max(0, s.score - 15);
-              else { s.score += 20; s.hits++; }
-              s.items.splice(i, 1);
-            } else if (it.y > 270) {
-              s.items.splice(i, 1);
-            }
+            const it = s.items[i]; it.y += 3.9; ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.bad ? '💣' : '🏺', it.x, it.y);
+            if (Math.abs(it.x - s.playerX) < 34 && it.y > 182 && it.y < 228) { if (it.bad) s.score = Math.max(0, s.score - 15); else { s.score += 20; s.hits++; } s.items.splice(i, 1); }
+            else if (it.y > 270) s.items.splice(i, 1);
           }
-          ctx.font = '34px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(state.arcadeUpgrades.includes('upg_amphora_skin') ? '🏆' : '🧺', s.playerX, 216);
+          ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.arcadeUpgrades.includes('upg_amphora_skin') ? '🏆' : '🧺', s.playerX, 216);
         } else if (gameId === 'catapult') {
-          if (s.items.length === 0 || s.spawnTick % 55 === 0) {
-            s.items.push({ x: 260 + Math.random() * 125, y: 55 + Math.random() * 130, r: 22 });
-          }
-          for (let i = s.items.length - 1; i >= 0; i--) {
-            const t = s.items[i];
-            ctx.font = '30px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('🎯', t.x, t.y + 10);
-          }
+          if (s.items.length === 0 || s.spawnTick % 55 === 0) s.items.push({ x: 260 + Math.random() * 125, y: 55 + Math.random() * 130, r: 22 });
+          s.items.forEach(t => { ctx.font = '30px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🎯', t.x, t.y + 10); });
           for (let j = s.shots.length - 1; j >= 0; j--) {
-            const sh = s.shots[j];
-            sh.x += sh.vx;
-            sh.y += sh.vy;
-            sh.vy += 0.22;
-            ctx.font = '20px sans-serif';
-            ctx.fillText(state.arcadeUpgrades.includes('upg_catapult_fire') ? '🔥' : '🪨', sh.x, sh.y);
+            const sh = s.shots[j]; sh.x += sh.vx; sh.y += sh.vy; sh.vy += 0.22;
+            ctx.font = '20px sans-serif'; ctx.fillText(state.arcadeUpgrades.includes('upg_catapult_fire') ? '🔥' : '🪨', sh.x, sh.y);
             let hitAny = false;
             for (let i = s.items.length - 1; i >= 0; i--) {
-              const t = s.items[i];
-              if (Math.hypot(sh.x - t.x, sh.y - t.y) < 30) {
-                s.score += 35; s.hits++; s.items.splice(i, 1); hitAny = true; break;
-              }
+              if (Math.hypot(sh.x - s.items[i].x, sh.y - s.items[i].y) < 30) { s.score += 35; s.hits++; s.items.splice(i, 1); hitAny = true; break; }
             }
             if (hitAny || sh.x > 440 || sh.y > 265) s.shots.splice(j, 1);
           }
-          ctx.font = '32px sans-serif';
-          ctx.fillText('🏹', 52, 215);
+          ctx.font = '32px sans-serif'; ctx.fillText('🏹', 52, 215);
         } else {
-          ctx.fillStyle = 'rgba(212, 166, 70, 0.35)';
-          ctx.fillRect(0, 222, canvas.width, 6);
-          if (s.spawnTick % 46 === 0) {
-            s.items.push({ x: 430, passed: false });
-          }
-          s.playerY += s.vy;
-          if (s.playerY < 205) s.vy += 0.65;
-          else { s.playerY = 205; s.vy = 0; }
+          ctx.fillStyle = 'rgba(212, 166, 70, 0.35)'; ctx.fillRect(0, 222, canvas.width, 6);
+          if (s.spawnTick % 46 === 0) s.items.push({ x: 430, passed: false });
+          s.playerY += s.vy; if (s.playerY < 205) s.vy += 0.65; else { s.playerY = 205; s.vy = 0; }
           for (let i = s.items.length - 1; i >= 0; i--) {
-            const ob = s.items[i];
-            ob.x -= 5.6;
-            ctx.font = '28px sans-serif';
-            ctx.fillText('🏛️', ob.x, 218);
-            if (Math.abs(ob.x - 85) < 24 && s.playerY > 184) {
-              if (s.shield > 0) { s.shield--; s.items.splice(i, 1); }
-              else { s.score = Math.max(0, s.score - 15); s.items.splice(i, 1); }
-            } else if (!ob.passed && ob.x < 85) {
-              ob.passed = true; s.score += 25; s.hits++;
-            } else if (ob.x < -30) {
-              s.items.splice(i, 1);
-            }
+            const ob = s.items[i]; ob.x -= 5.6; ctx.font = '28px sans-serif'; ctx.fillText('🏛️', ob.x, 218);
+            if (Math.abs(ob.x - 85) < 24 && s.playerY > 184) { if (s.shield > 0) { s.shield--; s.items.splice(i, 1); } else { s.score = Math.max(0, s.score - 15); s.items.splice(i, 1); } }
+            else if (!ob.passed && ob.x < 85) { ob.passed = true; s.score += 25; s.hits++; }
+            else if (ob.x < -30) s.items.splice(i, 1);
           }
-          ctx.font = '34px sans-serif';
-          ctx.fillText(s.shield > 0 ? '🛡️' : '🏃', 85, s.playerY + 10);
+          ctx.font = '34px sans-serif'; ctx.fillText(s.shield > 0 ? '🛡️' : '🏃', 85, s.playerY + 10);
         }
-
         const hud = document.getElementById('mg-hud');
         if (hud) hud.textContent = `${Math.max(0, s.timeLeft)}s • ${s.score} Pkt`;
         miniGameLoop = requestAnimationFrame(step);
       }
-
       miniGameLoop = requestAnimationFrame(step);
     }
 
     function finishMiniGameRound() {
       if (!miniGameState || miniGameState.finished) return;
-      const s = miniGameState;
-      s.finished = true;
-      stopMiniGameLoop();
-
+      const s = miniGameState; s.finished = true; stopMiniGameLoop();
       const gameId = s.gameId;
       let baseGain = state.dailyStats.arcadeRoundsToday >= 3 ? 5 : 12;
       let mult = 1;
@@ -1740,82 +1642,33 @@
       if (gameId === 'amphora' && state.arcadeUpgrades.includes('upg_amphora_skin')) mult = 1.5;
       if (gameId === 'catapult' && state.arcadeUpgrades.includes('upg_catapult_fire')) mult = 1.5;
       if (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_shield')) mult = 1.5;
-      const bonus = (
-        (gameId === 'amphora' && state.arcadeUpgrades.includes('upg_amphora_net')) ||
-        (gameId === 'catapult' && state.arcadeUpgrades.includes('upg_catapult_sight')) ||
-        (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_sandals'))
-      ) ? 5 : 0;
-
-      const perfFactor = s.hits > 0 ? 1 : 0.5;
-      const gain = Math.max(2, Math.round(baseGain * mult * perfFactor) + bonus);
+      const bonus = ((gameId === 'amphora' && state.arcadeUpgrades.includes('upg_amphora_net')) || (gameId === 'catapult' && state.arcadeUpgrades.includes('upg_catapult_sight')) || (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_sandals'))) ? 5 : 0;
+      const gain = Math.max(2, Math.round(baseGain * mult * (s.hits > 0 ? 1 : 0.5)) + bonus);
       const xpGain = s.hits > 0 ? 15 : 5;
-
-      state.denare += gain;
-      state.xp += xpGain;
+      state.denare += gain; state.xp += xpGain;
       state.dailyStats.arcadeRoundsToday = (state.dailyStats.arcadeRoundsToday || 0) + 1;
       state.arcadeHighscores[gameId] = Math.max(state.arcadeHighscores[gameId] || 0, s.score);
-      saveState();
-      if (s.hits > 0) launchConfetti();
-
-      openModal(`
-        <div class="text-center">
-          <div class="text-4xl mb-2">${s.hits > 0 ? '🎉' : '🏛️'}</div>
-          <h3 class="font-roman text-xl font-bold text-[#e6c36a]">Runde beendet!</h3>
-          <p class="text-xs text-slate-300 mt-1">Punkte: <b>${s.score}</b> • Treffer: <b>${s.hits}</b></p>
-          <p class="text-sm text-slate-200 my-3">+${gain} Denare &amp; +${xpGain} XP gutgeschrieben!</p>
-          <button onclick="closeMiniGameModal()" class="btn-roman-cta">Super!</button>
-        </div>
-      `);
+      saveState(); if (s.hits > 0) launchConfetti();
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">${s.hits > 0 ? '🎉' : '🏛️'}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">Runde beendet!</h3><p class="text-xs text-slate-300 mt-1">Punkte: <b>${s.score}</b> • Treffer: <b>${s.hits}</b></p><p class="text-sm text-slate-200 my-3">+${gain} Denare &amp; +${xpGain} XP gutgeschrieben!</p><button onclick="closeMiniGameModal()" class="btn-roman-cta">Super!</button></div>`);
     }
 
     function renderMissions() {
-      const ds = state.dailyStats;
-      const ws = state.weeklyStats;
-
+      const ds = state.dailyStats; const ws = state.weeklyStats;
       const dailyList = [
         { id: 'd_sess_1', title: 'Tages-Training meistern', desc: '1 Arena-Runde mit ≥ 80 % abschließen (schaltet Spiel der Woche frei)', p: ds.arcadeUnlocked ? 1 : 0, t: 1, r: 30, icon: '⚔️' },
         { id: 'd_corr_15', title: 'Treffer-Serie', desc: '15 richtige Antworten heute', p: Math.min(ds.dailyCorrect || 0, 15), t: 15, r: 25, icon: '🎯' }
       ];
-
       const weeklyList = [
         { id: 'w_l3_25', title: 'Vokabel-Profi', desc: '25 Vokabeln (L3) richtig diese Woche (Mo–So)', p: Math.min(ws.l3Correct, 25), t: 25, r: 100, icon: '📚' },
         { id: 'w_conj_20', title: 'Grammatik-Detektiv', desc: '20 Grammatik-Aufgaben gelöst (Mo–So)', p: Math.min(ws.conjSolved, 20), t: 20, r: 90, icon: '⚙️' },
         { id: 'w_days_5', title: 'Ausdauer-Legionär', desc: 'An 5 Tagen dieser Woche trainiert (Mo–So)', p: Math.min(ws.daysTrained.length, 5), t: 5, r: 150, icon: '🔥' }
       ];
-
       document.getElementById('app-content').innerHTML = `
         <div class="space-y-4 animate-pop pt-2">
-          <div class="card-roman-frame p-4">
-            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Tagesmissionen</h2>
-            <p class="text-[11px] text-slate-400">Werden jeden Tag um 00:00 Uhr zurückgesetzt.</p>
-          </div>
-          ${dailyList.map(m => `
-            <div class="card-surface rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
-                <span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div>
-                <span class="text-[11px] font-bold text-slate-300">${m.p}/${m.t}</span>
-              </div>
-            </div>`).join('')}
-
-          <div class="card-roman-frame p-4 mt-2">
-            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Wochenmissionen</h2>
-            <p class="text-[11px] text-slate-400">Laufen jeweils von Montag bis Sonntag.</p>
-          </div>
-          ${weeklyList.map(m => `
-            <div class="card-surface rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div>
-                <span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div>
-                <span class="text-[11px] font-bold text-slate-300">${m.p}/${m.t}</span>
-              </div>
-            </div>`).join('')}
+          <div class="card-roman-frame p-4"><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Tagesmissionen</h2><p class="text-[11px] text-slate-400">Werden jeden Tag um 00:00 Uhr zurückgesetzt.</p></div>
+          ${dailyList.map(m => `<div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div><span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span></div><div class="flex items-center gap-2"><div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div><span class="text-[11px] font-bold text-slate-300">${m.p}/${m.t}</span></div></div>`).join('')}
+          <div class="card-roman-frame p-4 mt-2"><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Wochenmissionen</h2><p class="text-[11px] text-slate-400">Laufen jeweils von Montag bis Sonntag.</p></div>
+          ${weeklyList.map(m => `<div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div><span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span></div><div class="flex items-center gap-2"><div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div><span class="text-[11px] font-bold text-slate-300">${m.p}/${m.t}</span></div></div>`).join('')}
         </div>`;
     }
 
@@ -1824,89 +1677,26 @@
       document.getElementById('app-content').innerHTML = `
         <div class="space-y-5 animate-pop pt-2">
           ${showFamily ? `
-            <div class="card-roman-frame p-4">
-              <h2 class="font-roman text-base font-bold text-orange-300 mb-2">🔥 Exklusive Streak-Meilensteine</h2>
-              ${STREAK_MILESTONES.map(ms => {
-                const ok = state.streak >= ms.reqStreak;
-                return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
-                  <div><div class="font-bold text-sm">${ms.icon} ${ms.title}</div><div class="text-[11px] text-slate-400">Streak: ${state.streak}/${ms.reqStreak} Tage</div></div>
-                  ${ok ? `<button onclick="claimStreak('${ms.id}')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">Einlösen</button>` : `<span class="text-xs text-slate-500">🔒</span>`}
-                </div>`;
-              }).join('')}
+            <div class="card-roman-frame p-4"><h2 class="font-roman text-base font-bold text-orange-300 mb-2">🔥 Exklusive Streak-Meilensteine</h2>
+              ${STREAK_MILESTONES.map(ms => { const ok = state.streak >= ms.reqStreak; return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2"><div><div class="font-bold text-sm">${ms.icon} ${ms.title}</div><div class="text-[11px] text-slate-400">Streak: ${state.streak}/${ms.reqStreak} Tage</div></div>${ok ? `<button onclick="claimStreak('${ms.id}')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">Einlösen</button>` : `<span class="text-xs text-slate-500">🔒</span>`}</div>`; }).join('')}
             </div>
-
-            <div class="card-roman-frame p-4">
-              <h2 class="font-roman text-base font-bold text-[#e6c36a] mb-1">🎟️ Familien-Gutscheine (Denare)</h2>
-              <p class="text-[11px] text-rose-300 mb-3">🚫 Ranzen-Packen ist exklusiv dem 7-Tage-Streak vorbehalten.</p>
-              ${state.vouchers.map(v => `
-                <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2">
-                  <div class="font-bold text-sm">${v.icon} ${v.title}</div>
-                  <div class="text-[11px] text-slate-400 mb-2">${v.desc}</div>
-                  <button onclick="buyVoucher('${v.id}')" ${state.denare < v.costDenare ? 'disabled' : ''} class="w-full py-2 rounded-lg font-bold text-xs ${state.denare >= v.costDenare ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}">${v.costDenare} 🪙 einlösen</button>
-                </div>`).join('')}
+            <div class="card-roman-frame p-4"><h2 class="font-roman text-base font-bold text-[#e6c36a] mb-1">🎟️ Familien-Gutscheine (Denare)</h2><p class="text-[11px] text-rose-300 mb-3">🚫 Ranzen-Packen ist exklusiv dem 7-Tage-Streak vorbehalten.</p>
+              ${state.vouchers.map(v => `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2"><div class="font-bold text-sm">${v.icon} ${v.title}</div><div class="text-[11px] text-slate-400 mb-2">${v.desc}</div><button onclick="buyVoucher('${v.id}')" ${state.denare < v.costDenare ? 'disabled' : ''} class="w-full py-2 rounded-lg font-bold text-xs ${state.denare >= v.costDenare ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}">${v.costDenare} 🪙 einlösen</button></div>`).join('')}
             </div>
-          ` : `
-            <div class="card-surface rounded-2xl p-4 text-xs text-slate-300">
-              <strong class="text-[#e6c36a]">Klassen-Modus aktiv:</strong> Sammle Denare und schalte alle Upgrades und Skins für Spiele 1–4 frei!
-            </div>
-          `}
-
-          <div class="card-roman-frame p-4">
-            <h2 class="font-roman text-base font-bold text-[#e6c36a] mb-3">🎮 Upgrades &amp; Skins (Spiele 1–4)</h2>
-            ${ARCADE_UPGRADES.map(u => {
-              const owned = state.arcadeUpgrades.includes(u.id);
-              return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-[10px] font-bold text-[#e6c36a] uppercase">${u.gameLabel}</div>
-                  <div class="font-bold text-sm">${u.icon} ${u.name}</div>
-                  <div class="text-[11px] text-slate-400">${u.desc}</div>
-                </div>
-                ${owned ? '<span class="text-xs font-bold text-emerald-400 shrink-0">Aktiv ✓</span>' : `<button onclick="buyUpgrade('${u.id}')" ${state.denare < u.price ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg font-bold text-xs shrink-0 ${state.denare >= u.price ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">${u.price} 🪙</button>`}
-              </div>`;
-            }).join('')}
-            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 flex items-center justify-between gap-2 mt-3">
-              <div><div class="font-bold text-sm">❄️ Streak-Retter (${state.streakFreeze}x)</div><div class="text-[11px] text-slate-400">Schützt deinen Streak 1 Tag lang</div></div>
-              <button onclick="if(state.denare>=350){state.denare-=350;state.streakFreeze++;saveState();renderShop();}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">350 🪙</button>
-            </div>
+          ` : `<div class="card-surface rounded-2xl p-4 text-xs text-slate-300"><strong class="text-[#e6c36a]">Klassen-Modus aktiv:</strong> Sammle Denare und schalte alle Upgrades und Skins für Spiele 1–4 frei!</div>`}
+          <div class="card-roman-frame p-4"><h2 class="font-roman text-base font-bold text-[#e6c36a] mb-3">🎮 Upgrades &amp; Skins (Spiele 1–4)</h2>
+            ${ARCADE_UPGRADES.map(u => { const owned = state.arcadeUpgrades.includes(u.id); return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-[10px] font-bold text-[#e6c36a] uppercase">${u.gameLabel}</div><div class="font-bold text-sm">${u.icon} ${u.name}</div><div class="text-[11px] text-slate-400">${u.desc}</div></div>${owned ? '<span class="text-xs font-bold text-emerald-400 shrink-0">Aktiv ✓</span>' : `<button onclick="buyUpgrade('${u.id}')" ${state.denare < u.price ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg font-bold text-xs shrink-0 ${state.denare >= u.price ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">${u.price} 🪙</button>`}</div>`; }).join('')}
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 flex items-center justify-between gap-2 mt-3"><div><div class="font-bold text-sm">❄️ Streak-Retter (${state.streakFreeze}x)</div><div class="text-[11px] text-slate-400">Schützt deinen Streak 1 Tag lang</div></div><button onclick="if(state.denare>=350){state.denare-=350;state.streakFreeze++;saveState();renderShop();}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">350 🪙</button></div>
           </div>
         </div>`;
     }
 
-    function buyUpgrade(id) {
-      const u = ARCADE_UPGRADES.find(x => x.id === id);
-      if (!u || state.denare < u.price || state.arcadeUpgrades.includes(id)) return;
-      state.denare -= u.price; state.arcadeUpgrades.push(id); saveState(); launchConfetti(); renderShop();
-    }
-
-    function claimStreak(id) {
-      const ms = STREAK_MILESTONES.find(x => x.id === id);
-      if (!ms || state.streak < ms.reqStreak) return;
-      state.claimedStreakMilestones.push(id); saveState(); launchConfetti();
-      openModal(`<div class="text-center"><div class="text-4xl mb-2">${ms.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${ms.title}</h3><p class="text-xs text-slate-300 my-3">Zeige diesen Bildschirm Mama oder Papa zum Einlösen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`);
-    }
-
-    function buyVoucher(id) {
-      const v = state.vouchers.find(x => x.id === id);
-      if (!v || state.denare < v.costDenare) return;
-      state.denare -= v.costDenare; saveState(); launchConfetti();
-      openModal(`<div class="text-center"><div class="text-4xl mb-2">${v.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${v.title}</h3><p class="text-xs text-slate-300 my-3">Code: <b>SPQR-${Math.floor(1000+Math.random()*9000)}</b><br/>🚫 Ranzen-Packen ausgeschlossen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`);
-    }
+    function buyUpgrade(id) { const u = ARCADE_UPGRADES.find(x => x.id === id); if (!u || state.denare < u.price || state.arcadeUpgrades.includes(id)) return; state.denare -= u.price; state.arcadeUpgrades.push(id); saveState(); launchConfetti(); renderShop(); }
+    function claimStreak(id) { const ms = STREAK_MILESTONES.find(x => x.id === id); if (!ms || state.streak < ms.reqStreak) return; state.claimedStreakMilestones.push(id); saveState(); launchConfetti(); openModal(`<div class="text-center"><div class="text-4xl mb-2">${ms.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${ms.title}</h3><p class="text-xs text-slate-300 my-3">Zeige diesen Bildschirm Mama oder Papa zum Einlösen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`); }
+    function buyVoucher(id) { const v = state.vouchers.find(x => x.id === id); if (!v || state.denare < v.costDenare) return; state.denare -= v.costDenare; saveState(); launchConfetti(); openModal(`<div class="text-center"><div class="text-4xl mb-2">${v.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${v.title}</h3><p class="text-xs text-slate-300 my-3">Code: <b>SPQR-${Math.floor(1000+Math.random()*9000)}</b><br/>🚫 Ranzen-Packen ausgeschlossen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`); }
 
     function openRankOverviewModal() {
-      openModal(`
-        <h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">⚡ XP &amp; Rang-Meilensteine</h3>
-        <p class="text-xs text-slate-300 mb-3">Du hast aktuell <b>${state.xp.toLocaleString('de-DE')} XP</b>. Ränge sind auf mehrere Monate ausgelegt.</p>
-        <div class="space-y-2 mb-4">
-          ${XP_RANKS.map(r => {
-            const reached = state.xp >= r.minXp;
-            return `<div class="p-2.5 rounded-xl border ${reached ? 'bg-amber-500/15 border-[#e6c36a]/50' : 'bg-slate-900/50 border-slate-700'} flex items-center justify-between gap-2">
-              <div><div class="font-bold text-xs ${reached ? 'text-[#e6c36a]' : 'text-slate-300'}">${r.icon} ${r.name}</div><div class="text-[10px] text-slate-400">${r.desc}</div></div>
-              <span class="text-[11px] font-bold ${reached ? 'text-emerald-400' : 'text-slate-400'}">${r.minXp.toLocaleString('de-DE')} XP</span>
-            </div>`;
-          }).join('')}
-        </div>
-        <button onclick="closeModal()" class="btn-roman-cta">Schließen</button>
-      `);
+      openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">⚡ XP &amp; Rang-Meilensteine</h3><p class="text-xs text-slate-300 mb-3">Du hast aktuell <b>${state.xp.toLocaleString('de-DE')} XP</b>. Ränge sind auf mehrere Monate ausgelegt.</p><div class="space-y-2 mb-4">${XP_RANKS.map(r => { const reached = state.xp >= r.minXp; return `<div class="p-2.5 rounded-xl border ${reached ? 'bg-amber-500/15 border-[#e6c36a]/50' : 'bg-slate-900/50 border-slate-700'} flex items-center justify-between gap-2"><div><div class="font-bold text-xs ${reached ? 'text-[#e6c36a]' : 'text-slate-300'}">${r.icon} ${r.name}</div><div class="text-[10px] text-slate-400">${r.desc}</div></div><span class="text-[11px] font-bold ${reached ? 'text-emerald-400' : 'text-slate-400'}">${r.minXp.toLocaleString('de-DE')} XP</span></div>`; }).join('')}</div><button onclick="closeModal()" class="btn-roman-cta">Schließen</button>`);
     }
 
     /*************************************************************************
@@ -1919,346 +1709,77 @@
       const l3Vocab = VOCABULARY_DB.filter(v => v.lesson === 3);
       const masteredL3 = l3Vocab.filter(v => getRecent7DayCount(v.id) >= 3).length;
       const masteredTotal = VOCABULARY_DB.filter(v => getRecent7DayCount(v.id) >= 3).length;
-
       const vocabEntries = Object.entries(state.vocabProgress || {});
       const totalCorrectVocab = vocabEntries.reduce((sum, [, e]) => sum + (e.totalCorrect || 0), 0);
       const totalWrongVocab = vocabEntries.reduce((sum, [, e]) => sum + (e.wrongCount || 0), 0);
-
-      const weakVocabs = VOCABULARY_DB
-        .map(v => {
-          const e = state.vocabProgress[v.id] || {};
-          const recent = getRecent7DayCount(v.id);
-          const wrong = e.wrongCount || 0;
-          const total = e.totalCorrect || 0;
-          return { v, recent, wrong, total, score: wrong * 3 - recent * 2 };
-        })
-        .filter(x => x.wrong > 0 || (x.v.lesson === 3 && x.recent === 0))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 6);
-
-      const lessonStats = [0, 1, 2, 3].map(lesson => {
-        const list = VOCABULARY_DB.filter(v => v.lesson === lesson);
-        const done = list.filter(v => getRecent7DayCount(v.id) >= 3).length;
-        const pct = list.length ? Math.round((done / list.length) * 100) : 0;
-        const label = lesson === 0 ? 'Salve!' : `Lektion ${lesson}`;
-        return { lesson, label, done, total: list.length, pct };
-      });
-
-      const conjStats = CONJUGATION_GROUPS.map(g => {
-        const verbs = GRAMMAR_VERBS.filter(v => v.group === g.id);
-        const masteredVerbs = verbs.filter(v => (state.verbMastery[v.inf] || 0) >= 2).length;
-        const totalHits = verbs.reduce((s, v) => s + (state.verbMastery[v.inf] || 0), 0);
-        const maxHits = verbs.length * 2;
-        const pct = maxHits ? Math.min(100, Math.round((totalHits / maxHits) * 100)) : 0;
-        return { id: g.id, label: g.label, masteredVerbs, totalVerbs: verbs.length, pct };
-      });
-
+      const weakVocabs = VOCABULARY_DB.map(v => { const e = state.vocabProgress[v.id] || {}; const recent = getRecent7DayCount(v.id); const wrong = e.wrongCount || 0; return { v, recent, wrong, score: wrong * 3 - recent * 2 }; }).filter(x => x.wrong > 0 || (x.v.lesson === 3 && x.recent === 0)).sort((a, b) => b.score - a.score).slice(0, 6);
+      const lessonStats = [0, 1, 2, 3].map(lesson => { const list = VOCABULARY_DB.filter(v => v.lesson === lesson); const done = list.filter(v => getRecent7DayCount(v.id) >= 3).length; return { lesson, label: lesson === 0 ? 'Salve!' : `Lektion ${lesson}`, done, total: list.length, pct: list.length ? Math.round((done / list.length) * 100) : 0 }; });
+      const conjStats = CONJUGATION_GROUPS.map(g => { const verbs = GRAMMAR_VERBS.filter(v => v.group === g.id); const masteredVerbs = verbs.filter(v => (state.verbMastery[v.inf] || 0) >= 2).length; const totalHits = verbs.reduce((s, v) => s + (state.verbMastery[v.inf] || 0), 0); return { id: g.id, label: g.label, masteredVerbs, totalVerbs: verbs.length, pct: verbs.length ? Math.min(100, Math.round((totalHits / (verbs.length * 2)) * 100)) : 0 }; });
       const rankInfo = getRankForXp(state.xp);
-      const nextRankPct = rankInfo.next
-        ? Math.max(0, Math.min(100, Math.round(((state.xp - rankInfo.current.minXp) / Math.max(1, rankInfo.next.minXp - rankInfo.current.minXp)) * 100)))
-        : 100;
-
-      const avgAccuracyProxy = (totalCorrectVocab + totalWrongVocab) > 0
-        ? Math.round((totalCorrectVocab / (totalCorrectVocab + totalWrongVocab)) * 100)
-        : (state.dailyStats.bestAccuracyToday || 0);
-
-      const arcadeHighs = state.arcadeHighscores || {};
-      const bestArcade = WEEKLY_GAMES.reduce((best, g) => {
-        const val = arcadeHighs[g.id] || 0;
-        return val > best.score ? { title: g.title, score: val } : best;
-      }, { title: 'Noch keine Runde', score: 0 });
-
-      return {
-        masteredL3,
-        totalL3: l3Vocab.length,
-        masteredTotal,
-        totalVocab,
-        avgAccuracyProxy,
-        lessonStats,
-        conjStats,
-        weakVocabs,
-        rankInfo,
-        nextRankPct,
-        bestArcade
-      };
+      const nextRankPct = rankInfo.next ? Math.max(0, Math.min(100, Math.round(((state.xp - rankInfo.current.minXp) / Math.max(1, rankInfo.next.minXp - rankInfo.current.minXp)) * 100))) : 100;
+      const avgAccuracyProxy = (totalCorrectVocab + totalWrongVocab) > 0 ? Math.round((totalCorrectVocab / (totalCorrectVocab + totalWrongVocab)) * 100) : (state.dailyStats.bestAccuracyToday || 0);
+      const bestArcade = WEEKLY_GAMES.reduce((best, g) => { const val = (state.arcadeHighscores || {})[g.id] || 0; return val > best.score ? { title: g.title, score: val } : best; }, { title: 'Noch keine Runde', score: 0 });
+      return { masteredL3, totalL3: l3Vocab.length, masteredTotal, totalVocab, avgAccuracyProxy, lessonStats, conjStats, weakVocabs, rankInfo, nextRankPct, bestArcade };
     }
 
     function renderParents() {
       const c = document.getElementById('app-content');
       if (!parentUnlocked) {
-        c.innerHTML = `
-          <div class="card-roman-frame p-6 text-center animate-pop mt-4">
-            <div class="text-4xl mb-2">🛡️</div>
-            <h2 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">Eltern-Bereich</h2>
-            <p class="text-xs text-slate-400 mb-4">PIN eingeben (Standard: <b>2026</b>)</p>
-            <input id="parent-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-40 text-center text-2xl font-bold p-3 rounded-xl border-2 border-slate-600 bg-slate-900 mb-4 text-white" onkeydown="if(event.key==='Enter') checkParentPin()" />
-            <button onclick="checkParentPin()" class="btn-roman-cta">🔓 Entsperren</button>
-          </div>`;
+        c.innerHTML = `<div class="card-roman-frame p-6 text-center animate-pop mt-4"><div class="text-4xl mb-2">🛡️</div><h2 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">Eltern-Bereich</h2><p class="text-xs text-slate-400 mb-4">PIN eingeben (Standard: <b>2026</b>)</p><input id="parent-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-40 text-center text-2xl font-bold p-3 rounded-xl border-2 border-slate-600 bg-slate-900 mb-4 text-white" onkeydown="if(event.key==='Enter') checkParentPin()" /><button onclick="checkParentPin()" class="btn-roman-cta">🔓 Entsperren</button></div>`;
         return;
       }
-
+      const a = buildParentAnalytics();
+      const daysCount = (state.weeklyStats.daysTrained || []).length;
       c.innerHTML = `
         <div class="space-y-4 animate-pop pt-2">
-          ${(() => {
-            const a = buildParentAnalytics();
-            const daysCount = (state.weeklyStats.daysTrained || []).length;
-            return `
-          <div class="card-roman-frame p-4 flex items-center justify-between">
-            <div><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Analysen, Familien-Modus, Kulanz &amp; Backup</p></div>
-            <button onclick="parentUnlocked=false; renderParents();" class="px-3 py-1.5 rounded-xl border border-slate-600 text-xs font-bold">Sperren</button>
-          </div>
-
+          <div class="card-roman-frame p-4 flex items-center justify-between"><div><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Analysen, Familien-Modus, Kulanz &amp; Backup</p></div><button onclick="parentUnlocked=false; renderParents();" class="px-3 py-1.5 rounded-xl border border-slate-600 text-xs font-bold">Sperren</button></div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="card-surface rounded-2xl p-3.5">
-              <div class="text-[10px] font-bold uppercase text-slate-400">Lektion 3 gefestigt</div>
-              <div class="text-xl font-bold text-[#e6c36a] mt-0.5">${a.masteredL3} / ${a.totalL3}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Gesamt: ${a.masteredTotal}/${a.totalVocab} Vok.</div>
-            </div>
-            <div class="card-surface rounded-2xl p-3.5">
-              <div class="text-[10px] font-bold uppercase text-slate-400">Trefferquote (Vok.)</div>
-              <div class="text-xl font-bold text-emerald-300 mt-0.5">${a.avgAccuracyProxy}%</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Heute bestes Erg.: ${state.dailyStats.bestAccuracyToday || 0}%</div>
-            </div>
-            <div class="card-surface rounded-2xl p-3.5">
-              <div class="text-[10px] font-bold uppercase text-slate-400">Wochen-Aktivität</div>
-              <div class="text-xl font-bold text-sky-300 mt-0.5">${daysCount} / 7 Tage</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">L3-Treffer: ${state.weeklyStats.l3Correct || 0} • Gram.: ${state.weeklyStats.conjSolved || 0}</div>
-            </div>
-            <div class="card-surface rounded-2xl p-3.5">
-              <div class="text-[10px] font-bold uppercase text-slate-400">Rang-Fortschritt</div>
-              <div class="text-sm font-bold text-amber-200 mt-0.5">${a.rankInfo.current.icon} ${a.rankInfo.current.name}</div>
-              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-1.5">
-                <div class="h-full bg-amber-400" style="width:${a.nextRankPct}%"></div>
-              </div>
-              <div class="text-[10px] text-slate-400 mt-1">${a.rankInfo.next ? `Nächster: ${a.rankInfo.next.name} (${a.nextRankPct}%)` : 'Maximalrang erreicht'}</div>
-            </div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Lektion 3 gefestigt</div><div class="text-xl font-bold text-[#e6c36a] mt-0.5">${a.masteredL3} / ${a.totalL3}</div><div class="text-[11px] text-slate-400 mt-0.5">Gesamt: ${a.masteredTotal}/${a.totalVocab} Vok.</div></div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Trefferquote (Vok.)</div><div class="text-xl font-bold text-emerald-300 mt-0.5">${a.avgAccuracyProxy}%</div><div class="text-[11px] text-slate-400 mt-0.5">Heute bestes Erg.: ${state.dailyStats.bestAccuracyToday || 0}%</div></div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Wochen-Aktivität</div><div class="text-xl font-bold text-sky-300 mt-0.5">${daysCount} / 7 Tage</div><div class="text-[11px] text-slate-400 mt-0.5">L3-Treffer: ${state.weeklyStats.l3Correct || 0} • Gram.: ${state.weeklyStats.conjSolved || 0}</div></div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Rang-Fortschritt</div><div class="text-sm font-bold text-amber-200 mt-0.5">${a.rankInfo.current.icon} ${a.rankInfo.current.name}</div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-1.5"><div class="h-full bg-amber-400" style="width:${a.nextRankPct}%"></div></div><div class="text-[10px] text-slate-400 mt-1">${a.rankInfo.next ? `Nächster: ${a.rankInfo.next.name} (${a.nextRankPct}%)` : 'Maximalrang erreicht'}</div></div>
           </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">📚 Vokabel-Fortschritt nach Lektion</h3>
-            <div class="space-y-2.5">
-              ${a.lessonStats.map(ls => `
-                <div>
-                  <div class="flex justify-between text-xs mb-1">
-                    <span class="font-semibold text-slate-200">${ls.label}</span>
-                    <span class="text-slate-400">${ls.done}/${ls.total} (${ls.pct}%)</span>
-                  </div>
-                  <div class="h-2 bg-slate-900 rounded-full overflow-hidden">
-                    <div class="h-full bg-sky-400" style="width:${ls.pct}%"></div>
-                  </div>
-                </div>`).join('')}
-            </div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">⚙️ Konjugationen (Meisterschaft)</h3>
-            <div class="space-y-2">
-              ${a.conjStats.map(cs => `
-                <div class="flex items-center justify-between gap-3 text-xs">
-                  <div class="min-w-0 flex-1">
-                    <div class="flex justify-between mb-0.5">
-                      <span class="font-semibold text-slate-200 truncate">${cs.label}</span>
-                      <span class="text-slate-400 ml-2 shrink-0">${cs.masteredVerbs}/${cs.totalVerbs} Verben</span>
-                    </div>
-                    <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                      <div class="h-full bg-purple-400" style="width:${cs.pct}%"></div>
-                    </div>
-                  </div>
-                </div>`).join('')}
-            </div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-sm text-rose-300">🎯 Wackelkandidaten &amp; Lücken</h3>
-              <span class="text-[10px] text-slate-400">Top 6</span>
-            </div>
-            ${a.weakVocabs.length ? `
-              <div class="space-y-1.5">
-                ${a.weakVocabs.map(w => `
-                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs">
-                    <div class="min-w-0">
-                      <span class="font-bold text-white">${w.v.displayLa}</span>
-                      <span class="text-slate-400 ml-1.5">– ${w.v.de}</span>
-                    </div>
-                    <span class="text-[10px] font-bold shrink-0 ${w.wrong > 0 ? 'text-rose-300' : 'text-amber-300'}">${w.wrong > 0 ? `${w.wrong}× Fehler` : 'Noch offen'}</span>
-                  </div>`).join('')}
-              </div>` : `<p class="text-xs text-emerald-300">Aktuell keine auffälligen Wackelkandidaten – super Stand!</p>`}
-            <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Arcade-Rekord: <b class="text-slate-200">${a.bestArcade.score} Pkt</b> (${a.bestArcade.title})</span>
-              <span>Runden heute: ${state.dailyStats.arcadeRoundsToday || 0}</span>
-            </div>
-          </div>
-            `;
-          })()}
-
-          <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="font-bold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div>
-              <div class="text-[11px] text-slate-400">${state.familyModeEnabled ? 'Aktiv (Ranzen, Roblox & Co. sichtbar)' : 'Aus (Klassen-Modus für Mitschüler)'}</div>
-            </div>
-            <button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">
-              ${state.familyModeEnabled ? 'AN' : 'AUS'}
-            </button>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <div class="font-bold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div>
-            <div class="flex gap-2 mt-2">
-              <input id="streak-restore-val" type="number" min="0" value="${state.streak || 11}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
-              <button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button>
-            </div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <div class="font-bold text-sm text-white mb-1">🪙 Denare korrigieren</div>
-            <p class="text-[11px] text-slate-400 mb-2">Aktueller Stand: <b>${state.denare} Denare</b></p>
-            <div class="flex gap-2 mb-2">
-              <button onclick="adjustDenare(-50)" class="flex-1 py-2 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">-50</button>
-              <button onclick="adjustDenare(50)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+50</button>
-              <button onclick="adjustDenare(100)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+100</button>
-            </div>
-            <div class="flex gap-2">
-              <input id="denare-restore-val" type="number" min="0" value="${state.denare}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" />
-              <button onclick="restoreDenare()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button>
-            </div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-2">
-              <div class="font-bold text-sm text-white">🎮 Wochenspiel-Steuerung</div>
-              <button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Heute öffnen</button>
-            </div>
-            <div class="grid grid-cols-5 gap-1.5">
-              <button onclick="state.manualGameWeek=null; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${!state.manualGameWeek ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-slate-700'}">Auto</button>
-              ${WEEKLY_GAMES.map(w => `<button onclick="state.manualGameWeek=${w.weekNum}; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${state.manualGameWeek===w.weekNum ? 'bg-amber-500 border-amber-300 text-slate-950' : 'border-slate-700'}">${w.icon} W${w.weekNum}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <h3 class="font-bold text-sm mb-2">💾 Spielstand-Backup</h3>
-            <textarea id="backup-json-area" rows="3" class="w-full p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-[10px] font-mono text-slate-300 mb-2">${JSON.stringify(state)}</textarea>
-            <div class="flex gap-2">
-              <button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Kopieren</button>
-              <button onclick="importBackupCode()" class="flex-1 py-2.5 rounded-xl border border-slate-600 font-bold text-xs">Importieren</button>
-            </div>
-          </div>
+          <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">📚 Vokabel-Fortschritt nach Lektion</h3><div class="space-y-2.5">${a.lessonStats.map(ls => `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-200">${ls.label}</span><span class="text-slate-400">${ls.done}/${ls.total} (${ls.pct}%)</span></div><div class="h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-sky-400" style="width:${ls.pct}%"></div></div></div>`).join('')}</div></div>
+          <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">⚙️ Konjugationen (Meisterschaft)</h3><div class="space-y-2">${a.conjStats.map(cs => `<div class="flex items-center justify-between gap-3 text-xs"><div class="min-w-0 flex-1"><div class="flex justify-between mb-0.5"><span class="font-semibold text-slate-200 truncate">${cs.label}</span><span class="text-slate-400 ml-2 shrink-0">${cs.masteredVerbs}/${cs.totalVerbs} Verben</span></div><div class="h-1.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:${cs.pct}%"></div></div></div></div>`).join('')}</div></div>
+          <div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><h3 class="font-bold text-sm text-rose-300">🎯 Wackelkandidaten &amp; Lücken</h3><span class="text-[10px] text-slate-400">Top 6</span></div>${a.weakVocabs.length ? `<div class="space-y-1.5">${a.weakVocabs.map(w => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs"><div class="min-w-0"><span class="font-bold text-white">${w.v.displayLa}</span><span class="text-slate-400 ml-1.5">– ${w.v.de}</span></div><span class="text-[10px] font-bold shrink-0 ${w.wrong > 0 ? 'text-rose-300' : 'text-amber-300'}">${w.wrong > 0 ? `${w.wrong}× Fehler` : 'Noch offen'}</span></div>`).join('')}</div>` : `<p class="text-xs text-emerald-300">Aktuell keine auffälligen Wackelkandidaten – super Stand!</p>`}<div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400"><span>Arcade-Rekord: <b class="text-slate-200">${a.bestArcade.score} Pkt</b> (${a.bestArcade.title})</span><span>Runden heute: ${state.dailyStats.arcadeRoundsToday || 0}</span></div></div>
+          <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div><div class="text-[11px] text-slate-400">${state.familyModeEnabled ? 'Aktiv (Ranzen, Roblox & Co. sichtbar)' : 'Aus (Klassen-Modus für Mitschüler)'}</div></div><button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">${state.familyModeEnabled ? 'AN' : 'AUS'}</button></div>
+          <div class="card-surface rounded-2xl p-4"><div class="font-bold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div><div class="flex gap-2 mt-2"><input id="streak-restore-val" type="number" min="0" value="${state.streak || 11}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" /><button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button></div></div>
+          <div class="card-surface rounded-2xl p-4"><div class="font-bold text-sm text-white mb-1">🪙 Denare korrigieren</div><p class="text-[11px] text-slate-400 mb-2">Aktueller Stand: <b>${state.denare} Denare</b></p><div class="flex gap-2 mb-2"><button onclick="adjustDenare(-50)" class="flex-1 py-2 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">-50</button><button onclick="adjustDenare(50)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+50</button><button onclick="adjustDenare(100)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+100</button></div><div class="flex gap-2"><input id="denare-restore-val" type="number" min="0" value="${state.denare}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" /><button onclick="restoreDenare()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button></div></div>
+          <div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="font-bold text-sm text-white">🎮 Wochenspiel-Steuerung</div><button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Heute öffnen</button></div><div class="grid grid-cols-5 gap-1.5"><button onclick="state.manualGameWeek=null; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${!state.manualGameWeek ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-slate-700'}">Auto</button>${WEEKLY_GAMES.map(w => `<button onclick="state.manualGameWeek=${w.weekNum}; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${state.manualGameWeek===w.weekNum ? 'bg-amber-500 border-amber-300 text-slate-950' : 'border-slate-700'}">${w.icon} W${w.weekNum}</button>`).join('')}</div></div>
+          <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm mb-2">💾 Spielstand-Backup</h3><textarea id="backup-json-area" rows="3" class="w-full p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-[10px] font-mono text-slate-300 mb-2">${JSON.stringify(state)}</textarea><div class="flex gap-2"><button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Kopieren</button><button onclick="importBackupCode()" class="flex-1 py-2.5 rounded-xl border border-slate-600 font-bold text-xs">Importieren</button></div></div>
         </div>`;
     }
 
-    function checkParentPin() {
-      const inp = document.getElementById('parent-pin-input');
-      if (inp && inp.value === '2026') { parentUnlocked = true; renderParents(); }
-      else if (inp) { inp.classList.add('animate-shake', 'border-rose-500'); setTimeout(() => inp.classList.remove('animate-shake', 'border-rose-500'), 400); }
-    }
-
-    function restoreStreak() {
-      const v = parseInt(document.getElementById('streak-restore-val').value, 10);
-      if (Number.isFinite(v) && v >= 0) {
-        state.streak = v;
-        state.lastActiveDate = getTodayStr();
-        saveState();
-        renderParents();
-      }
-    }
-
-    function restoreDenare() {
-      const v = parseInt(document.getElementById('denare-restore-val').value, 10);
-      if (Number.isFinite(v) && v >= 0) {
-        state.denare = v;
-        saveState();
-        renderParents();
-      }
-    }
-
-    function adjustDenare(delta) {
-      state.denare = Math.max(0, (state.denare || 0) + delta);
-      saveState();
-      renderParents();
-    }
-
-    function copyBackupCode() {
-      const a = document.getElementById('backup-json-area');
-      if (!a) return;
-      a.select();
-      document.execCommand('copy');
-    }
-
-    function importBackupCode() {
-      const a = document.getElementById('backup-json-area');
-      if (!a) return;
-      try {
-        const parsed = JSON.parse(a.value.trim());
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        state = loadState();
-        saveState();
-        renderParents();
-      } catch (e) {}
-    }
+    function checkParentPin() { const inp = document.getElementById('parent-pin-input'); if (inp && inp.value === '2026') { parentUnlocked = true; renderParents(); } else if (inp) { inp.classList.add('animate-shake', 'border-rose-500'); setTimeout(() => inp.classList.remove('animate-shake', 'border-rose-500'), 400); } }
+    function restoreStreak() { const v = parseInt(document.getElementById('streak-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.streak = v; state.lastActiveDate = getTodayStr(); saveState(); renderParents(); } }
+    function restoreDenare() { const v = parseInt(document.getElementById('denare-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.denare = v; saveState(); renderParents(); } }
+    function adjustDenare(delta) { state.denare = Math.max(0, (state.denare || 0) + delta); saveState(); renderParents(); }
+    function copyBackupCode() { const a = document.getElementById('backup-json-area'); if (!a) return; a.select(); document.execCommand('copy'); }
+    function importBackupCode() { const a = document.getElementById('backup-json-area'); if (!a) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(JSON.parse(a.value.trim()))); state = loadState(); saveState(); renderParents(); } catch (e) {} }
 
     /*************************************************************************
      * 7. PROFIL, MODALS, KONFETTI & SERVICE WORKER
      *************************************************************************/
     function openProfileCustomizer() {
-      openModal(`
-        <h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3>
-        <div class="mb-4">
-          <div class="text-xs font-bold text-slate-400 mb-1">Vorname</div>
-          <div class="flex gap-2">
-            <input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" />
-            <button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button>
-          </div>
-        </div>
-        <div class="mb-4">
-          <div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div>
-          <div class="space-y-2">
-            ${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}
-          </div>
-        </div>
-        <button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>
-      `);
+      openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-1">Vorname</div><div class="flex gap-2"><input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" /><button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button></div></div><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div><div class="space-y-2">${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}</div></div><button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>`);
     }
 
-    function openModal(html) {
-      const o = document.getElementById('modal-overlay');
-      document.getElementById('modal-box').innerHTML = html;
-      o.classList.remove('hidden'); o.classList.add('flex');
-    }
-    function closeModal() {
-      const o = document.getElementById('modal-overlay');
-      o.classList.add('hidden'); o.classList.remove('flex');
-    }
+    function openModal(html) { const o = document.getElementById('modal-overlay'); document.getElementById('modal-box').innerHTML = html; o.classList.remove('hidden'); o.classList.add('flex'); }
+    function closeModal() { const o = document.getElementById('modal-overlay'); o.classList.add('hidden'); o.classList.remove('flex'); }
 
     function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
+      const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const pieces = Array.from({ length: 65 }, () => ({ x: Math.random() * canvas.width, y: -20, r: Math.random() * 5 + 3, d: Math.random() * 4 + 2, c: ['#f59e0b', '#10b981', '#38bdf8', '#a855f7'][Math.floor(Math.random() * 4)] }));
       let f = 0;
-      (function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.fill(); p.y += p.d; });
-        if (++f < 90) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      })();
+      (function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height); pieces.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.fill(); p.y += p.d; }); if (++f < 90) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height); })();
     }
 
     window.onload = function () {
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-      updateHeaderUI();
-      renderHome();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      updateHeaderUI(); renderHome();
       if (isFirstTimeUser) {
-        openModal(`
-          <div class="text-center">
-            <h2 class="font-roman text-2xl font-bold text-[#e6c36a] mb-2">Salve, junger Römer!</h2>
-            <p class="text-xs text-slate-300 mb-4">Verrate deinen Vornamen, um deine Latein-Arena zu starten:</p>
-            <input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-xl border-2 border-[#e6c36a] bg-slate-900 text-center text-white font-bold mb-4" />
-            <button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-roman-cta">
-              <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
-              <span>Arena betreten</span>
-            </button>
-          </div>`);
+        openModal(`<div class="text-center"><h2 class="font-roman text-2xl font-bold text-[#e6c36a] mb-2">Salve, junger Römer!</h2><p class="text-xs text-slate-300 mb-4">Verrate deinen Vornamen, um deine Latein-Arena zu starten:</p><input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-xl border-2 border-[#e6c36a] bg-slate-900 text-center text-white font-bold mb-4" /><button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-roman-cta"><img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" /><span>Arena betreten</span></button></div>`);
       }
     };
   </script>
