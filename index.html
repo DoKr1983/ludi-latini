@@ -247,4 +247,2071 @@
     }
 
     @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .typing-cursor { display: inline-block; width:
+    .typing-cursor { display: inline-block; width: 2px; height: 1em; background: #9e7322; margin-left: 2px; vertical-align: -2px; animation: cursorBlink 0.75s step-end infinite; }
+
+    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+
+    .progress-ring-track { stroke: rgba(212, 166, 70, 0.18); }
+    .progress-ring-fill { stroke: #eab308; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6)); }
+
+    /* === HISTORIE-ATLAS HOTSPOTS === */
+    .atlas-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(230, 195, 106, 0.7);
+      background: #e9dec8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #b91c1c 0%, #6b1111 100%);
+      border: 2px solid #f7e3a6;
+      color: #fff3d1;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      z-index: 5;
+    }
+    .hotspot-pin:hover,
+    .hotspot-pin.active {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: linear-gradient(180deg, #eab308 0%, #a16207 100%);
+      color: #1c1406;
+      z-index: 10;
+    }
+    .hotspot-pin.quiz-correct {
+      background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+    }
+    .hotspot-pin.quiz-wrong {
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes targetPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.85), 0 3px 10px rgba(0, 0, 0, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(234, 179, 8, 0), 0 3px 10px rgba(0, 0, 0, 0.6); }
+    }
+    .hotspot-pin.quiz-target {
+      background: linear-gradient(180deg, #eab308 0%, #a16207 100%);
+      color: #1c1406;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+      animation: targetPulse 1.3s ease-in-out infinite;
+      z-index: 12;
+    }
+    .clothing-stage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(230, 195, 106, 0.75);
+      background: #f3ead8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .clothing-label-wrap {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .clothing-label-input {
+      width: 96px;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 8px;
+      border: 2px solid #d4a646;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      outline: none;
+    }
+    .clothing-label-input:focus {
+      border-color: #38bdf8;
+      background: rgba(15, 23, 42, 0.98);
+    }
+    .clothing-label-input.ok { border-color: #10b981; background: rgba(6, 78, 59, 0.95); }
+    .clothing-label-input.err { border-color: #ef4444; background: rgba(127, 29, 29, 0.95); }
+
+    /* === MINI-GAME CANVAS === */
+    .arcade-canvas {
+      width: 100%; height: 250px; border-radius: 14px;
+      border: 2px solid rgba(230, 195, 106, 0.7);
+      background: linear-gradient(180deg, #0b1629 0%, #162642 100%);
+      display: block; touch-action: none;
+    }
+
+    /* === FOOTER KOMPLETT GOLD === */
+    #bottom-nav .nav-btn { color: var(--gold); }
+    #bottom-nav .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; margin-bottom: 2px; flex-shrink: 0; }
+  </style>
+</head>
+<body class="flex flex-col pb-24">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP STATUS BAR -->
+  <header class="sticky top-0 z-30 card-surface border-b border-t-0 border-l-0 border-r-0 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <button onclick="openProfileCustomizer()" class="flex items-center gap-2 text-left group min-w-0">
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#e6c36a] shadow-md group-active:scale-95 transition shrink-0">
+          <img src="./assets/icon-192.png" alt="Ludi Latini Logo" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=&quot;w-full h-full bg-amber-500 flex items-center justify-center text-slate-950 font-roman font-bold text-xs&quot;>LL</div>'" />
+        </div>
+        <div class="truncate">
+          <h1 id="header-app-title" class="font-bold text-sm leading-tight tracking-wide text-white truncate">Ludi Latini</h1>
+          <p id="header-title-badge" class="text-[11px] font-semibold text-[#e6c36a] flex items-center gap-1 truncate">
+            <span>Tiro (Rekrut)</span>
+            <span class="opacity-60">✎</span>
+          </p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/60 border border-[#e6c36a]/70 text-[#e6c36a] font-bold text-[11px]" title="Tages-Streak">
+          <span>🔥</span><span id="stat-streak">0</span>
+        </div>
+        <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/60 border border-[#e6c36a]/70 text-[#e6c36a] font-bold text-[11px]" title="Denare (Kaufwährung)">
+          <span>🪙</span><span id="stat-denare">0</span>
+        </div>
+        <button onclick="openRankOverviewModal()" class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-950/60 border border-[#e6c36a]/70 text-[#e6c36a] font-bold text-[11px] active:scale-95 transition" title="XP & Rang-Meilensteine anzeigen">
+          <span>⚡</span><span id="stat-xp">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="app-content" class="flex-1 max-w-lg w-full mx-auto px-3.5 pt-3.5 pb-6"></main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 card-surface border-t border-b-0 border-l-0 border-r-0 px-2 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-[#e6c36a] bg-amber-500/15 border border-[#e6c36a]/40">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 3l9 5H3l9-5z"/></svg><span>Arena</span>
+      </button>
+      <button onclick="switchTab('arcade')" id="nav-arcade" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75 relative">
+        <svg id="nav-arcade-icon" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01M7 6h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z"/></svg><span>Spiele</span>
+        <span id="arcade-badge-dot" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-emerald-400"></span>
+      </button>
+      <button onclick="switchTab('missions')" id="nav-missions" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>Missionen</span>
+      </button>
+      <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 5h12v5a6 6 0 0 1-12 0V5zm6 11v4m-4 0h8"/></svg><span>Schatz</span>
+      </button>
+      <button onclick="switchTab('parents')" id="nav-parents" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-[#e6c36a] opacity-75">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/></svg><span>Eltern</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="modal-box" class="card-roman-frame max-w-md w-full p-5 animate-pop relative max-h-[90vh] overflow-y-auto text-slate-100"></div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. LEHRPLAN-DATENBANK: PONTES SALVE! BIS LEKTION 3 + PRONOMEN
+     *************************************************************************/
+    const VOCABULARY_DB = [
+      // SALVE! (Lektion 0)
+      { id: 's_salve', lesson: 0, la: 'salve', displayLa: 'Salvē!', de: 'Sei gegrüßt!', altDe: ['hallo', 'guten tag'] },
+      { id: 's_pater', lesson: 0, la: 'pater', displayLa: 'pater, patrem m.', de: 'Vater', altDe: ['der vater'] },
+      { id: 's_mater', lesson: 0, la: 'mater', displayLa: 'māter, mātrem f.', de: 'Mutter', altDe: ['die mutter'] },
+      { id: 's_filius', lesson: 0, la: 'filius', displayLa: 'fīlius m.', de: 'Sohn', altDe: ['der sohn'] },
+      { id: 's_filia', lesson: 0, la: 'filia', displayLa: 'fīlia f.', de: 'Tochter', altDe: ['die tochter'] },
+      { id: 's_avus', lesson: 0, la: 'avus', displayLa: 'avus m.', de: 'Großvater', altDe: ['opa', 'der großvater'] },
+      { id: 's_servus', lesson: 0, la: 'servus', displayLa: 'servus m.', de: 'Sklave', altDe: ['der sklave'] },
+      { id: 's_serva', lesson: 0, la: 'serva', displayLa: 'serva f.', de: 'Sklavin', altDe: ['die sklavin'] },
+      { id: 's_catella', lesson: 0, la: 'catella', displayLa: 'catella f.', de: 'Hündchen', altDe: ['kleiner hund', 'hündin'] },
+      { id: 's_hic', lesson: 0, la: 'hic', displayLa: 'hīc (Adv.)', de: 'hier', altDe: [] },
+      { id: 's_est', lesson: 0, la: 'est', displayLa: 'est', de: 'er/sie/es ist; es gibt', altDe: ['ist', 'er ist', 'sie ist', 'es ist', 'es gibt'] },
+      { id: 's_dominus', lesson: 0, la: 'dominus', displayLa: 'dominus m.', de: 'Herr, Hausherr', altDe: ['herr', 'hausherr'] },
+      { id: 's_clamare', lesson: 0, la: 'clamare', displayLa: 'clāmāre (clāmat)', de: 'rufen', altDe: ['schreien', 'er ruft'] },
+      { id: 's_venire', lesson: 0, la: 'venire', displayLa: 'venīre (venit)', de: 'kommen', altDe: ['er kommt'] },
+      { id: 's_domina', lesson: 0, la: 'domina', displayLa: 'domina f.', de: 'Herrin', altDe: ['hausherrin'] },
+      { id: 's_laborare', lesson: 0, la: 'laborare', displayLa: 'labōrāre (labōrat)', de: 'arbeiten', altDe: ['er arbeitet'] },
+      { id: 's_ludere', lesson: 0, la: 'ludere', displayLa: 'lūdere (lūdit)', de: 'spielen', altDe: ['er spielt'] },
+      { id: 's_cantare', lesson: 0, la: 'cantare', displayLa: 'cantāre (cantat)', de: 'singen', altDe: ['er singt'] },
+      { id: 's_et', lesson: 0, la: 'et', displayLa: 'et (Konj.)', de: 'und', altDe: ['auch'] },
+      { id: 's_gaudere', lesson: 0, la: 'gaudere', displayLa: 'gaudēre (gaudet)', de: 'sich freuen', altDe: ['freuen'] },
+      { id: 's_currere', lesson: 0, la: 'currere', displayLa: 'currere (currit)', de: 'laufen', altDe: ['rennen'] },
+
+      // LEKTION 1
+      { id: 'l1_nam', lesson: 1, la: 'nam', displayLa: 'nam (Konj.)', de: 'denn', altDe: [] },
+      { id: 'l1_hodie', lesson: 1, la: 'hodie', displayLa: 'hodiē (Adv.)', de: 'heute', altDe: [] },
+      { id: 'l1_familia', lesson: 1, la: 'familia', displayLa: 'familia, familiam f.', de: 'Hausgemeinschaft, Familie', altDe: ['hausgemeinschaft', 'familie'] },
+      { id: 'l1_exspectare', lesson: 1, la: 'exspectare', displayLa: 'exspectāre (exspectat)', de: 'erwarten', altDe: ['warten auf'] },
+      { id: 'l1_subito', lesson: 1, la: 'subito', displayLa: 'subitō (Adv.)', de: 'plötzlich', altDe: [] },
+      { id: 'l1_clamor', lesson: 1, la: 'clamor', displayLa: 'clāmor, clāmōrem m.', de: 'Lärm, Krach, Geschrei', altDe: ['lärm', 'krach', 'geschrei'] },
+      { id: 'l1_audire', lesson: 1, la: 'audire', displayLa: 'audīre (audit)', de: 'hören, zuhören', altDe: ['hören', 'zuhören'] },
+      { id: 'l1_rogare', lesson: 1, la: 'rogare', displayLa: 'rogāre (rogat)', de: 'fragen', altDe: ['bitten'] },
+      { id: 'l1_quid', lesson: 1, la: 'quid', displayLa: 'quid?', de: 'was?', altDe: ['was'] },
+      { id: 'l1_quaerere', lesson: 1, la: 'quaerere', displayLa: 'quaerere (quaerit)', de: 'suchen', altDe: ['fragen'] },
+      { id: 'l1_non', lesson: 1, la: 'non', displayLa: 'nōn', de: 'nicht', altDe: [] },
+      { id: 'l1_videre', lesson: 1, la: 'videre', displayLa: 'vidēre (videt)', de: 'sehen', altDe: [] },
+      { id: 'l1_sed', lesson: 1, la: 'sed', displayLa: 'sed (Konj.)', de: 'aber, sondern', altDe: ['aber', 'sondern'] },
+      { id: 'l1_ubi', lesson: 1, la: 'ubi', displayLa: 'ubi?', de: 'wo?', altDe: ['wo'] },
+      { id: 'l1_ecce', lesson: 1, la: 'ecce', displayLa: 'ecce!', de: 'sieh da!, schau!', altDe: ['sieh', 'siehe da', 'sieh da'] },
+      { id: 'l1_intrare', lesson: 1, la: 'intrare', displayLa: 'intrāre (intrat)', de: 'betreten', altDe: ['hineingehen'] },
+      { id: 'l1_tum', lesson: 1, la: 'tum', displayLa: 'tum (Adv.)', de: 'dann, darauf; da', altDe: ['dann', 'darauf', 'da'] },
+      { id: 'l1_ibi', lesson: 1, la: 'ibi', displayLa: 'ibi (Adv.)', de: 'dort', altDe: [] },
+      { id: 'l1_nunc', lesson: 1, la: 'nunc', displayLa: 'nunc (Adv.)', de: 'nun, jetzt', altDe: ['nun', 'jetzt'] },
+      { id: 'l1_etiam', lesson: 1, la: 'etiam', displayLa: 'etiam', de: 'auch', altDe: ['sogar'] },
+      { id: 'l1_ridere', lesson: 1, la: 'ridere', displayLa: 'rīdēre (rīdet)', de: 'lachen', altDe: [] },
+      { id: 'l1_tenere', lesson: 1, la: 'tenere', displayLa: 'tenēre (tenet)', de: 'halten', altDe: ['festhalten'] },
+
+      // LEKTION 2
+      { id: 'l2_amare', lesson: 2, la: 'amare', displayLa: 'amāre, amat', de: 'lieben, mögen', altDe: ['lieben', 'mögen'] },
+      { id: 'l2_soror', lesson: 2, la: 'soror', displayLa: 'soror, sorōrem f.', de: 'Schwester', altDe: [] },
+      { id: 'l2_respondere', lesson: 2, la: 'respondere', displayLa: 'respondēre, respondet', de: 'antworten', altDe: [] },
+      { id: 'l2_iterum', lesson: 2, la: 'iterum', displayLa: 'iterum (Adv.)', de: 'wieder', altDe: ['erneut'] },
+      { id: 'l2_conspicere', lesson: 2, la: 'conspicere', displayLa: 'cōnspicere, cōnspicit', de: 'erblicken, sehen', altDe: ['erblicken', 'sehen'] },
+      { id: 'l2_fugere', lesson: 2, la: 'fugere', displayLa: 'fugere, fugit', de: 'fliehen, meiden', altDe: ['fliehen', 'meiden'] },
+      { id: 'l2_capere', lesson: 2, la: 'capere', displayLa: 'capere, capit', de: 'fangen, ergreifen', altDe: ['fangen', 'ergreifen', 'nehmen'] },
+      { id: 'l2_puer', lesson: 2, la: 'puer', displayLa: 'puer, puerum m.', de: 'Kind, Junge', altDe: ['kind', 'junge'] },
+      { id: 'l2_puella', lesson: 2, la: 'puella', displayLa: 'puella, puellam f.', de: 'Mädchen', altDe: [] },
+      { id: 'l2_frater', lesson: 2, la: 'frater', displayLa: 'frāter, frātrem m.', de: 'Bruder', altDe: [] },
+      { id: 'l2_itaque', lesson: 2, la: 'itaque', displayLa: 'itaque (Adv.)', de: 'deshalb', altDe: ['daher'] },
+      { id: 'l2_sunt', lesson: 2, la: 'sunt', displayLa: 'sunt', de: 'sie sind', altDe: ['es gibt'] },
+      { id: 'l2_culina', lesson: 2, la: 'culina', displayLa: 'culīna, culīnam f.', de: 'Küche', altDe: [] },
+      { id: 'l2_debere', lesson: 2, la: 'debere', displayLa: 'dēbēre, dēbet', de: 'müssen', altDe: ['schulden'] },
+      { id: 'l2_non_debere', lesson: 2, la: 'non debere', displayLa: 'nōn dēbēre', de: 'nicht dürfen', altDe: ['nicht müssen'] },
+      { id: 'l2_cupere', lesson: 2, la: 'cupere', displayLa: 'cupere, cupit', de: 'wollen, wünschen, mögen', altDe: ['wollen', 'wünschen', 'mögen'] },
+      { id: 'l2_adhuc', lesson: 2, la: 'adhuc', displayLa: 'adhūc (Adv.)', de: 'bis jetzt, noch', altDe: ['noch', 'bis jetzt'] },
+      { id: 'l2_liberi', lesson: 2, la: 'liberi', displayLa: 'līberī, līberōs m. Pl.', de: 'Kinder', altDe: [] },
+      { id: 'l2_vir', lesson: 2, la: 'vir', displayLa: 'vir, virum m.', de: 'Mann', altDe: ['ehemann'] },
+      { id: 'l2_atrium', lesson: 2, la: 'atrium', displayLa: 'ātrium, ātrium n.', de: 'Atrium (Empfangshalle)', altDe: ['atrium'] },
+      { id: 'l2_otium', lesson: 2, la: 'otium', displayLa: 'ōtium, ōtium n.', de: 'Ruhe, Freizeit', altDe: ['ruhe', 'freizeit'] },
+      { id: 'l2_parentes', lesson: 2, la: 'parentes', displayLa: 'parentēs, parentēs m. Pl.', de: 'Eltern', altDe: [] },
+      { id: 'l2_peristylium', lesson: 2, la: 'peristylium', displayLa: 'peristȳlium n.', de: 'Peristyl (Säulenhof)', altDe: ['peristyl', 'säulenhof'] },
+      { id: 'l2_officium', lesson: 2, la: 'officium', displayLa: 'officium n.', de: 'Pflicht', altDe: ['aufgabe'] },
+      { id: 'l2_explere', lesson: 2, la: 'explere', displayLa: 'explēre, explet', de: 'erfüllen', altDe: ['ausfüllen'] },
+      { id: 'l2_salvete', lesson: 2, la: 'salvete', displayLa: 'Salvēte!', de: 'Seid gegrüßt!', altDe: ['hallo zusammen'] },
+      { id: 'l2_dicere', lesson: 2, la: 'dicere', displayLa: 'dīcere, dīcit', de: 'sagen', altDe: ['sprechen'] },
+      { id: 'l2_statim', lesson: 2, la: 'statim', displayLa: 'statim (Adv.)', de: 'sofort', altDe: [] },
+      { id: 'l2_incipere', lesson: 2, la: 'incipere', displayLa: 'incipere, incipit', de: 'anfangen, beginnen', altDe: ['anfangen', 'beginnen'] },
+      { id: 'l2_cur', lesson: 2, la: 'cur', displayLa: 'cūr?', de: 'warum?', altDe: ['warum'] },
+      { id: 'l2_semper', lesson: 2, la: 'semper', displayLa: 'semper (Adv.)', de: 'immer', altDe: [] },
+      { id: 'l2_labor', lesson: 2, la: 'labor', displayLa: 'labor, labōrem m.', de: 'Mühe, Arbeit', altDe: ['mühe', 'arbeit', 'anstrengung'] },
+      { id: 'l2_placere', lesson: 2, la: 'placere', displayLa: 'placēre, placet', de: 'gefallen, Spaß machen', altDe: ['gefallen', 'spaß machen'] },
+      { id: 'l2_pergere', lesson: 2, la: 'pergere', displayLa: 'pergere, pergit', de: 'etw. weiter tun, fortsetzen', altDe: ['fortsetzen', 'weitermachen'] },
+
+      // LEKTION 3
+      { id: 'l3_equus', lesson: 3, la: 'equus', displayLa: 'equus, equum m.', de: 'Pferd', altDe: [] },
+      { id: 'l3_ego', lesson: 3, la: 'ego', displayLa: 'ego', de: 'ich', altDe: [] },
+      { id: 'l3_me', lesson: 3, la: 'me', displayLa: 'mē', de: 'mich', altDe: [] },
+      { id: 'l3_tu', lesson: 3, la: 'tu', displayLa: 'tū', de: 'du', altDe: [] },
+      { id: 'l3_te', lesson: 3, la: 'te', displayLa: 'tē', de: 'dich', altDe: [] },
+      { id: 'l3_nos', lesson: 3, la: 'nos', displayLa: 'nōs', de: 'wir / uns', altDe: ['wir', 'uns'] },
+      { id: 'l3_vos', lesson: 3, la: 'vos', displayLa: 'vōs', de: 'ihr / euch', altDe: ['ihr', 'euch'] },
+      { id: 'l3_lepus', lesson: 3, la: 'lepus', displayLa: 'lepus, leporem m.', de: 'Hase', altDe: [] },
+      { id: 'l3_canis', lesson: 3, la: 'canis', displayLa: 'canis, canem m.', de: 'Hund', altDe: [] },
+      { id: 'l3_delectare', lesson: 3, la: 'delectare', displayLa: 'dēlectāre, dēlectō', de: 'erfreuen', altDe: ['freude machen'] },
+      { id: 'l3_bos', lesson: 3, la: 'bos', displayLa: 'bōs, bovem m.', de: 'Rind, Ochse', altDe: ['rind', 'ochse'] },
+      { id: 'l3_alere', lesson: 3, la: 'alere', displayLa: 'alere, alō', de: 'nähren, ernähren', altDe: ['nähren', 'ernähren'] },
+      { id: 'l3_paulopost', lesson: 3, la: 'paulo post', displayLa: 'paulō post', de: 'ein wenig später', altDe: ['wenig später', 'bald darauf'] },
+      { id: 'l3_villa', lesson: 3, la: 'villa', displayLa: 'vīlla, vīllam f.', de: 'Landhaus, Landgut', altDe: ['landhaus', 'landgut', 'villa'] },
+      { id: 'l3_salutare', lesson: 3, la: 'salutare', displayLa: 'salūtāre, salūtō', de: 'grüßen', altDe: ['begrüßen'] },
+      { id: 'l3_iam', lesson: 3, la: 'iam', displayLa: 'iam (Adv.)', de: 'schon, gleich, jetzt', altDe: ['schon', 'gleich', 'jetzt'] },
+      { id: 'l3_eum', lesson: 3, la: 'eum', displayLa: 'eum', de: 'ihn', altDe: [] },
+      { id: 'l3_eam', lesson: 3, la: 'eam', displayLa: 'eam', de: 'sie (Sg.)', altDe: ['sie'] },
+      { id: 'l3_eos', lesson: 3, la: 'eos', displayLa: 'eōs / eās', de: 'sie (Pl.)', altDe: ['sie'] },
+      { id: 'l3_uxor', lesson: 3, la: 'uxor', displayLa: 'uxor, uxōrem f.', de: 'Ehefrau', altDe: ['frau', 'gattin'] },
+      { id: 'l3_cena', lesson: 3, la: 'cena', displayLa: 'cēna, cēnam f.', de: 'Mahlzeit', altDe: ['essen', 'hauptmahlzeit'] },
+      { id: 'l3_parare', lesson: 3, la: 'parare', displayLa: 'parāre, parō', de: 'vorbereiten, zubereiten', altDe: ['vorbereiten', 'zubereiten'] },
+      { id: 'l3_adiuvare', lesson: 3, la: 'adiuvare', displayLa: 'adiuvāre, adiuvō', de: 'unterstützen', altDe: ['helfen'] },
+      { id: 'l3_in', lesson: 3, la: 'in', displayLa: 'in (+ Akk.)', de: 'in (... hinein)', altDe: ['in', 'nach'] },
+      { id: 'l3_ire', lesson: 3, la: 'ire', displayLa: 'īre', de: 'gehen', altDe: [] },
+      { id: 'l3_instruere', lesson: 3, la: 'instruere', displayLa: 'īnstruere, īnstruō', de: 'anweisen, unterrichten', altDe: ['anweisen', 'unterrichten'] },
+      { id: 'l3_quo', lesson: 3, la: 'quo', displayLa: 'quō?', de: 'wohin?', altDe: ['wohin'] },
+      { id: 'l3_ad', lesson: 3, la: 'ad', displayLa: 'ad (+ Akk.)', de: 'zu (... hin)', altDe: ['zu', 'nach', 'bei'] }
+    ];
+
+    const CONJUGATION_GROUPS = [
+      { id: 'a', label: 'a-Konjugation', badge: 'bg-blue-600 text-white border-blue-500', soft: 'bg-blue-500/15 text-blue-300 border-blue-500/40', clue: 'Infinitiv auf langes <b>-āre</b> (z.B. rog<b>ā</b>re). 1. Sg.: rogō.' },
+      { id: 'e', label: 'e-Konjugation', badge: 'bg-emerald-600 text-white border-emerald-500', soft: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', clue: 'Infinitiv auf langes <b>-ēre</b> (z.B. vid<b>ē</b>re). Das <b>e</b> bleibt erhalten!' },
+      { id: 'i', label: 'i-Konjugation', badge: 'bg-amber-500 text-slate-950 border-amber-400', soft: 'bg-amber-500/15 text-amber-300 border-amber-500/40', clue: 'Infinitiv auf <b>-īre</b> (z.B. aud<b>ī</b>re). 3. Pl.: audi<b>u</b>nt!' },
+      { id: 'kons', label: 'konsonantische Konj.', badge: 'bg-purple-600 text-white border-purple-500', soft: 'bg-purple-500/15 text-purple-300 border-purple-500/40', clue: 'Infinitiv auf kurzes <b>-ere</b>, 1. Sg. auf <b>-ō</b> (quaerō).' },
+      { id: 'gem', label: 'gemischte Konj.', badge: 'bg-orange-600 text-white border-orange-500', soft: 'bg-orange-500/15 text-orange-300 border-orange-500/40', clue: 'Infinitiv auf kurzes <b>-ere</b>, 1. Sg. auf <b>-iō</b> (cap<b>i</b>ō, cap<b>i</b>unt).' },
+      { id: 'sonder', label: 'Sonderformen (esse / ire)', badge: 'bg-rose-600 text-white border-rose-500', soft: 'bg-rose-500/15 text-rose-300 border-rose-500/40', clue: '<b>esse</b> (sum, es, est...) & <b>īre</b> (eō, īs, it...).' }
+    ];
+
+    const GRAMMAR_VERBS = [
+      { group: 'a', inf: 'rogāre', highlightedInf: 'rog<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'fragen', forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'], deForms: ['ich frage', 'du fragst', 'er/sie/es fragt', 'wir fragen', 'ihr fragt', 'sie fragen'] },
+      { group: 'a', inf: 'clāmāre', highlightedInf: 'clām<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'rufen', forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'], deForms: ['ich rufe', 'du rufst', 'er/sie/es ruft', 'wir rufen', 'ihr ruft', 'sie rufen'] },
+      { group: 'a', inf: 'amāre', highlightedInf: 'am<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'lieben', forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'], deForms: ['ich liebe', 'du liebst', 'er/sie/es liebt', 'wir lieben', 'ihr liebt', 'sie lieben'] },
+      { group: 'a', inf: 'parāre', highlightedInf: 'par<span class="underline text-blue-400 font-bold">ā</span>re', meaning: 'vorbereiten', forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'], deForms: ['ich bereite vor', 'du bereitest vor', 'er/sie/es bereitet vor', 'wir bereiten vor', 'ihr bereitet vor', 'sie bereiten vor'] },
+      { group: 'e', inf: 'vidēre', highlightedInf: 'vid<span class="underline text-emerald-400 font-bold">ē</span>re', meaning: 'sehen', forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'], deForms: ['ich sehe', 'du siehst', 'er/sie/es sieht', 'wir sehen', 'ihr seht', 'sie sehen'] },
+      { group: 'e', inf: 'tenēre', highlightedInf: 'ten<span class="underline text-emerald-400 font-bold">ē</span>re', meaning: 'halten', forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'], deForms: ['ich halte', 'du hältst', 'er/sie/es hält', 'wir halten', 'ihr haltet', 'sie halten'] },
+      { group: 'e', inf: 'dēbēre', highlightedInf: 'dēb<span class="underline text-emerald-400 font-bold">ē</span>re', meaning: 'müssen', forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'], deForms: ['ich muss', 'du musst', 'er/sie/es muss', 'wir müssen', 'ihr müsst', 'sie müssen'] },
+      { group: 'i', inf: 'audīre', highlightedInf: 'aud<span class="underline text-amber-400 font-bold">ī</span>re', meaning: 'hören', forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'], deForms: ['ich höre', 'du hörst', 'er/sie/es hört', 'wir hören', 'ihr hört', 'sie hören'] },
+      { group: 'i', inf: 'venīre', highlightedInf: 'ven<span class="underline text-amber-400 font-bold">ī</span>re', meaning: 'kommen', forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'], deForms: ['ich komme', 'du kommst', 'er/sie/es kommt', 'wir kommen', 'ihr kommt', 'sie kommen'] },
+      { group: 'kons', inf: 'quaerere', highlightedInf: 'quaer<span class="underline text-purple-400 font-bold">e</span>re', meaning: 'suchen', forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'], deForms: ['ich suche', 'du suchst', 'er/sie/es sucht', 'wir suchen', 'ihr sucht', 'sie suchen'] },
+      { group: 'kons', inf: 'dīcere', highlightedInf: 'dīc<span class="underline text-purple-400 font-bold">e</span>re', meaning: 'sagen', forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'], deForms: ['ich sage', 'du sagst', 'er/sie/es sagt', 'wir sagen', 'ihr sagt', 'sie sagen'] },
+      { group: 'kons', inf: 'alere', highlightedInf: 'al<span class="underline text-purple-400 font-bold">e</span>re', meaning: 'nähren', forms: ['alō', 'alis', 'alit', 'alimus', 'alitis', 'alunt'], deForms: ['ich nähre', 'du nährst', 'er/sie/es nährt', 'wir nähren', 'ihr nährt', 'sie nähren'] },
+      { group: 'gem', inf: 'capere', highlightedInf: 'cap<span class="underline text-orange-400 font-bold">e</span>re (capiō)', meaning: 'fangen', forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'], deForms: ['ich fange', 'du fängst', 'er/sie/es fängt', 'wir fangen', 'ihr fangt', 'sie fangen'] },
+      { group: 'gem', inf: 'cupere', highlightedInf: 'cup<span class="underline text-orange-400 font-bold">e</span>re (cupiō)', meaning: 'wünschen', forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'], deForms: ['ich wünsche', 'du wünschst', 'er/sie/es wünscht', 'wir wünschen', 'ihr wünscht', 'sie wünschen'] },
+      { group: 'sonder', inf: 'esse', highlightedInf: '<span class="text-rose-400 font-bold">esse</span>', meaning: 'sein', forms: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], deForms: ['ich bin', 'du bist', 'er/sie/es ist', 'wir sind', 'ihr seid', 'sie sind'] },
+      { group: 'sonder', inf: 'īre', highlightedInf: '<span class="text-rose-400 font-bold">īre</span>', meaning: 'gehen', forms: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], deForms: ['ich gehe', 'du gehst', 'er/sie/es geht', 'wir gehen', 'ihr geht', 'sie gehen'] }
+    ];
+
+    const PERSON_LABELS = ['1. Pers. Sg. (ich)', '2. Pers. Sg. (du)', '3. Pers. Sg. (er/sie/es)', '1. Pers. Pl. (wir)', '2. Pers. Pl. (ihr)', '3. Pers. Pl. (sie)'];
+
+    const PRONOUN_TASKS = [
+      { id: 'pr_1', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „ego“ (ich)?', options: ['mē (mich)', 'tē (dich)', 'nōs (uns)', 'eum (ihn)'], correct: 'mē (mich)', explanation: 'ego (ich) → Akkusativ: mē (mich).' },
+      { id: 'pr_2', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „tū“ (du)?', options: ['tē (dich)', 'mē (mich)', 'vōs (euch)', 'eam (sie)'], correct: 'tē (dich)', explanation: 'tū (du) → Akkusativ: tē (dich).' },
+      { id: 'pr_5', badge: 'Objektpronomen', question: 'Wie lautet „sie (Plural feminin)“ im Akkusativ?', options: ['eās', 'eōs', 'eam', 'eum'], correct: 'eās', explanation: '3. Person Akk.: eum (ihn), eam (sie Sg. f.), eōs (sie Pl. m.), eās (sie Pl. f.).' },
+      { id: 'pr_6', badge: 'Formen-Training', inputMode: true, question: 'Schreibe das lateinische Objektpronomen für „uns“:', correct: 'nos', explanation: 'Bei nōs (wir/uns) und vōs (ihr/euch) sind Nom. und Akk. gleich.' }
+    ];
+
+    const PRONOUN_VERB_POOL = [
+      { laObj: 'mē', deObj: 'mich' },
+      { laObj: 'tē', deObj: 'dich' },
+      { laObj: 'nōs', deObj: 'uns' },
+      { laObj: 'vōs', deObj: 'euch' },
+      { laObj: 'eum', deObj: 'ihn' },
+      { laObj: 'eam', deObj: 'sie' },
+      { laObj: 'eōs', deObj: 'sie' }
+    ];
+
+    const VERB_SENTENCE_POOL = [
+      { sg3: 'dēlectat', pl3: 'dēlectant', sg3De: 'erfreut', pl3De: 'erfreuen', sg1: 'dēlectō', sg1De: 'erfreue' },
+      { sg3: 'quaerit', pl3: 'quaerunt', sg3De: 'sucht', pl3De: 'suchen', sg1: 'quaerō', sg1De: 'suche' },
+      { sg3: 'vocat', pl3: 'vocant', sg3De: 'ruft', pl3De: 'rufen', sg1: 'vocō', sg1De: 'rufe' },
+      { sg3: 'videt', pl3: 'vident', sg3De: 'sieht', pl3De: 'sehen', sg1: 'videō', sg1De: 'sehe' },
+      { sg3: 'amat', pl3: 'amant', sg3De: 'liebt', pl3De: 'lieben', sg1: 'amō', sg1De: 'liebe' },
+      { sg3: 'adiuvat', pl3: 'adiuvant', sg3De: 'hilft', pl3De: 'helfen', sg1: 'adiuvō', sg1De: 'helfe' },
+      { sg3: 'salūtat', pl3: 'salūtant', sg3De: 'grüßt', pl3De: 'grüßen', sg1: 'salūtō', sg1De: 'grüße' }
+    ];
+
+    function buildDynamicPronounSentenceTask() {
+      const obj = shuffle(PRONOUN_VERB_POOL)[0];
+      const verb = shuffle(VERB_SENTENCE_POOL)[0];
+      const mode = shuffle(['sg3', 'pl3', 'sg1'])[0];
+
+      let laSentence = '';
+      let correctDe = '';
+      let explanation = '';
+
+      if (mode === 'sg3') {
+        laSentence = `${obj.laObj} ${verb.sg3}.`;
+        correctDe = `Er/Sie ${verb.sg3De} ${obj.deObj}.`;
+        explanation = `${obj.laObj} = ${obj.deObj}, ${verb.sg3} = er/sie ${verb.sg3De}.`;
+      } else if (mode === 'pl3') {
+        laSentence = `${obj.laObj} ${verb.pl3}.`;
+        correctDe = `Sie ${verb.pl3De} ${obj.deObj}.`;
+        explanation = `${obj.laObj} = ${obj.deObj}, ${verb.pl3} = sie ${verb.pl3De}.`;
+      } else {
+        const safeObj = obj.laObj === 'mē' ? { laObj: 'vōs', deObj: 'euch' } : obj;
+        laSentence = `${safeObj.laObj} ${verb.sg1}.`;
+        correctDe = `Ich ${verb.sg1De} ${safeObj.deObj}.`;
+        explanation = `${safeObj.laObj} = ${safeObj.deObj}, ${verb.sg1} = ich ${verb.sg1De}.`;
+      }
+
+      const distractors = shuffle([
+        `Ich ${verb.sg1De} ${obj.laObj === 'mē' ? 'euch' : 'mich'}.`,
+        `Sie ${verb.pl3De} ${obj.laObj === 'nōs' ? 'euch' : 'uns'}.`,
+        `Er ${verb.sg3De} ${obj.laObj === 'tē' ? 'mich' : 'dich'}.`,
+        `Wir ${verb.pl3De} ${obj.deObj}.`
+      ]).filter(d => d !== correctDe).slice(0, 3);
+
+      return {
+        category: 'grammar',
+        grammarSubType: 'mc',
+        badge: 'Satz-Variante • Pronomen & Verb',
+        question: `„${laSentence}“ – Was heißt das auf Deutsch?`,
+        options: shuffle([correctDe, ...distractors]),
+        correct: correctDe,
+        explanation
+      };
+    }
+
+    const HISTORY_QUESTIONS = [
+      { id: 'h_l3_1', lesson: 3, tag: 'Lektion 3 • Villa rustica', question: 'Wer leitete auf einer römischen villa rustica als Gutsverwalter die Sklaven und Arbeiter an?', options: ['Der vilicus', 'Der paedagogus', 'Der praetor', 'Der pater familias in Rom'], correct: 'Der vilicus', explanation: 'Der Gutsverwalter auf dem Landgut hieß vilicus.' },
+      { id: 'h_l3_1b', lesson: 3, tag: 'Lektion 3 • Zuordnung', question: 'Welche Aufgabe hatte der vilicus auf dem Landgut?', options: ['Er überwachte Arbeit, Ernte und Sklaven vor Ort.', 'Er leitete Senatssitzungen in Rom.', 'Er unterrichtete nur Mädchen im Lesen.', 'Er baute Aquädukte in Germanien.'], correct: 'Er überwachte Arbeit, Ernte und Sklaven vor Ort.', explanation: 'Der vilicus vertrat den oft abwesenden Grundherrn.' },
+      { id: 'h_l3_2', lesson: 3, tag: 'Lektion 3 • Fehler-Detektiv', question: 'Was stimmt NICHT? „In Italien baute man vor allem Kartoffeln, Wein, Oliven, Obst und Gemüse an.“', options: ['Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', 'Oliven wuchsen nur in Germanien.', 'Wein war unbekannt.', 'Gemüse war verboten.'], correct: 'Kartoffeln gab es im alten Rom noch nicht – man baute Weizen an!', explanation: 'Kartoffeln kamen erst viel später nach Europa. Hauptgetreide war Weizen.' },
+      { id: 'h_l3_2b', lesson: 3, tag: 'Lektion 3 • Richtig oder Falsch', question: 'Stimmt die Aussage: „Weizen, Oliven und Wein gehörten zu den wichtigsten Erzeugnissen in Italien.“', options: ['Ja, das stimmt.', 'Nein, Weizen war verboten.', 'Nein, nur Reis wurde angebaut.', 'Nein, das galt nur für Ägypten.'], correct: 'Ja, das stimmt.', explanation: 'Getreide (v. a. Weizen), Oliven und Wein bildeten die Basis.' },
+      { id: 'h_l3_6', lesson: 3, tag: 'Lektion 3 • Landwirtschaft', question: 'Wie nannte man besonders große landwirtschaftliche Großbetriebe?', options: ['Latifundien', 'Insulae', 'Tabernae', 'Latrinae'], correct: 'Latifundien', explanation: 'Riesige Großbetriebe hießen Latifundien.' },
+      { id: 'h_l3_7', lesson: 3, tag: 'Lektion 3 • Alltag auf dem Land', question: 'Warum lebten viele wohlhabende Römer zeitweise auf einer villa rustica?', options: ['Zur Erholung, Verwaltung der Güter und wegen der Ernte.', 'Weil Städte im Sommer geschlossen waren.', 'Um Steuern zu sparen.', 'Weil es dort keine Sklaven gab.'], correct: 'Zur Erholung, Verwaltung der Güter und wegen der Ernte.', explanation: 'Die Villa rustica verband Wirtschaft und Landleben.' },
+      { id: 'h_l3_8', lesson: 3, tag: 'Lektion 3 • Tiere & Arbeit', question: 'Wofür wurden Ochsen (boves) auf dem Landgut besonders gebraucht?', options: ['Zum Pflügen und Ziehen schwerer Lasten.', 'Als Wachhunde vor dem Tor.', 'Für Wagenrennen im Circus.', 'Als Reittiere für Boten.'], correct: 'Zum Pflügen und Ziehen schwerer Lasten.', explanation: 'Rinder/Ochsen waren unverzichtbare Zugtiere.' },
+      { id: 'h_l2_2', lesson: 2, tag: 'Lektion 2 • Namen', question: 'Publius Cornelius Priscus: Welcher Teil ist das Nomen gentile (Familienname)?', options: ['Cornelius', 'Publius', 'Priscus', 'Alle drei'], correct: 'Cornelius', explanation: 'Publius = Praenomen, Cornelius = Nomen gentile, Priscus = Cognomen.' },
+      { id: 'h_l2_2b', lesson: 2, tag: 'Lektion 2 • Namenssystem', question: 'Wofür stand bei einem römischen Mann das Praenomen (z. B. Publius)?', options: ['Für den persönlichen Rufnamen.', 'Für den Stamm der Ehefrau.', 'Für den Geburtsort.', 'Für den Rang im Militär.'], correct: 'Für den persönlichen Rufnamen.', explanation: 'Das Praenomen war der Vorname innerhalb der Familie.' },
+      { id: 'h_l2_3', lesson: 2, tag: 'Lektion 2 • Haus & Hof', question: 'Wo befand sich im römischen Haus meist das Wasserbecken (Impluvium)?', options: ['Im Atrium', 'In der Culina', 'Im Schlafzimmer', 'Auf dem Dachboden'], correct: 'Im Atrium', explanation: 'Durch die Dachöffnung fiel Regenwasser ins Impluvium im Atrium.' },
+      { id: 'h_l2_4', lesson: 2, tag: 'Lektion 2 • Säulenhof', question: 'Was bezeichnet das Peristylium?', options: ['Einen von Säulen umgebenen Innenhof/Garten.', 'Eine öffentliche Thermenanlage.', 'Den Marktplatz der Stadt.', 'Ein römisches Kriegsschiff.'], correct: 'Einen von Säulen umgebenen Innenhof/Garten.', explanation: 'Das Peristylium war der grüne Säulenhof im hinteren Hausteil.' },
+      { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus mit Atrium?', options: ['domus', 'insula', 'taberna', 'latrina'], correct: 'domus', explanation: 'Die domus war das Stadthaus reicher Römer.' },
+      { id: 'h_l1_2', lesson: 1, tag: 'Lektion 1 • Mietshaus', question: 'Was war eine insula im antiken Rom?', options: ['Ein mehrstöckiges Mietshaus für viele Familien.', 'Eine kleine Insel im Tiber.', 'Ein Tempel für Jupiter.', 'Ein Triumphbogen.'], correct: 'Ein mehrstöckiges Mietshaus für viele Familien.', explanation: 'Insulae waren Wohnblöcke, oft ohne eigenes Wasser.' },
+      { id: 'h_l1_3', lesson: 1, tag: 'Lektion 1 • Handel', question: 'Was fand man typischerweise in einer taberna?', options: ['Läden, Werkstätten oder Imbissstände.', 'Gerichtsverhandlungen.', 'Gladiatorenkämpfe.', 'Bibliotheken.'], correct: 'Läden, Werkstätten oder Imbissstände.', explanation: 'Tabernae lagen oft straßenseitig an Häusern.' }
+    ];
+
+    /*************************************************************************
+     * 1b. HISTORIE-ATLAS: STADTVILLA (DOMUS) & RÖMISCHE KLEIDUNG
+     *************************************************************************/
+    const DOMUS_IMAGE_SRC = './assets/historie-domus-grundriss.webp';
+
+    const DOMUS_HOTSPOTS = [
+      { id: 'vestibulum', num: 1, x: 25, y: 72, la: 'Vestibulum / Ianua', de: 'Eingang & Haustür', desc: 'Durch die große Haustür (ianua) betrat man das Haus.', quiz: 'Wo betraten Besucher von der Straße aus die Stadtvilla?' },
+      { id: 'taberna', num: 2, x: 18, y: 58, la: 'Taberna', de: 'Laden / Werkstatt', desc: 'Straßenseitige Räume, oft an Händler oder Handwerker vermietet.', quiz: 'Welcher Raum war zur Straße hin als Laden vermietet?' },
+      { id: 'atrium', num: 3, x: 38, y: 60, la: 'Atrium', de: 'Empfangshalle', desc: 'Der große Haupt- und Empfangsraum der Familie mit Dachöffnung.', quiz: 'Wie heißt die große Empfangshalle im vorderen Hausteil?' },
+      { id: 'impluvium', num: 4, x: 43, y: 64, la: 'Impluvium', de: 'Regenwasserbecken', desc: 'Flaches Becken in der Mitte des Atriums zum Auffangen von Regenwasser.', quiz: 'Wo wurde das Regenwasser im Atrium aufgefangen?' },
+      { id: 'tablinum', num: 5, x: 48, y: 47, la: 'Tablinum', de: 'Arbeitszimmer', desc: 'Hier bewahrte der Hausherr (pater familias) wichtige Dokumente auf.', quiz: 'In welchem Raum arbeitete der Hausherr?' },
+      { id: 'peristylium', num: 6, x: 64, y: 38, la: 'Peristylium', de: 'Säulenhof & Garten', desc: 'Ruhiger Innenhof mit Säulen, Garten und Brunnen für die Familie.', quiz: 'Wo liegt der von Säulen umgebene Gartenhof?' },
+      { id: 'cubiculum', num: 7, x: 56, y: 74, la: 'Cubiculum', de: 'Schlafzimmer', desc: 'Kleine, einfache Schlafräume rund um den Innenhof.', quiz: 'Tippe auf ein Schlafzimmer (cubiculum).' },
+      { id: 'triclinium', num: 8, x: 65, y: 57, la: 'Triclinium', de: 'Speisezimmer', desc: 'Hier speiste man auf drei Liegen (clinae) rund um einen Tisch.', quiz: 'Wo aß die Familie im Liegen?' },
+      { id: 'culina', num: 9, x: 78, y: 46, la: 'Culina', de: 'Küche', desc: 'Hier bereiteten die Sklaven die Mahlzeiten (cena) am Herd zu.', quiz: 'In welchem Raum wurde gekocht?' },
+      { id: 'latrina', num: 10, x: 84, y: 36, la: 'Latrina', de: 'Toilette', desc: 'Die private Toilette lag meist direkt neben der Küche (Abwasser).', quiz: 'Wo befand sich die Toilette (latrina)?' }
+    ];
+
+    const ROMAN_CLOTHING_DB = [
+      {
+        id: 'civis',
+        name: 'Römischer Bürger',
+        la: 'Civis / Togatus',
+        img: './assets/kleidung-civis.webp',
+        items: 'Toga, Tunica, Calcei',
+        desc: 'Freie römische Bürger trugen bei offiziellen Anlässen die große weiße Toga über der Tunica und geschlossene Schuhe (calcei).'
+      },
+      {
+        id: 'matrona',
+        name: 'Römische Frau',
+        la: 'Matrona',
+        img: './assets/kleidung-matrona.webp',
+        items: 'Stola, Palla, Tunica',
+        desc: 'Verheiratete Frauen trugen über der Tunica das lange Gewand (stola) und draußen den großen Umhang/Schal (palla).'
+      },
+      {
+        id: 'puer',
+        name: 'Römisches Kind',
+        la: 'Puer',
+        img: './assets/kleidung-puer.webp',
+        items: 'Tunica, Bulla, Soleae',
+        desc: 'Freigeborene Jungen trugen eine Tunica und das goldene Schutzamulett (bulla) um den Hals.'
+      },
+      {
+        id: 'servus',
+        name: 'Sklave / Arbeiter',
+        la: 'Servus',
+        img: './assets/kleidung-servus.webp',
+        items: 'Kurze Tunica, Soleae',
+        desc: 'Sklaven trugen eine einfache, kurze Arbeits-Tunica und schlichte Sandalen (soleae) – keine Toga!'
+      },
+      {
+        id: 'gladiator',
+        name: 'Gladiator',
+        la: 'Gladiator',
+        img: './assets/kleidung-gladiator.webp',
+        items: 'Galea, Scutum, Gladius',
+        desc: 'Kämpfer in der Arena trugen Schutzausrüstung wie Helm (galea), Armschutz (manica), Schild (scutum) und Kurzschwert (gladius).'
+      }
+    ];
+
+    const CLOTHING_LABEL_DB = [
+      {
+        id: 'civis',
+        name: 'Römischer Bürger (Civis)',
+        img: './assets/kleidung-civis.webp',
+        parts: [
+          { key: 'toga', x: 30, y: 42, display: 'Toga', accepted: ['toga'] },
+          { key: 'tunica', x: 68, y: 54, display: 'Tunica', accepted: ['tunica', 'tunika'] },
+          { key: 'calcei', x: 52, y: 88, display: 'Calcei', accepted: ['calcei', 'schuhe', 'stiefel'] }
+        ]
+      },
+      {
+        id: 'matrona',
+        name: 'Römische Frau (Matrona)',
+        img: './assets/kleidung-matrona.webp',
+        parts: [
+          { key: 'palla', x: 30, y: 36, display: 'Palla', accepted: ['palla', 'umhang', 'schal'] },
+          { key: 'stola', x: 66, y: 58, display: 'Stola', accepted: ['stola', 'kleid', 'gewand'] },
+          { key: 'tunica', x: 52, y: 84, display: 'Tunica', accepted: ['tunica', 'tunika'] }
+        ]
+      },
+      {
+        id: 'puer',
+        name: 'Römisches Kind (Puer)',
+        img: './assets/kleidung-puer.webp',
+        parts: [
+          { key: 'bulla', x: 52, y: 28, display: 'Bulla', accepted: ['bulla', 'amulett', 'schutzamulett'] },
+          { key: 'tunica', x: 50, y: 54, display: 'Tunica', accepted: ['tunica', 'tunika'] },
+          { key: 'soleae', x: 50, y: 88, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
+        ]
+      },
+      {
+        id: 'servus',
+        name: 'Sklave / Arbeiter (Servus)',
+        img: './assets/kleidung-servus.webp',
+        parts: [
+          { key: 'tunica', x: 52, y: 52, display: 'Tunica', accepted: ['tunica', 'tunika', 'kurze tunica', 'arbeits-tunica'] },
+          { key: 'soleae', x: 50, y: 88, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
+        ]
+      },
+      {
+        id: 'gladiator',
+        name: 'Gladiator',
+        img: './assets/kleidung-gladiator.webp',
+        parts: [
+          { key: 'galea', x: 50, y: 18, display: 'Galea', accepted: ['galea', 'helm'] },
+          { key: 'manica', x: 26, y: 44, display: 'Manica', accepted: ['manica', 'armschutz'] },
+          { key: 'scutum', x: 74, y: 54, display: 'Scutum', accepted: ['scutum', 'schild'] },
+          { key: 'gladius', x: 28, y: 72, display: 'Gladius', accepted: ['gladius', 'schwert', 'kurzschwert'] }
+        ]
+      }
+    ];
+
+    const CLOTHING_TEXT_QUESTIONS = [
+      { id: 'ct_toga', item: 'Toga', correctIds: ['civis'], explanation: 'Die weiße Toga durften nur freie römische Bürger (civis) bei offiziellen Anlässen tragen.' },
+      { id: 'ct_stola', item: 'Stola', correctIds: ['matrona'], explanation: 'Die Stola war das lange Gewand der verheirateten römischen Frau (matrona).' },
+      { id: 'ct_palla', item: 'Palla', correctIds: ['matrona'], explanation: 'Die Palla war der große Umhang/Schal der römischen Frau (matrona).' },
+      { id: 'ct_bulla', item: 'Bulla', correctIds: ['puer'], explanation: 'Die goldene Bulla war das Schutzamulett freigeborener römischer Jungen (puer).' },
+      { id: 'ct_calcei', item: 'Calcei', correctIds: ['civis'], explanation: 'Calcei waren die geschlossenen Schuhe freier römischer Bürger zur Toga.' },
+      { id: 'ct_tunica', item: 'Tunica', correctIds: ['civis', 'matrona', 'puer', 'servus'], explanation: 'Die Tunica war das Grundkleidungsstück fast aller Römer (Bürger, Frauen, Kinder und Sklaven).' },
+      { id: 'ct_soleae', item: 'Soleae', correctIds: ['puer', 'servus'], explanation: 'Soleae (schlichte Sandalen) wurden u. a. von Kindern und Sklaven getragen.' },
+      { id: 'ct_galea', item: 'Galea', correctIds: ['gladiator'], explanation: 'Die Galea (Helm) gehörte zur Schutzausrüstung des Gladiators.' },
+      { id: 'ct_manica', item: 'Manica', correctIds: ['gladiator'], explanation: 'Die Manica war der Armschutz des Gladiators.' },
+      { id: 'ct_scutum', item: 'Scutum', correctIds: ['gladiator'], explanation: 'Das Scutum (Schild) nutzte der Gladiator in der Arena.' },
+      { id: 'ct_gladius', item: 'Gladius', correctIds: ['gladiator'], explanation: 'Der Gladius (Kurzschwert) war die Waffe des Gladiators.' }
+    ];
+
+    /*************************************************************************
+     * 2. LANGZEIT-XP-RÄNGE, THEMES & UPGRADES
+     *************************************************************************/
+    const XP_RANKS = [
+      { id: 'title_tiro', name: 'Tiro (Rekrut)', minXp: 0, icon: '🛡️', desc: 'Start der Laufbahn in der Arena' },
+      { id: 'title_discipulus', name: 'Discipulus', minXp: 3500, icon: '📜', desc: 'ca. 1–2 Wochen fleißiges Training' },
+      { id: 'title_miles', name: 'Miles (Soldat)', minXp: 8500, icon: '⚔️', desc: 'ca. 3–4 Wochen dranbleiben' },
+      { id: 'title_decurio', name: 'Decurio', minXp: 16000, icon: '🦅', desc: 'ca. 1,5–2 Monate Ausdauer' },
+      { id: 'title_centurio', name: 'Centurio', minXp: 28000, icon: '🪖', desc: 'ca. 3 Monate Arena-Erfahrung' },
+      { id: 'title_tribunus', name: 'Tribunus', minXp: 45000, icon: '🏛️', desc: 'ca. 5 Monate Latein-Routine' },
+      { id: 'title_praetor', name: 'Praetor', minXp: 70000, icon: '⚖️', desc: 'ca. 7–8 Monate Meisterklasse' },
+      { id: 'title_senator', name: 'Senator', minXp: 105000, icon: '🏛️', desc: 'ca. 10–12 Monate Senats-Veteran' },
+      { id: 'title_imperator', name: 'Imperator', minXp: 150000, icon: '👑', desc: 'Legendärer Langzeit-Champ' }
+    ];
+
+    const PROFILE_THEMES = [
+      { id: 'theme_schiefer', name: 'Schiefer / Blau (Standard)', desc: 'Dunkler Tempel & Gold', class: '' },
+      { id: 'theme_purpur', name: 'Kaiser-Purpur', desc: 'Dunkles Violett & Gold', class: 'theme-purpur' },
+      { id: 'theme_torchlight', name: 'Torchlight / Graphit', desc: 'Obsidian & Fackellicht', class: 'theme-torchlight' }
+    ];
+
+    const STREAK_MILESTONES = [
+      { id: 'streak_ranzen_7', title: '1× Ranzen-Packen-Gutschein', desc: 'Exklusive Streak-Belohnung: Mama oder Papa packen deinen Schulranzen komplett für dich!', reqStreak: 7, icon: '🎒' },
+      { id: 'streak_roblox_21', title: '5-€-Roblox-Gutschein', desc: 'Großer 21-Tage-Meilenstein: 5 € Guthaben für Robux!', reqStreak: 21, icon: '💎' }
+    ];
+
+    const DEFAULT_DENARE_VOUCHERS = [
+      { id: 'v_duel', title: '1-gegen-1-Duell gegen Mama/Papa', desc: 'Du wählst ein Brett-, Karten- oder Sportspiel aus! (Kein Ranzen-Packen!)', costDenare: 900, icon: '⚔️' },
+      { id: 'v_chauffeur', title: 'Chauffeur-Service zur Schule / zum Training', desc: 'Einmal bequem direkt vor die Tür gefahren oder abgeholt werden. (Ranzen-Packen ausgeschlossen!)', costDenare: 1100, icon: '🚗' },
+      { id: 'v_friends', title: 'Freunde-Besuchs- oder Zock-Pass', desc: 'Ein Freund darf spontan mit nach Hause oder länger mit dir zocken. (Ranzen-Packen ausgeschlossen!)', costDenare: 1300, icon: '🤝' },
+      { id: 'v_weekend', title: 'Wochenend-Aktivitäts-Wahl', desc: 'Du bestimmst allein, was am Wochenende unternommen wird! (Ranzen-Packen ausgeschlossen!)', costDenare: 2400, icon: '🎢' }
+    ];
+
+    const ARCADE_UPGRADES = [
+      { id: 'upg_horses', gameId: 'race', gameLabel: 'Spiel 1 • Wagenrennen', name: 'Zwei weiße Hengste', desc: '+20 % Tempobonus & goldene Spur', price: 650, icon: '🐎' },
+      { id: 'upg_quadriga', gameId: 'race', gameLabel: 'Spiel 1 • Wagenrennen', name: 'Goldene Quadriga (Skin + Boost)', desc: 'Doppelte Denare im Wagenrennen!', price: 1400, icon: '👑' },
+      { id: 'upg_amphora_net', gameId: 'amphora', gameLabel: 'Spiel 2 • Amphoren-Fänger', name: 'Seiden-Fangnetz', desc: '+10 Bonuspunkte & +5 Denare je Runde', price: 700, icon: '🕸️' },
+      { id: 'upg_amphora_skin', gameId: 'amphora', gameLabel: 'Spiel 2 • Amphoren-Fänger', name: 'Kaiserliche Gold-Amphore', desc: 'Edler Gold-Skin & 1,5× Denare im Spiel 2', price: 1350, icon: '🏺' },
+      { id: 'upg_catapult_sight', gameId: 'catapult', gameLabel: 'Spiel 3 • Katapult', name: 'Präzisions-Zielvisier', desc: 'Mehr Treffsicherheit & +5 Denare Bonus', price: 750, icon: '🎯' },
+      { id: 'upg_catapult_fire', gameId: 'catapult', gameLabel: 'Spiel 3 • Katapult', name: 'Feuergeschoss-Skin', desc: 'Spektakulärer Effekt & 1,5× Denare im Spiel 3', price: 1450, icon: '🔥' },
+      { id: 'upg_temple_sandals', gameId: 'temple', gameLabel: 'Spiel 4 • Tempel-Sprung', name: 'Hermes-Flügelsandalen', desc: 'Höherer Sprung & +5 Denare Bonus', price: 800, icon: '🪽' },
+      { id: 'upg_temple_shield', gameId: 'temple', gameLabel: 'Spiel 4 • Tempel-Sprung', name: 'Vergoldeter Aegis-Schild', desc: 'Schützt vor 1 Stolperer & 1,5× Denare im Spiel 4', price: 1500, icon: '🛡️' }
+    ];
+
+    const WEEKLY_GAMES = [
+      { weekNum: 1, id: 'race', icon: '🐎', title: 'Circus Maximus – Wagenrennen', subtitle: 'Woche 1 von 4', desc: 'Weiche Felsen und Fässern auf 3 Spuren aus!' },
+      { weekNum: 2, id: 'amphora', icon: '🏺', title: 'Markt von Ostia – Amphoren-Fänger', subtitle: 'Woche 2 von 4', desc: 'Fange kostbare Amphoren und Goldmünzen auf!' },
+      { weekNum: 3, id: 'catapult', icon: '🏹', title: 'Römisches Katapult – Zielschuss', subtitle: 'Woche 3 von 4', desc: 'Stelle Winkel & Spannkraft ein und triff die Ziele!' },
+      { weekNum: 4, id: 'temple', icon: '🏛️', title: 'Flucht aus Pompeji – Tempel-Sprung', subtitle: 'Woche 4 von 4', desc: 'Springe per Tippen über Säulentrümmer!' }
+    ];
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT
+     *************************************************************************/
+    const STORAGE_KEY = 'ludi_latini_niklas_v1';
+    let isFirstTimeUser = false;
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMondayWeekKey() {
+      const d = new Date();
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      const monday = new Date(d.setDate(diff));
+      return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
+    }
+
+    function getRankForXp(xp) {
+      let current = XP_RANKS[0];
+      let next = XP_RANKS[1] || null;
+      for (let i = 0; i < XP_RANKS.length; i++) {
+        if (xp >= XP_RANKS[i].minXp) { current = XP_RANKS[i]; next = XP_RANKS[i + 1] || null; }
+      }
+      return { current, next };
+    }
+
+    function defaultState(userName = '') {
+      return {
+        userName: userName,
+        familyModeEnabled: false,
+        romanMirrorEnabled: false,
+        cycleStartDate: getTodayStr(),
+        manualGameWeek: null,
+        denare: 100,
+        xp: 0,
+        streak: 0,
+        streakFreeze: 0,
+        lastActiveDate: null,
+        activeTheme: 'theme_schiefer',
+        vocabProgress: {},
+        verbMastery: {},
+        weekKey: getMondayWeekKey(),
+        weeklyStats: { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] },
+        dailyStats: { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 },
+        vouchers: JSON.parse(JSON.stringify(DEFAULT_DENARE_VOUCHERS)),
+        claimedStreakMilestones: [],
+        arcadeUpgrades: [],
+        arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0 }, romanMirrorHistory: [],
+        lastVictoryQuote: null
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { isFirstTimeUser = true; return defaultState(''); }
+        const parsed = JSON.parse(raw);
+        const base = defaultState('Niklas');
+        const merged = {
+          ...base, ...parsed,
+          userName: (parsed.userName && parsed.userName.trim()) ? parsed.userName.trim() : 'Niklas',
+          familyModeEnabled: !!parsed.familyModeEnabled,
+          romanMirrorEnabled: !!parsed.romanMirrorEnabled,
+          activeTheme: ['theme_schiefer', 'theme_purpur', 'theme_torchlight'].includes(parsed.activeTheme) ? parsed.activeTheme : 'theme_schiefer',
+          vocabProgress: parsed.vocabProgress || {},
+          verbMastery: parsed.verbMastery || {},
+          weeklyStats: { ...base.weeklyStats, ...(parsed.weeklyStats || {}) },
+          dailyStats: { ...base.dailyStats, ...(parsed.dailyStats || {}) },
+          vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : base.vouchers,
+          claimedStreakMilestones: parsed.claimedStreakMilestones || [],
+          arcadeUpgrades: parsed.arcadeUpgrades || [],
+          arcadeHighscores: { race: 0, amphora: 0, catapult: 0, temple: 0, ...(parsed.arcadeHighscores || {}) }, romanMirrorHistory: Array.isArray(parsed.romanMirrorHistory) ? parsed.romanMirrorHistory.slice(0, 6) : []
+        };
+        if (merged.weekKey !== getMondayWeekKey()) {
+          merged.weekKey = getMondayWeekKey();
+          merged.weeklyStats = { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] };
+        }
+        if (merged.dailyStats.date !== getTodayStr()) {
+          merged.dailyStats = { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 };
+        }
+        return merged;
+      } catch (e) { return defaultState('Niklas'); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderUI();
+    }
+
+    function getCurrentGameRotationInfo() {
+      if (state.manualGameWeek >= 1 && state.manualGameWeek <= 4) {
+        return { game: WEEKLY_GAMES[state.manualGameWeek - 1], daysLeft: 7, isManual: true };
+      }
+      const start = new Date(state.cycleStartDate || getTodayStr());
+      const today = new Date(getTodayStr());
+      const diffDays = Math.max(0, Math.floor((today - start) / 86400000));
+      const weekIndex = Math.floor(diffDays / 7) % 4;
+      return { game: WEEKLY_GAMES[weekIndex], daysLeft: 7 - (diffDays % 7), isManual: false };
+    }
+
+    function applyTheme() {
+      const t = PROFILE_THEMES.find(x => x.id === state.activeTheme);
+      document.body.className = `flex flex-col pb-24 ${t ? t.class : ''}`;
+    }
+
+    function updateHeaderUI() {
+      const name = state.userName || 'Römer';
+      document.getElementById('header-app-title').textContent = `${name}s Latein-Arena`;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-denare').textContent = state.denare;
+      document.getElementById('stat-xp').textContent = state.xp.toLocaleString('de-DE');
+      const r = getRankForXp(state.xp);
+      document.getElementById('header-title-badge').innerHTML = `<span>${r.current.icon} ${r.current.name}</span> <span class="opacity-60">✎</span>`;
+      const dot = document.getElementById('arcade-badge-dot');
+      if (state.dailyStats.arcadeUnlocked) dot.classList.remove('hidden'); else dot.classList.add('hidden');
+      applyTheme();
+    }
+
+    /*************************************************************************
+     * 4. HELFER & TRAININGSLOGIK
+     *************************************************************************/
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function normalizeLatin(str) {
+      return (str || '').toLowerCase().trim()
+        .replace(/ā/g, 'a').replace(/ē/g, 'e').replace(/ī/g, 'i').replace(/ō/g, 'o').replace(/ū/g, 'u').replace(/ȳ/g, 'y')
+        .replace(/[!?.,;:()]/g, '').replace(/\s+/g, ' ');
+    }
+
+    function levenshtein(a, b) {
+      const m = [];
+      for (let i = 0; i <= b.length; i++) m[i] = [i];
+      for (let j = 0; j <= a.length; j++) m[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          m[i][j] = b[i - 1] === a[j - 1] ? m[i - 1][j - 1] : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+        }
+      }
+      return m[b.length][a.length];
+    }
+
+    function getRecent7DayCount(vocabId) {
+      const e = state.vocabProgress[vocabId];
+      if (!e) return 0;
+      const limit = Date.now() - 7 * 86400000;
+      if (Array.isArray(e.correct7d)) {
+        e.correct7d = e.correct7d.filter(ts => ts >= limit);
+        return e.correct7d.length;
+      }
+      return e.totalCorrect || 0;
+    }
+
+    function recordVocabResult(vocabId, isCorrect) {
+      if (!state.vocabProgress[vocabId]) state.vocabProgress[vocabId] = { correct7d: [], wrongCount: 0, totalCorrect: 0 };
+      const e = state.vocabProgress[vocabId];
+      if (!Array.isArray(e.correct7d)) e.correct7d = [];
+      if (isCorrect) {
+        e.correct7d.push(Date.now());
+        e.totalCorrect = (e.totalCorrect || 0) + 1;
+        if (e.wrongCount > 0) e.wrongCount -= 1;
+        const v = VOCABULARY_DB.find(x => x.id === vocabId);
+        if (v && v.lesson === 3) state.weeklyStats.l3Correct += 1;
+      } else {
+        e.wrongCount = (e.wrongCount || 0) + 1;
+      }
+      saveState();
+    }
+
+    function getLesson3MasteryStats() {
+      const l3 = VOCABULARY_DB.filter(v => v.lesson === 3);
+      return { mastered: l3.filter(v => getRecent7DayCount(v.id) >= 3).length, total: l3.length };
+    }
+    function isAllStarsModeActive() {
+      const s = getLesson3MasteryStats();
+      return s.mastered >= s.total;
+    }
+
+    let currentSession = null;
+    let timerInterval = null;
+
+    function startNewSession() {
+      const allStars = isAllStarsModeActive();
+      const vocabPool = allStars
+        ? shuffle(VOCABULARY_DB).slice(0, 12)
+        : shuffle([...shuffle(VOCABULARY_DB.filter(v => v.lesson === 3)).slice(0, 10), ...shuffle(VOCABULARY_DB.filter(v => v.lesson < 3)).slice(0, 2)]);
+
+      const vocabs = vocabPool.map((v, idx) => {
+        const subType = idx % 3 === 0 ? 'mc_la' : idx % 3 === 1 ? 'mc_de' : 'input';
+        if (subType === 'mc_la') {
+          const dist = shuffle(VOCABULARY_DB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.de);
+          return { category: 'vocab', subType: 'mc', vocabId: v.id, lesson: v.lesson, promptTitle: 'Übersetze ins Deutsche', promptMain: v.displayLa, options: shuffle([v.de, ...dist]), correctAnswer: v.de, explanation: `${v.displayLa} = ${v.de}` };
+        }
+        if (subType === 'mc_de') {
+          const dist = shuffle(VOCABULARY_DB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.la);
+          return { category: 'vocab', subType: 'mc', vocabId: v.id, lesson: v.lesson, promptTitle: 'Wie heißt das auf Latein?', promptMain: v.de, options: shuffle([v.la, ...dist]), correctAnswer: v.la, explanation: `${v.de} = ${v.displayLa}` };
+        }
+        return { category: 'vocab', subType: 'input', vocabId: v.id, lesson: v.lesson, promptTitle: 'Schreibe die deutsche Übersetzung', promptMain: v.displayLa, acceptedAnswers: [v.de, ...(v.altDe || [])], explanation: `${v.displayLa} = ${v.de}` };
+      });
+
+      const grammars = [];
+      for (let i = 0; i < 6; i++) {
+        const grp = shuffle(['a', 'e', 'i', 'kons', 'gem', 'sonder'])[0];
+        const list = GRAMMAR_VERBS.filter(v => v.group === grp);
+        const verb = list[Math.floor(Math.random() * list.length)];
+        const pIdx = Math.floor(Math.random() * 6);
+        const wrong = shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== pIdx)).slice(0, 3);
+        grammars.push({
+          category: 'grammar', grammarSubType: 'two_step', step: 1, verb, pIdx,
+          badge: 'Konjugation (2 Stufen)', step1Done: false, step1Correct: false,
+          options: shuffle([verb.deForms[pIdx], ...wrong.map(x => verb.deForms[x])]),
+          correct: verb.deForms[pIdx],
+          explanation: `${verb.inf} (${verb.meaning}): „${verb.forms[pIdx]}“ = ${verb.deForms[pIdx]} (${PERSON_LABELS[pIdx]}).`
+        });
+      }
+
+      shuffle(PRONOUN_TASKS).slice(0, 1).forEach(p => {
+        grammars.push({ category: 'grammar', grammarSubType: p.inputMode ? 'input' : 'mc', badge: p.badge, question: p.question, options: p.options ? shuffle(p.options) : [], correct: p.correct, explanation: p.explanation });
+      });
+      grammars.push(buildDynamicPronounSentenceTask());
+
+      const histories = shuffle(HISTORY_QUESTIONS).slice(0, 1).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
+
+      // Domus-Grundriss-Aufgabe (50% Multiple Choice / 50% Freitext DE oder LA)
+      const domusTarget = shuffle(DOMUS_HOTSPOTS)[0];
+      const domusIsInput = Math.random() < 0.5;
+      const domusWrong = shuffle(DOMUS_HOTSPOTS.filter(h => h.id !== domusTarget.id)).slice(0, 3);
+      const domusAccepted = [
+        ...domusTarget.la.split('/').map(s => s.trim()),
+        ...domusTarget.de.split(/[/&]/).map(s => s.trim())
+      ].filter(Boolean);
+      const domusTask = {
+        category: 'domus_pin',
+        subType: domusIsInput ? 'input' : 'mc',
+        target: domusTarget,
+        options: shuffle([`${domusTarget.la} (${domusTarget.de})`, ...domusWrong.map(w => `${w.la} (${w.de})`)]),
+        correct: `${domusTarget.la} (${domusTarget.de})`,
+        acceptedAnswers: domusAccepted,
+        explanation: `Der markierte Raum ist: <b>${domusTarget.la}</b> (${domusTarget.de}). ${domusTarget.desc}`
+      };
+
+      // Kleidung Bild-Beschriftung (großes Bild mit Freitextfeldern)
+      const clothingType = shuffle(CLOTHING_LABEL_DB)[0];
+      const clothingLabelTask = {
+        category: 'clothing_label',
+        person: clothingType,
+        explanation: `${clothingType.name}: ${clothingType.parts.map(p => `<b>${p.display}</b>`).join(', ')}.`
+      };
+
+      // Kleidung Textfrage (Mehrfachauswahl: welche Person(en) trugen ...?)
+      const ctQ = shuffle(CLOTHING_TEXT_QUESTIONS)[0];
+      const clothingMultiTask = {
+        category: 'clothing_multi',
+        item: ctQ.item,
+        correctIds: ctQ.correctIds,
+        selectedIds: [],
+        explanation: ctQ.explanation
+      };
+
+      currentSession = {
+        tasks: shuffle([...vocabs, ...grammars, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
+        currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false,
+        isBonusRound: state.dailyStats.sessionsCompleted >= 1
+      };
+      document.getElementById('bottom-nav').classList.add('hidden');
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!currentSession) return;
+        if (currentSession.secondsRemaining > 0) currentSession.secondsRemaining--;
+        const el = document.getElementById('session-timer');
+        if (el) el.textContent = `${String(Math.floor(currentSession.secondsRemaining / 60)).padStart(2, '0')}:${String(currentSession.secondsRemaining % 60).padStart(2, '0')}`;
+      }, 1000);
+      renderSessionTask();
+    }
+
+    function renderSessionTask() {
+      const container = document.getElementById('app-content');
+      if (currentSession.currentIndex >= currentSession.tasks.length) { finishSession(); return; }
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const pct = Math.round((currentSession.currentIndex / currentSession.tasks.length) * 100);
+      const timerTxt = `${String(Math.floor(currentSession.secondsRemaining / 60)).padStart(2, '0')}:${String(currentSession.secondsRemaining % 60).padStart(2, '0')}`;
+
+      let bodyHtml = '';
+      if (t.category === 'vocab') {
+        bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><h2 class="text-2xl font-bold mb-5 text-white">${t.promptMain}</h2>`;
+        if (t.subType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Antwort eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        }
+      } else if (t.category === 'grammar' && t.grammarSubType === 'two_step') {
+        const masteryCount = state.verbMastery[t.verb.inf] || 0;
+        const showHelp = masteryCount < 2;
+        const grpObj = CONJUGATION_GROUPS.find(g => g.id === t.verb.group);
+        if (t.step === 1) {
+          bodyHtml = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <p class="text-xs font-bold uppercase text-purple-300">Schritt 1 von 2 • Typus bestimmen</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-300">Gemeistert: ${Math.min(masteryCount, 2)}/2</span>
+            </div>
+            <h2 class="text-xl font-bold mb-1 text-white">Zu welcher Konjugation gehört <span class="text-amber-300">${showHelp ? t.verb.highlightedInf : t.verb.inf}</span>?</h2>
+            <p class="text-xs text-slate-400 mb-3">Bedeutung: „${t.verb.meaning}“</p>
+            ${showHelp ? `<div class="p-3 rounded-2xl bg-blue-500/15 border border-blue-400/40 text-xs text-blue-100 mb-4">💡 <b>Tipp (Hilfe aktiv bis 2× richtig):</b> ${grpObj.clue}</div>` : `<div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-[11px] text-emerald-300 mb-4">✓ Schon 2× richtig erkannt – diesmal ohne Hilfe!</div>`}
+            <div class="grid grid-cols-1 gap-2">
+              ${CONJUGATION_GROUPS.map(g => `<button onclick="answerConjStep1('${g.id}')" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/70 hover:border-amber-400 font-semibold text-sm flex items-center justify-between"><span>${g.label}</span><span class="w-3 h-3 rounded-full border ${g.badge}"></span></button>`).join('')}
+            </div>`;
+        } else {
+          bodyHtml = `
+            <p class="text-xs font-bold uppercase text-emerald-400 mb-1">Schritt 2 von 2 • Form übersetzen</p>
+            <h2 class="text-lg font-bold mb-1 text-white">Was bedeutet „${t.verb.forms[t.pIdx]}“ (${t.verb.inf})?</h2>
+            <p class="text-xs text-slate-400 mb-4">Gruppe: <span class="font-bold text-amber-300">${grpObj.label}</span></p>
+            <div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        }
+      } else if (t.category === 'grammar') {
+        bodyHtml = `<p class="text-xs font-bold uppercase text-purple-400 mb-1">${t.badge}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2>`;
+        if (t.grammarSubType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-purple-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Pronomen eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        }
+      } else if (t.category === 'domus_pin') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-amber-400 mb-1">Stadtvilla (Domus) • Raum erkennen</p>
+          <h2 class="text-lg font-bold mb-3 text-white">Wie heißt der markierte Raum auf dem Grundriss?</h2>
+          <div class="atlas-stage mb-4">
+            <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
+            <div class="hotspot-pin quiz-target" style="left:${t.target.x}%; top:${t.target.y}%;">?</div>
+          </div>`;
+        if (t.subType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Deutsch oder Latein eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        }
+      } else if (t.category === 'clothing_label') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-sky-300 mb-1">Kleidung • Bild beschriften</p>
+          <h2 class="text-lg font-bold mb-1 text-white">${t.person.name}</h2>
+          <p class="text-xs text-slate-400 mb-3">Trage die passenden Kleidungsstücke (Latein oder Deutsch) direkt in die Felder ein:</p>
+          <div class="clothing-stage mb-4">
+            <img src="${t.person.img}" alt="${t.person.name}" class="w-full h-auto block" />
+            ${t.person.parts.map((p, idx) => `
+              <div class="clothing-label-wrap" style="left:${p.x}%; top:${p.y}%;">
+                <input id="cl-inp-${idx}" type="text" placeholder="${idx + 1}. ?" class="clothing-label-input" autocomplete="off" />
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="submitClothingLabel()" class="btn-roman-cta">✓ Prüfen</button>`;
+      } else if (t.category === 'clothing_multi') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-purple-300 mb-1">Kleidung • Wer trug was?</p>
+          <h2 class="text-lg font-bold mb-1 text-white">Wer trug: <span class="text-[#e6c36a]">${t.item}</span>?</h2>
+          <p class="text-xs text-slate-400 mb-4">Wähle alle passenden Personen aus (auch Mehrfachauswahl möglich):</p>
+          <div class="grid grid-cols-2 gap-2.5 mb-4">
+            ${ROMAN_CLOTHING_DB.map(c => {
+              const sel = t.selectedIds.includes(c.id);
+              return `<button type="button" onclick="toggleClothingMulti('${c.id}')" class="p-3 rounded-2xl border-2 text-left transition flex items-center gap-2 ${sel ? 'border-[#e6c36a] bg-amber-500/20 text-white' : 'border-slate-700 bg-slate-800/60 text-slate-300'}">
+                <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs shrink-0 ${sel ? 'bg-[#e6c36a] border-[#e6c36a] text-slate-950 font-bold' : 'border-slate-500'}">${sel ? '✓' : ''}</span>
+                <span class="text-xs font-bold leading-tight">${c.name}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <button onclick="submitClothingMulti()" class="btn-roman-cta">✓ Prüfen</button>`;
+      } else {
+        bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="animate-pop pb-8">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <button onclick="exitSessionNow()" class="w-9 h-9 rounded-xl card-surface flex items-center justify-center text-sm font-bold">✕</button>
+            <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-300" style="width:${pct}%"></div>
+            </div>
+            <div class="text-xs font-bold px-2.5 py-1 rounded-lg card-surface">⏱️ <span id="session-timer">${timerTxt}</span></div>
+          </div>
+          <div class="text-right text-[11px] font-bold text-slate-400 mb-3">Aufgabe ${currentSession.currentIndex + 1} / ${currentSession.tasks.length}</div>
+          <div class="card-roman-frame p-5">${bodyHtml}</div>
+          <div id="feedback-area" class="mt-4 hidden"></div>
+        </div>`;
+      const inp = document.getElementById('task-inp');
+      if (inp) setTimeout(() => inp.focus(), 100);
+    }
+
+    function answerConjStep1(chosenGroup) {
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const ok = chosenGroup === t.verb.group;
+      const fb = document.getElementById('feedback-area');
+      const grpObj = CONJUGATION_GROUPS.find(g => g.id === t.verb.group);
+      if (ok) {
+        state.verbMastery[t.verb.inf] = (state.verbMastery[t.verb.inf] || 0) + 1;
+        state.xp += 10; saveState();
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<div class="rounded-2xl p-4 border-2 animate-pop bg-emerald-500/15 border-emerald-500 text-emerald-100"><div class="flex items-center gap-3 mb-2"><img src="./assets/marcus-enc.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-base">🎉 Richtig erkannt! (${grpObj.label})</div></div><p class="text-xs opacity-90 mb-3">${state.verbMastery[t.verb.inf] >= 2 ? 'Super! Ab sofort kennst du dieses Verb ohne Hilfe.' : `Stark! Noch ${2 - state.verbMastery[t.verb.inf]}× richtig, dann entfällt die Hilfe.`}</p><button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-emerald-600 text-sm">Weiter zu Schritt 2 →</button></div>`;
+      } else {
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<div class="rounded-2xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100"><div class="flex items-center gap-3 mb-2"><img src="./assets/marcus-tip.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div></div><p class="text-xs opacity-90 mb-3">${grpObj.clue}</p><button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-rose-600 text-sm">Weiter zu Schritt 2 →</button></div>`;
+      }
+    }
+
+    function goToConjStep2() { currentSession.tasks[currentSession.currentIndex].step = 2; renderSessionTask(); }
+
+    function answerTask(optIdx) {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const ok = t.options[optIdx] === (t.correctAnswer || t.correct);
+      if (t.vocabId) recordVocabResult(t.vocabId, ok);
+      if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      showFeedback(ok, ok ? 'Optime! Richtig!' : 'Nicht ganz richtig', t.explanation);
+    }
+
+    function submitTaskInput() {
+      if (currentSession.answered) return;
+      const inp = document.getElementById('task-inp');
+      if (!inp || !inp.value.trim()) return;
+      const val = normalizeLatin(inp.value);
+      const t = currentSession.tasks[currentSession.currentIndex];
+      let ok = false;
+      for (const a of (t.acceptedAnswers || [t.correct])) {
+        const na = normalizeLatin(a);
+        if (val === na || (na.length >= 4 && levenshtein(val, na) === 1)) { ok = true; break; }
+      }
+      if (t.vocabId) recordVocabResult(t.vocabId, ok);
+      if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      showFeedback(ok, ok ? 'Stark! Richtig!' : 'Leider daneben', t.explanation);
+    }
+
+    function submitClothingLabel() {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      let correctParts = 0;
+      t.person.parts.forEach((p, idx) => {
+        const inp = document.getElementById(`cl-inp-${idx}`);
+        const val = normalizeLatin(inp ? inp.value : '');
+        const isOk = val && p.accepted.some(a => {
+          const na = normalizeLatin(a);
+          return val === na || (na.length >= 4 && levenshtein(val, na) === 1);
+        });
+        if (inp) {
+          inp.classList.add(isOk ? 'ok' : 'err');
+          inp.disabled = true;
+        }
+        if (isOk) correctParts++;
+      });
+      const allOk = correctParts === t.person.parts.length;
+      showFeedback(
+        allOk,
+        allOk ? 'Perfekt beschriftet!' : `${correctParts} von ${t.person.parts.length} richtig`,
+        t.explanation
+      );
+    }
+
+    function toggleClothingMulti(id) {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      if (t.selectedIds.includes(id)) {
+        t.selectedIds = t.selectedIds.filter(x => x !== id);
+      } else {
+        t.selectedIds.push(id);
+      }
+      renderSessionTask();
+    }
+
+    function submitClothingMulti() {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      if (!t.selectedIds.length) return;
+      const sel = [...t.selectedIds].sort().join(',');
+      const cor = [...t.correctIds].sort().join(',');
+      const ok = sel === cor;
+      showFeedback(ok, ok ? 'Optime! Alle richtig!' : 'Nicht ganz richtig', t.explanation);
+    }
+
+    function showFeedback(ok, title, msg) {
+      currentSession.answered = true;
+      if (ok) {
+        currentSession.correctCount++;
+        state.dailyStats.dailyCorrect = (state.dailyStats.dailyCorrect || 0) + 1;
+        state.xp += 15;
+        state.denare += currentSession.isBonusRound ? 1 : 3;
+      }
+      saveState();
+      const fb = document.getElementById('feedback-area');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<div class="rounded-2xl p-5 border-2 animate-pop ${ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-100' : 'bg-rose-500/15 border-rose-500 text-rose-100'}"><div class="flex items-center gap-3 mb-2"><img src="${ok ? './assets/marcus-enc.webp' : './assets/marcus-tip.webp'}" alt="Marcus" class="w-14 h-14 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-lg">${ok ? '🎉' : '💡'} ${title}</div></div><p class="text-sm opacity-90 mb-4">${msg}</p><button onclick="nextTask()" class="btn-3d w-full py-3 rounded-xl font-bold text-white ${ok ? 'bg-emerald-600' : 'bg-rose-600'}">Weiter →</button></div>`;
+    }
+
+    function nextTask() { currentSession.currentIndex++; currentSession.answered = false; renderSessionTask(); }
+
+    let victoryTypingTimer = null;
+    function typeVictoryQuote(text) {
+      if (victoryTypingTimer) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; }
+      const el = document.getElementById('victory-quote-text');
+      if (!el) return;
+      el.innerHTML = '<span class="typing-cursor"></span>';
+      let i = 0;
+      victoryTypingTimer = setInterval(() => {
+        if (!document.getElementById('victory-quote-text')) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; return; }
+        i++;
+        el.innerHTML = i < text.length ? `${text.slice(0, i)}<span class="typing-cursor"></span>` : text;
+        if (i >= text.length) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; }
+      }, 36);
+    }
+
+    function exitSessionNow() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (victoryTypingTimer) { clearInterval(victoryTypingTimer); victoryTypingTimer = null; }
+      currentSession = null;
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      switchTab('home');
+    }
+
+    const VIDEO_CLIPS = { marcus_victoria: { src: './assets/video-marcus-victoria.mp4', poster: './assets/marcus-cheer.webp' } };
+    const VICTORY_QUOTES_SPECIAL = ['Perfectum! Starke Leistung, {name}!', 'Optime! Das hat gesessen, {name}!'];
+    const VICTORY_QUOTES_STANDARD = ['Bene! Kurze Lektion, sauber erledigt.', 'Gratulor! Richtig gut durchgezogen heute.', 'Validus! Das sitzt schon richtig gut.'];
+
+    function pickVictoryQuote(acc) {
+      const name = state.userName || 'Niklas';
+      const last = state.lastVictoryQuote || '';
+      const pool = ((acc >= 95 && Math.random() < 0.85) ? VICTORY_QUOTES_SPECIAL : VICTORY_QUOTES_STANDARD).map(q => q.replace('{name}', name));
+      const cands = pool.filter(q => q !== last);
+      const chosen = (cands.length ? cands : pool)[Math.floor(Math.random() * (cands.length ? cands.length : pool.length))];
+      state.lastVictoryQuote = chosen;
+      return chosen;
+    }
+
+    function renderVictoryMediaHtml() {
+      const clip = VIDEO_CLIPS.marcus_victoria;
+      return `<div class="victory-stage"><video id="victory-marcus-video" src="${clip.src}" poster="${clip.poster}" autoplay muted playsinline preload="metadata" class="w-full h-full object-cover block" onerror="this.outerHTML='<img src=\'${clip.poster}\' alt=\'Marcus jubelt\' class=\'w-full h-full object-contain p-2\' />'"></video><div class="victory-speech-bubble"><p id="victory-quote-text" class="text-[11px] sm:text-xs font-bold text-slate-900 leading-snug"></p></div></div>`;
+    }
+
+    function finishSession() {
+      if (timerInterval) clearInterval(timerInterval);
+      const today = getTodayStr();
+      const acc = Math.round((currentSession.correctCount / currentSession.tasks.length) * 100);
+      const isFirstSessionToday = state.dailyStats.sessionsCompleted === 0;
+      state.dailyStats.sessionsCompleted++;
+      if (acc > (state.dailyStats.bestAccuracyToday || 0)) state.dailyStats.bestAccuracyToday = acc;
+      let bonus = isFirstSessionToday ? 25 : 8;
+      if (state.lastActiveDate !== today) { state.streak++; state.lastActiveDate = today; }
+      if (!state.weeklyStats.daysTrained.includes(today)) state.weeklyStats.daysTrained.push(today);
+      if (!state.dailyStats.dailyClaimed && acc >= 80) { state.dailyStats.dailyClaimed = true; bonus += 25; }
+      if (acc >= 80) state.dailyStats.arcadeUnlocked = true;
+      state.denare += bonus; state.xp += isFirstSessionToday ? 60 : 25;
+      const victoryQuote = pickVictoryQuote(acc);
+      saveState(); launchConfetti();
+      document.getElementById('app-content').innerHTML = `
+        <div class="card-roman-frame p-6 text-center animate-pop mt-4">
+          ${renderVictoryMediaHtml()}
+          <h2 class="font-roman text-2xl font-bold text-[#e6c36a]">Victoria, ${state.userName}!</h2>
+          <p class="text-sm text-slate-300 mt-1 mb-3">Trefferquote: <b>${acc}%</b> • +${bonus} Denare • Streak: ${state.streak} 🔥</p>
+          <div class="p-3 rounded-2xl text-xs font-bold mb-5 ${state.dailyStats.arcadeUnlocked ? 'bg-emerald-500/15 border border-emerald-400/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-400/40 text-amber-200'}">
+            ${state.dailyStats.arcadeUnlocked ? '🎉 Spiel der Woche ist für heute FREIGESCHALTET!' : `Noch nicht ganz: Für das Spiel der Woche brauchst du mindestens <b>80 %</b> (heute bestes Ergebnis: ${state.dailyStats.bestAccuracyToday}%).`}
+          </div>
+          <button onclick="exitSessionNow()" class="btn-roman-cta">🏛️ Zurück zur Arena</button>
+        </div>`;
+      typeVictoryQuote(victoryQuote);
+      currentSession = null;
+    }
+
+    /*************************************************************************
+     * 5. HAUPTANSICHTEN & HISTORIE-ATLAS
+     *************************************************************************/
+    let activeTab = 'home';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('text-[#e6c36a]', 'bg-amber-500/15', 'border', 'border-[#e6c36a]/40', 'font-bold');
+        b.classList.add('opacity-75', 'font-medium');
+      });
+      const act = document.getElementById(`nav-${tab}`);
+      if (act) {
+        act.classList.add('text-[#e6c36a]', 'bg-amber-500/15', 'border', 'border-[#e6c36a]/40', 'font-bold');
+        act.classList.remove('opacity-75', 'font-medium');
+      }
+      if (tab === 'home') renderHome();
+      if (tab === 'atlas') renderAtlas();
+      if (tab === 'arcade') renderArcade();
+      if (tab === 'missions') renderMissions();
+      if (tab === 'shop') renderShop();
+      if (tab === 'parents') renderParents();
+    }
+
+    function renderHome() {
+      const l3 = getLesson3MasteryStats();
+      const pct = Math.round((l3.mastered / Math.max(1, l3.total)) * 100);
+      const allStars = isAllStarsModeActive();
+      const rot = getCurrentGameRotationInfo();
+      const userName = state.userName || 'Niklas';
+      const circumference = 2 * Math.PI * 44;
+      const offset = circumference - (pct / 100) * circumference;
+
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="mentor-section-full">
+            <div class="mentor-niche-wrap theme-tinted-asset">
+              <div class="w-28 h-32 sm:w-32 sm:h-36 shrink-0 flex items-end justify-center overflow-visible">
+                <img src="./assets/marcus-wave.webp" alt="Mentor Marcus" class="w-full h-full object-contain object-bottom block drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]" onerror="this.outerHTML='<span class=text-6xl>🛡️</span>'" />
+              </div>
+              <div class="marcus-speech-bubble">
+                <p class="text-[11.5px] sm:text-xs leading-snug font-semibold text-slate-900">
+                  ${state.dailyStats.arcadeUnlocked ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?` : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-roman-frame p-4 pt-7 mt-5">
+            <div class="roman-banner text-xs uppercase absolute -top-4 left-1/2 -translate-x-1/2">Heutiges Training</div>
+            <div class="flex flex-col items-center my-2">
+              <div class="progress-wreath-wrapper">
+                <svg class="w-[106px] h-[106px] -rotate-90 absolute" viewBox="0 0 110 110">
+                  <circle class="progress-ring-track" stroke-width="6" fill="transparent" r="44" cx="55" cy="55"></circle>
+                  <circle class="progress-ring-fill" stroke-width="6" fill="transparent" r="44" cx="55" cy="55" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
+                </svg>
+                <div class="relative z-10 flex flex-col items-center justify-center text-center">
+                  <div class="font-roman font-bold text-2xl text-[#e6c36a] leading-none drop-shadow">${l3.mastered}/${l3.total}</div>
+                  <div class="text-[9px] font-bold uppercase tracking-wider text-slate-300 mt-1">${allStars ? 'All-Stars!' : 'Lektion 3'}</div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 my-3.5 text-center">
+              <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
+                <img src="./assets/icon-vokabeln.webp" alt="Vokabeln" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-vokabeln.png';" />
+                <div class="text-xs font-bold text-sky-300 leading-tight">12 VOK.</div>
+                <div class="text-[10px] text-slate-300 leading-tight">${allStars ? 'All-Stars' : 'Fokus L3'}</div>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
+                <img src="./assets/icon-grammatik.webp" alt="Grammatik" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-grammatik.png';" />
+                <div class="text-xs font-bold text-purple-300 leading-tight">8 GRAM.</div>
+                <div class="text-[10px] text-slate-300 leading-tight">Konj. &amp; Pron.</div>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-950/45 border border-[#e6c36a]/30 flex flex-col items-center gap-1">
+                <img src="./assets/icon-historie.webp" alt="Historie" class="cat-icon-medallion" onerror="this.onerror=null;this.src='./assets/icon-historie.png';" />
+                <div class="text-xs font-bold text-amber-300 leading-tight">2 HIST.</div>
+                <div class="text-[10px] text-slate-300 leading-tight">Faktencheck</div>
+              </div>
+            </div>
+            <button onclick="startNewSession()" class="btn-roman-cta text-sm sm:text-base uppercase">
+              <img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" />
+              <span>${state.dailyStats.sessionsCompleted >= 1 ? 'Bonus-Training starten' : 'Arena starten'}</span>
+            </button>
+          </div>
+
+          <div onclick="switchTab('arcade')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Spiel der Woche • Woche ${rot.game.weekNum}</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="./assets/game-woche-${rot.game.weekNum}.webp" alt="${rot.game.title}" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>${rot.game.icon}</span>'" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">${rot.game.title}</div>
+                  <div class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-r from-[#f3d586] to-[#c8942d] text-[#1c1406]' : 'bg-slate-800/80 border border-slate-600 text-slate-300'}">
+                    ${state.dailyStats.arcadeUnlocked ? 'OFFEN!' : `Gesperrt • ab 80 % (${state.dailyStats.bestAccuracyToday || 0}%)`}
+                  </div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 inline-flex items-center gap-1.5 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
+                ${state.dailyStats.arcadeUnlocked ? '▶ Jetzt spielen' : '🔒'}
+              </span>
+            </div>
+          </div>
+
+          <!-- NEUER HISTORIE-ATLAS EINSTIEG -->
+          <div onclick="switchTab('atlas')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Historie-Atlas • Neu</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="./assets/icon-historie.webp" alt="Historie-Atlas" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>🏛️</span>'" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">Stadtvilla &amp; Römische Kleidung</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss &amp; Bildkarten zum Entdecken</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
+            </div>
+          </div>
+
+          <!-- RÖMER-SPIEGEL (FOTO-UMKLEIDE GEGEN DENARE) -->
+          ${state.romanMirrorEnabled ? `
+          <div onclick="openRomanMirrorModal()" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Römer-Spiegel • 400 🪙</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-12 h-12 rounded-full bg-amber-500/20 border border-[#e6c36a]/60 flex items-center justify-center text-2xl shrink-0">🪞</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">Zieh dir römische Kleidung an</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Ganzkörperfoto hochladen • 5 Rollen • 400 Denare</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Öffnen →</span>
+            </div>
+          </div>
+          ` : ''}
+        </div>`;
+    }
+
+    let atlasTab = 'domus'; // 'domus' | 'kleidung'
+    let domusSelectedId = 'atrium';
+
+    function renderAtlas() {
+      const domusContent = atlasTab === 'domus' ? renderDomusSection() : renderClothingSection();
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl card-surface text-xs font-bold">← Arena</button>
+            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Historie-Atlas</h2>
+            <span class="w-14"></span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="atlasTab='domus'; renderAtlas();" class="py-2.5 rounded-xl font-bold text-xs border ${atlasTab === 'domus' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">🏛️ Stadtvilla (Domus)</button>
+            <button onclick="atlasTab='kleidung'; renderAtlas();" class="py-2.5 rounded-xl font-bold text-xs border ${atlasTab === 'kleidung' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">👘 Kleidung</button>
+          </div>
+
+          ${domusContent}
+        </div>`;
+    }
+
+    function renderDomusSection() {
+      const sel = DOMUS_HOTSPOTS.find(h => h.id === domusSelectedId) || DOMUS_HOTSPOTS[0];
+      const pinsHtml = DOMUS_HOTSPOTS.map(h => {
+        const isActive = h.id === domusSelectedId;
+        return `<button type="button" onclick="domusSelectedId='${h.id}'; renderAtlas();" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
+      }).join('');
+
+      return `
+        <div class="card-roman-frame p-4 space-y-3">
+          <div class="atlas-stage">
+            <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
+            ${pinsHtml}
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${DOMUS_HOTSPOTS.map(h => `<button onclick="domusSelectedId='${h.id}'; renderAtlas();" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === domusSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.la}</button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderClothingSection() {
+      return `
+        <div class="card-roman-frame p-4 space-y-2.5">
+          ${ROMAN_CLOTHING_DB.map(c => `
+            <div class="flex gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-slate-700 items-center">
+              <img src="${c.img}" alt="${c.name}" class="w-20 h-20 rounded-xl object-cover border border-[#e6c36a]/50 bg-[#f3ead8] shrink-0" />
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-[#e6c36a]">${c.name} <span class="text-xs text-slate-400 font-normal">(${c.la})</span></div>
+                <div class="text-[11px] font-bold text-sky-300 mb-0.5">${c.items}</div>
+                <p class="text-[11px] text-slate-300 leading-snug">${c.desc}</p>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderArcade() {
+      const rot = getCurrentGameRotationInfo();
+      const g = rot.game;
+      const ownedForGame = ARCADE_UPGRADES.filter(u => u.gameId === g.id && state.arcadeUpgrades.includes(u.id));
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-5 animate-pop pt-2">
+          <div class="card-roman-frame p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <img src="./assets/game-woche-${g.weekNum}.webp" alt="${g.title}" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>${g.icon}</span>'" />
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-[#e6c36a] text-[10px] font-bold">${g.subtitle} • Wechsel in ${rot.daysLeft}d</span>
+                <h2 class="font-roman text-lg font-bold text-white mt-1 leading-tight">${g.title}</h2>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 mb-4">${g.desc}</p>
+            ${ownedForGame.length ? `<div class="mb-3 flex flex-wrap gap-1.5">${ownedForGame.map(u => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">${u.icon} ${u.name}</span>`).join('')}</div>` : ''}
+            ${state.dailyStats.arcadeUnlocked ? `
+              <button onclick="openMiniGameModal('${g.id}')" class="btn-roman-cta"><span>▶ Jetzt spielen (+Denare)</span></button>
+              <p class="text-[11px] text-slate-400 mt-2 text-center">Runden heute: ${state.dailyStats.arcadeRoundsToday || 0} (ab 4. Runde/Tag reduzierte Denare-Ausbeute)</p>
+            ` : `
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700 text-xs text-slate-300 mb-3">Schließe heute ein Training mit mind. <b>80 % Trefferquote</b> ab, um das Spiel freizuschalten (bisher heute: ${state.dailyStats.bestAccuracyToday || 0}%).</div>
+              <button onclick="startNewSession()" class="btn-roman-cta"><img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" /><span>Arena starten</span></button>
+            `}
+          </div>
+          <div class="card-surface rounded-2xl p-4">
+            <h3 class="font-roman text-sm font-bold text-[#e6c36a] mb-2">Alle 4 Wochenspiele</h3>
+            <div class="space-y-2">
+              ${WEEKLY_GAMES.map(w => `
+                <div class="p-2.5 rounded-xl bg-slate-900/60 border ${w.id === g.id ? 'border-[#e6c36a]' : 'border-slate-700'} flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="./assets/game-woche-${w.weekNum}.webp" alt="${w.title}" class="w-9 h-9 rounded-full object-contain shrink-0" onerror="this.outerHTML='<span>${w.icon}</span>'" />
+                    <div class="text-xs font-semibold truncate">W${w.weekNum}: ${w.title}</div>
+                  </div>
+                  <span class="text-[10px] font-bold shrink-0 ${w.id === g.id ? 'text-[#e6c36a]' : 'text-slate-400'}">${w.id === g.id ? 'Aktiv' : `HS: ${state.arcadeHighscores[w.id] || 0}`}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    let miniGameLoop = null;
+    let miniGameState = null;
+
+    function stopMiniGameLoop() {
+      if (miniGameLoop) { cancelAnimationFrame(miniGameLoop); miniGameLoop = null; }
+      if (miniGameState && miniGameState.timerId) clearInterval(miniGameState.timerId);
+      miniGameState = null;
+    }
+
+    function closeMiniGameModal() { stopMiniGameLoop(); closeModal(); renderArcade(); }
+
+    function openMiniGameModal(gameId) {
+      stopMiniGameLoop();
+      const gameMeta = WEEKLY_GAMES.find(w => w.id === gameId) || WEEKLY_GAMES[0];
+      const controlsHint = {
+        race: 'Tippe links/rechts (oder ←/→), um Hindernissen auszuweichen.',
+        amphora: 'Ziehe oder tippe links/rechts (oder ←/→), um Amphoren zu fangen.',
+        catapult: 'Ziele & klicke/tippe ins Feld (oder Leertaste), um Ziele zu treffen.',
+        temple: 'Tippe aufs Feld (oder ↑/Leertaste), um über Säulen zu springen.'
+      }[gameId] || 'Spiele die Runde zu Ende!';
+
+      openModal(`
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-roman text-base font-bold text-[#e6c36a]">${gameMeta.icon} ${gameMeta.title}</h3>
+            <span id="mg-hud" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 border border-[#e6c36a]/50 text-[#e6c36a]">15s • 0 Pkt</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mb-3">${controlsHint}</p>
+          <canvas id="mini-game-canvas" width="420" height="250" class="arcade-canvas mb-3"></canvas>
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <button type="button" onclick="miniGameAction('left')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-600 font-bold text-sm">◀ Links</button>
+            <button type="button" onclick="miniGameAction('center')" class="py-2.5 rounded-xl bg-amber-500/20 border border-[#e6c36a]/60 font-bold text-xs text-[#e6c36a]">⚡ Aktion</button>
+            <button type="button" onclick="miniGameAction('right')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-600 font-bold text-sm">Rechts ▶</button>
+          </div>
+          <button type="button" onclick="closeMiniGameModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Abbrechen</button>
+        </div>
+      `);
+      startMiniGameEngine(gameId);
+    }
+
+    function miniGameAction(dir) {
+      if (!miniGameState || miniGameState.finished) return;
+      const s = miniGameState;
+      if (s.gameId === 'race') { if (dir === 'left') s.lane = Math.max(0, s.lane - 1); if (dir === 'right') s.lane = Math.min(2, s.lane + 1); }
+      else if (s.gameId === 'amphora') { if (dir === 'left') s.playerX = Math.max(36, s.playerX - 58); if (dir === 'right') s.playerX = Math.min(384, s.playerX + 58); }
+      else if (s.gameId === 'temple') { if (s.vy === 0) s.vy = -11.5; }
+      else if (s.gameId === 'catapult') { if (dir === 'left') s.aimAngle = Math.max(-0.55, s.aimAngle - 0.14); if (dir === 'right') s.aimAngle = Math.min(0.55, s.aimAngle + 0.14); fireCatapultShot(); }
+    }
+
+    function fireCatapultShot() {
+      const s = miniGameState;
+      if (!s || s.shots.length >= 3) return;
+      s.shots.push({ x: 65, y: 205, vx: Math.cos(s.aimAngle) * 8.8, vy: -Math.abs(Math.sin(s.aimAngle) * 8.8) - 4.2 });
+    }
+
+    function startMiniGameEngine(gameId) {
+      const canvas = document.getElementById('mini-game-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const hasBoost = (gameId === 'race' && state.arcadeUpgrades.includes('upg_horses'));
+      const hasShield = (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_shield'));
+      miniGameState = { gameId, timeLeft: 15, score: 0, hits: 0, finished: false, lane: 1, playerX: 210, playerY: 205, vy: 0, shield: hasShield ? 1 : 0, aimAngle: 0.25, items: [], shots: [], spawnTick: 0, timerId: null };
+
+      const onPointer = (e) => {
+        if (!miniGameState || miniGameState.finished) return;
+        const rect = canvas.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const relY = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        if (gameId === 'race') miniGameState.lane = relX < canvas.width / 3 ? 0 : relX < (canvas.width * 2) / 3 ? 1 : 2;
+        else if (gameId === 'amphora') miniGameState.playerX = Math.max(36, Math.min(canvas.width - 36, relX));
+        else if (gameId === 'temple') { if (miniGameState.vy === 0) miniGameState.vy = -11.5; }
+        else if (gameId === 'catapult') {
+          miniGameState.aimAngle = Math.max(-0.35, Math.min(0.65, Math.atan2(Math.max(10, 205 - relY), Math.max(30, relX - 65)) * 0.6));
+          fireCatapultShot();
+        }
+      };
+      const onKey = (e) => {
+        if (!miniGameState || miniGameState.finished) return;
+        if (e.key === 'ArrowLeft') miniGameAction('left');
+        if (e.key === 'ArrowRight') miniGameAction('right');
+        if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); if (gameId === 'catapult') fireCatapultShot(); else miniGameAction('center'); }
+      };
+      canvas.addEventListener('pointerdown', onPointer);
+      window.addEventListener('keydown', onKey);
+
+      miniGameState.timerId = setInterval(() => {
+        if (!miniGameState || miniGameState.finished) return;
+        miniGameState.timeLeft -= 1;
+        const hud = document.getElementById('mg-hud');
+        if (hud) hud.textContent = `${Math.max(0, miniGameState.timeLeft)}s • ${miniGameState.score} Pkt`;
+        if (miniGameState.timeLeft <= 0) { window.removeEventListener('keydown', onKey); finishMiniGameRound(); }
+      }, 1000);
+
+      function step() {
+        if (!miniGameState || miniGameState.finished) return;
+        const s = miniGameState; s.spawnTick++; ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'rgba(230, 195, 106, 0.22)'; ctx.lineWidth = 2;
+        if (gameId === 'race') {
+          [140, 280].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 250); ctx.stroke(); });
+          if (s.spawnTick % (hasBoost ? 34 : 28) === 0) s.items.push({ lane: Math.floor(Math.random() * 3), y: -20, kind: Math.random() < 0.35 ? 'coin' : 'rock' });
+          const laneX = [70, 210, 350];
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const it = s.items[i]; it.y += 4.4; ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.kind === 'coin' ? '🪙' : '🪨', laneX[it.lane], it.y);
+            if (it.lane === s.lane && it.y > 175 && it.y < 230) { if (it.kind === 'coin') { s.score += 25; s.hits++; } else s.score = Math.max(0, s.score - 15); s.items.splice(i, 1); }
+            else if (it.y > 270) s.items.splice(i, 1);
+          }
+          ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.arcadeUpgrades.includes('upg_quadriga') ? '👑' : '🐎', laneX[s.lane], 215);
+        } else if (gameId === 'amphora') {
+          if (s.spawnTick % 26 === 0) s.items.push({ x: 35 + Math.random() * 350, y: -15, bad: Math.random() < 0.25 });
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const it = s.items[i]; it.y += 3.9; ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.bad ? '💣' : '🏺', it.x, it.y);
+            if (Math.abs(it.x - s.playerX) < 34 && it.y > 182 && it.y < 228) { if (it.bad) s.score = Math.max(0, s.score - 15); else { s.score += 20; s.hits++; } s.items.splice(i, 1); }
+            else if (it.y > 270) s.items.splice(i, 1);
+          }
+          ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.arcadeUpgrades.includes('upg_amphora_skin') ? '🏆' : '🧺', s.playerX, 216);
+        } else if (gameId === 'catapult') {
+          if (s.items.length === 0 || s.spawnTick % 55 === 0) s.items.push({ x: 260 + Math.random() * 125, y: 55 + Math.random() * 130, r: 22 });
+          s.items.forEach(t => { ctx.font = '30px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🎯', t.x, t.y + 10); });
+          for (let j = s.shots.length - 1; j >= 0; j--) {
+            const sh = s.shots[j]; sh.x += sh.vx; sh.y += sh.vy; sh.vy += 0.22;
+            ctx.font = '20px sans-serif'; ctx.fillText(state.arcadeUpgrades.includes('upg_catapult_fire') ? '🔥' : '🪨', sh.x, sh.y);
+            let hitAny = false;
+            for (let i = s.items.length - 1; i >= 0; i--) {
+              if (Math.hypot(sh.x - s.items[i].x, sh.y - s.items[i].y) < 30) { s.score += 35; s.hits++; s.items.splice(i, 1); hitAny = true; break; }
+            }
+            if (hitAny || sh.x > 440 || sh.y > 265) s.shots.splice(j, 1);
+          }
+          ctx.font = '32px sans-serif'; ctx.fillText('🏹', 52, 215);
+        } else {
+          ctx.fillStyle = 'rgba(212, 166, 70, 0.35)'; ctx.fillRect(0, 222, canvas.width, 6);
+          if (s.spawnTick % 46 === 0) s.items.push({ x: 430, passed: false });
+          s.playerY += s.vy; if (s.playerY < 205) s.vy += 0.65; else { s.playerY = 205; s.vy = 0; }
+          for (let i = s.items.length - 1; i >= 0; i--) {
+            const ob = s.items[i]; ob.x -= 5.6; ctx.font = '28px sans-serif'; ctx.fillText('🏛️', ob.x, 218);
+            if (Math.abs(ob.x - 85) < 24 && s.playerY > 184) { if (s.shield > 0) { s.shield--; s.items.splice(i, 1); } else { s.score = Math.max(0, s.score - 15); s.items.splice(i, 1); } }
+            else if (!ob.passed && ob.x < 85) { ob.passed = true; s.score += 25; s.hits++; }
+            else if (ob.x < -30) s.items.splice(i, 1);
+          }
+          ctx.font = '34px sans-serif'; ctx.fillText(s.shield > 0 ? '🛡️' : '🏃', 85, s.playerY + 10);
+        }
+        const hud = document.getElementById('mg-hud');
+        if (hud) hud.textContent = `${Math.max(0, s.timeLeft)}s • ${s.score} Pkt`;
+        miniGameLoop = requestAnimationFrame(step);
+      }
+      miniGameLoop = requestAnimationFrame(step);
+    }
+
+    function finishMiniGameRound() {
+      if (!miniGameState || miniGameState.finished) return;
+      const s = miniGameState; s.finished = true; stopMiniGameLoop();
+      const gameId = s.gameId;
+      let baseGain = state.dailyStats.arcadeRoundsToday >= 3 ? 5 : 12;
+      let mult = 1;
+      if (gameId === 'race' && state.arcadeUpgrades.includes('upg_quadriga')) mult = 2;
+      if (gameId === 'amphora' && state.arcadeUpgrades.includes('upg_amphora_skin')) mult = 1.5;
+      if (gameId === 'catapult' && state.arcadeUpgrades.includes('upg_catapult_fire')) mult = 1.5;
+      if (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_shield')) mult = 1.5;
+      const bonus = ((gameId === 'amphora' && state.arcadeUpgrades.includes('upg_amphora_net')) || (gameId === 'catapult' && state.arcadeUpgrades.includes('upg_catapult_sight')) || (gameId === 'temple' && state.arcadeUpgrades.includes('upg_temple_sandals'))) ? 5 : 0;
+      const gain = Math.max(2, Math.round(baseGain * mult * (s.hits > 0 ? 1 : 0.5)) + bonus);
+      const xpGain = s.hits > 0 ? 15 : 5;
+      state.denare += gain; state.xp += xpGain;
+      state.dailyStats.arcadeRoundsToday = (state.dailyStats.arcadeRoundsToday || 0) + 1;
+      state.arcadeHighscores[gameId] = Math.max(state.arcadeHighscores[gameId] || 0, s.score);
+      saveState(); if (s.hits > 0) launchConfetti();
+      openModal(`<div class="text-center"><div class="text-4xl mb-2">${s.hits > 0 ? '🎉' : '🏛️'}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">Runde beendet!</h3><p class="text-xs text-slate-300 mt-1">Punkte: <b>${s.score}</b> • Treffer: <b>${s.hits}</b></p><p class="text-sm text-slate-200 my-3">+${gain} Denare &amp; +${xpGain} XP gutgeschrieben!</p><button onclick="closeMiniGameModal()" class="btn-roman-cta">Super!</button></div>`);
+    }
+
+    function renderMissions() {
+      const ds = state.dailyStats; const ws = state.weeklyStats;
+      const dailyList = [
+        { id: 'd_sess_1', title: 'Tages-Training meistern', desc: '1 Arena-Runde mit ≥ 80 % abschließen (schaltet Spiel der Woche frei)', p: ds.arcadeUnlocked ? 1 : 0, t: 1, r: 30, icon: '⚔️' },
+        { id: 'd_corr_15', title: 'Treffer-Serie', desc: '15 richtige Antworten heute', p: Math.min(ds.dailyCorrect || 0, 15), t: 15, r: 25, icon: '🎯' }
+      ];
+      const weeklyList = [
+        { id: 'w_l3_25', title: 'Vokabel-Profi', desc: '25 Vokabeln (L3) richtig diese Woche (Mo–So)', p: Math.min(ws.l3Correct, 25), t: 25, r: 100, icon: '📚' },
+        { id: 'w_conj_20', title: 'Grammatik-Detektiv', desc: '20 Grammatik-Aufgaben gelöst (Mo–So)', p: Math.min(ws.conjSolved, 20), t: 20, r: 90, icon: '⚙️' },
+        { id: 'w_days_5', title: 'Ausdauer-Legionär', desc: 'An 5 Tagen dieser Woche trainiert (Mo–So)', p: Math.min(ws.daysTrained.length, 5), t: 5, r: 150, icon: '🔥' }
+      ];
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="card-roman-frame p-4"><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Tagesmissionen</h2><p class="text-[11px] text-slate-400">Werden jeden Tag um 00:00 Uhr zurückgesetzt.</p></div>
+          ${dailyList.map(m => `<div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div><span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span></div><div class="flex items-center gap-2"><div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div><span class="text-[11px] font-bold text-slate-300">${m.p}/${m.t}</span></div></div>`).join('')}
+          <div class="card-roman-frame p-4 mt-2"><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Wochenmissionen</h2><p class="text-[11px] text-slate-400">Laufen jeweils von Montag bis Sonntag.</p></div>
+          ${weeklyList.map(m => `<div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2.5"><span class="text-2xl">${m.icon}</span><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs text-slate-400">${m.desc}</div></div></div><span class="text-xs font-bold text-[#e6c36a] shrink-0">+${m.r} 🪙</span></div><div class="flex items-center gap-2"><div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.round(m.p/m.t*100)}%"></div></div><span class="text-[11px] font-bold text-slate-300">${m.p}/${m.t}</span></div></div>`).join('')}
+        </div>`;
+    }
+
+    function renderShop() {
+      const showFamily = !!state.familyModeEnabled;
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-5 animate-pop pt-2">
+          ${showFamily ? `
+            <div class="card-roman-frame p-4"><h2 class="font-roman text-base font-bold text-orange-300 mb-2">🔥 Exklusive Streak-Meilensteine</h2>
+              ${STREAK_MILESTONES.map(ms => { const ok = state.streak >= ms.reqStreak; return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2"><div><div class="font-bold text-sm">${ms.icon} ${ms.title}</div><div class="text-[11px] text-slate-400">Streak: ${state.streak}/${ms.reqStreak} Tage</div></div>${ok ? `<button onclick="claimStreak('${ms.id}')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">Einlösen</button>` : `<span class="text-xs text-slate-500">🔒</span>`}</div>`; }).join('')}
+            </div>
+            <div class="card-roman-frame p-4"><h2 class="font-roman text-base font-bold text-[#e6c36a] mb-1">🎟️ Familien-Gutscheine (Denare)</h2><p class="text-[11px] text-rose-300 mb-3">🚫 Ranzen-Packen ist exklusiv dem 7-Tage-Streak vorbehalten.</p>
+              ${state.vouchers.map(v => `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2"><div class="font-bold text-sm">${v.icon} ${v.title}</div><div class="text-[11px] text-slate-400 mb-2">${v.desc}</div><button onclick="buyVoucher('${v.id}')" ${state.denare < v.costDenare ? 'disabled' : ''} class="w-full py-2 rounded-lg font-bold text-xs ${state.denare >= v.costDenare ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}">${v.costDenare} 🪙 einlösen</button></div>`).join('')}
+            </div>
+          ` : `<div class="card-surface rounded-2xl p-4 text-xs text-slate-300"><strong class="text-[#e6c36a]">Klassen-Modus aktiv:</strong> Sammle Denare und schalte alle Upgrades und Skins für Spiele 1–4 frei!</div>`}
+          <div class="card-roman-frame p-4"><h2 class="font-roman text-base font-bold text-[#e6c36a] mb-3">🎮 Upgrades &amp; Skins (Spiele 1–4)</h2>
+            ${ARCADE_UPGRADES.map(u => { const owned = state.arcadeUpgrades.includes(u.id); return `<div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 mb-2 flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-[10px] font-bold text-[#e6c36a] uppercase">${u.gameLabel}</div><div class="font-bold text-sm">${u.icon} ${u.name}</div><div class="text-[11px] text-slate-400">${u.desc}</div></div>${owned ? '<span class="text-xs font-bold text-emerald-400 shrink-0">Aktiv ✓</span>' : `<button onclick="buyUpgrade('${u.id}')" ${state.denare < u.price ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg font-bold text-xs shrink-0 ${state.denare >= u.price ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-500'}">${u.price} 🪙</button>`}</div>`; }).join('')}
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700 flex items-center justify-between gap-2 mt-3"><div><div class="font-bold text-sm">❄️ Streak-Retter (${state.streakFreeze}x)</div><div class="text-[11px] text-slate-400">Schützt deinen Streak 1 Tag lang</div></div><button onclick="if(state.denare>=350){state.denare-=350;state.streakFreeze++;saveState();renderShop();}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">350 🪙</button></div>
+          </div>
+        </div>`;
+    }
+
+    function buyUpgrade(id) { const u = ARCADE_UPGRADES.find(x => x.id === id); if (!u || state.denare < u.price || state.arcadeUpgrades.includes(id)) return; state.denare -= u.price; state.arcadeUpgrades.push(id); saveState(); launchConfetti(); renderShop(); }
+    function claimStreak(id) { const ms = STREAK_MILESTONES.find(x => x.id === id); if (!ms || state.streak < ms.reqStreak) return; state.claimedStreakMilestones.push(id); saveState(); launchConfetti(); openModal(`<div class="text-center"><div class="text-4xl mb-2">${ms.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${ms.title}</h3><p class="text-xs text-slate-300 my-3">Zeige diesen Bildschirm Mama oder Papa zum Einlösen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`); }
+    function buyVoucher(id) { const v = state.vouchers.find(x => x.id === id); if (!v || state.denare < v.costDenare) return; state.denare -= v.costDenare; saveState(); launchConfetti(); openModal(`<div class="text-center"><div class="text-4xl mb-2">${v.icon}</div><h3 class="font-roman text-xl font-bold text-[#e6c36a]">${v.title}</h3><p class="text-xs text-slate-300 my-3">Code: <b>SPQR-${Math.floor(1000+Math.random()*9000)}</b><br/>🚫 Ranzen-Packen ausgeschlossen!</p><button onclick="closeModal(); renderShop();" class="btn-roman-cta">OK</button></div>`); }
+
+    function openRankOverviewModal() {
+      openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">⚡ XP &amp; Rang-Meilensteine</h3><p class="text-xs text-slate-300 mb-3">Du hast aktuell <b>${state.xp.toLocaleString('de-DE')} XP</b>. Ränge sind auf mehrere Monate ausgelegt.</p><div class="space-y-2 mb-4">${XP_RANKS.map(r => { const reached = state.xp >= r.minXp; return `<div class="p-2.5 rounded-xl border ${reached ? 'bg-amber-500/15 border-[#e6c36a]/50' : 'bg-slate-900/50 border-slate-700'} flex items-center justify-between gap-2"><div><div class="font-bold text-xs ${reached ? 'text-[#e6c36a]' : 'text-slate-300'}">${r.icon} ${r.name}</div><div class="text-[10px] text-slate-400">${r.desc}</div></div><span class="text-[11px] font-bold ${reached ? 'text-emerald-400' : 'text-slate-400'}">${r.minXp.toLocaleString('de-DE')} XP</span></div>`; }).join('')}</div><button onclick="closeModal()" class="btn-roman-cta">Schließen</button>`);
+    }
+
+    /*************************************************************************
+     * 6. ELTERN-MENÜ (PIN: 2026)
+     *************************************************************************/
+    let parentUnlocked = false;
+
+    function buildParentAnalytics() {
+      const totalVocab = VOCABULARY_DB.length;
+      const l3Vocab = VOCABULARY_DB.filter(v => v.lesson === 3);
+      const masteredL3 = l3Vocab.filter(v => getRecent7DayCount(v.id) >= 3).length;
+      const masteredTotal = VOCABULARY_DB.filter(v => getRecent7DayCount(v.id) >= 3).length;
+      const vocabEntries = Object.entries(state.vocabProgress || {});
+      const totalCorrectVocab = vocabEntries.reduce((sum, [, e]) => sum + (e.totalCorrect || 0), 0);
+      const totalWrongVocab = vocabEntries.reduce((sum, [, e]) => sum + (e.wrongCount || 0), 0);
+      const weakVocabs = VOCABULARY_DB.map(v => { const e = state.vocabProgress[v.id] || {}; const recent = getRecent7DayCount(v.id); const wrong = e.wrongCount || 0; return { v, recent, wrong, score: wrong * 3 - recent * 2 }; }).filter(x => x.wrong > 0 || (x.v.lesson === 3 && x.recent === 0)).sort((a, b) => b.score - a.score).slice(0, 6);
+      const lessonStats = [0, 1, 2, 3].map(lesson => { const list = VOCABULARY_DB.filter(v => v.lesson === lesson); const done = list.filter(v => getRecent7DayCount(v.id) >= 3).length; return { lesson, label: lesson === 0 ? 'Salve!' : `Lektion ${lesson}`, done, total: list.length, pct: list.length ? Math.round((done / list.length) * 100) : 0 }; });
+      const conjStats = CONJUGATION_GROUPS.map(g => { const verbs = GRAMMAR_VERBS.filter(v => v.group === g.id); const masteredVerbs = verbs.filter(v => (state.verbMastery[v.inf] || 0) >= 2).length; const totalHits = verbs.reduce((s, v) => s + (state.verbMastery[v.inf] || 0), 0); return { id: g.id, label: g.label, masteredVerbs, totalVerbs: verbs.length, pct: verbs.length ? Math.min(100, Math.round((totalHits / (verbs.length * 2)) * 100)) : 0 }; });
+      const rankInfo = getRankForXp(state.xp);
+      const nextRankPct = rankInfo.next ? Math.max(0, Math.min(100, Math.round(((state.xp - rankInfo.current.minXp) / Math.max(1, rankInfo.next.minXp - rankInfo.current.minXp)) * 100))) : 100;
+      const avgAccuracyProxy = (totalCorrectVocab + totalWrongVocab) > 0 ? Math.round((totalCorrectVocab / (totalCorrectVocab + totalWrongVocab)) * 100) : (state.dailyStats.bestAccuracyToday || 0);
+      const bestArcade = WEEKLY_GAMES.reduce((best, g) => { const val = (state.arcadeHighscores || {})[g.id] || 0; return val > best.score ? { title: g.title, score: val } : best; }, { title: 'Noch keine Runde', score: 0 });
+      return { masteredL3, totalL3: l3Vocab.length, masteredTotal, totalVocab, avgAccuracyProxy, lessonStats, conjStats, weakVocabs, rankInfo, nextRankPct, bestArcade };
+    }
+
+    function renderParents() {
+      const c = document.getElementById('app-content');
+      if (!parentUnlocked) {
+        c.innerHTML = `<div class="card-roman-frame p-6 text-center animate-pop mt-4"><div class="text-4xl mb-2">🛡️</div><h2 class="font-roman text-xl font-bold text-[#e6c36a] mb-1">Eltern-Bereich</h2><p class="text-xs text-slate-400 mb-4">PIN eingeben (Standard: <b>2026</b>)</p><input id="parent-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-40 text-center text-2xl font-bold p-3 rounded-xl border-2 border-slate-600 bg-slate-900 mb-4 text-white" onkeydown="if(event.key==='Enter') checkParentPin()" /><button onclick="checkParentPin()" class="btn-roman-cta">🔓 Entsperren</button></div>`;
+        return;
+      }
+      const a = buildParentAnalytics();
+      const daysCount = (state.weeklyStats.daysTrained || []).length;
+      c.innerHTML = `
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="card-roman-frame p-4 flex items-center justify-between"><div><h2 class="font-roman text-lg font-bold text-[#e6c36a]">Eltern-Dashboard</h2><p class="text-xs text-slate-400">Analysen, Familien-Modus, Kulanz &amp; Backup</p></div><button onclick="parentUnlocked=false; renderParents();" class="px-3 py-1.5 rounded-xl border border-slate-600 text-xs font-bold">Sperren</button></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Lektion 3 gefestigt</div><div class="text-xl font-bold text-[#e6c36a] mt-0.5">${a.masteredL3} / ${a.totalL3}</div><div class="text-[11px] text-slate-400 mt-0.5">Gesamt: ${a.masteredTotal}/${a.totalVocab} Vok.</div></div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Trefferquote (Vok.)</div><div class="text-xl font-bold text-emerald-300 mt-0.5">${a.avgAccuracyProxy}%</div><div class="text-[11px] text-slate-400 mt-0.5">Heute bestes Erg.: ${state.dailyStats.bestAccuracyToday || 0}%</div></div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Wochen-Aktivität</div><div class="text-xl font-bold text-sky-300 mt-0.5">${daysCount} / 7 Tage</div><div class="text-[11px] text-slate-400 mt-0.5">L3-Treffer: ${state.weeklyStats.l3Correct || 0} • Gram.: ${state.weeklyStats.conjSolved || 0}</div></div>
+            <div class="card-surface rounded-2xl p-3.5"><div class="text-[10px] font-bold uppercase text-slate-400">Rang-Fortschritt</div><div class="text-sm font-bold text-amber-200 mt-0.5">${a.rankInfo.current.icon} ${a.rankInfo.current.name}</div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-1.5"><div class="h-full bg-amber-400" style="width:${a.nextRankPct}%"></div></div><div class="text-[10px] text-slate-400 mt-1">${a.rankInfo.next ? `Nächster: ${a.rankInfo.next.name} (${a.nextRankPct}%)` : 'Maximalrang erreicht'}</div></div>
+          </div>
+          <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">📚 Vokabel-Fortschritt nach Lektion</h3><div class="space-y-2.5">${a.lessonStats.map(ls => `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-200">${ls.label}</span><span class="text-slate-400">${ls.done}/${ls.total} (${ls.pct}%)</span></div><div class="h-2 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-sky-400" style="width:${ls.pct}%"></div></div></div>`).join('')}</div></div>
+          <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm text-[#e6c36a] mb-2.5">⚙️ Konjugationen (Meisterschaft)</h3><div class="space-y-2">${a.conjStats.map(cs => `<div class="flex items-center justify-between gap-3 text-xs"><div class="min-w-0 flex-1"><div class="flex justify-between mb-0.5"><span class="font-semibold text-slate-200 truncate">${cs.label}</span><span class="text-slate-400 ml-2 shrink-0">${cs.masteredVerbs}/${cs.totalVerbs} Verben</span></div><div class="h-1.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:${cs.pct}%"></div></div></div></div>`).join('')}</div></div>
+          <div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><h3 class="font-bold text-sm text-rose-300">🎯 Wackelkandidaten &amp; Lücken</h3><span class="text-[10px] text-slate-400">Top 6</span></div>${a.weakVocabs.length ? `<div class="space-y-1.5">${a.weakVocabs.map(w => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs"><div class="min-w-0"><span class="font-bold text-white">${w.v.displayLa}</span><span class="text-slate-400 ml-1.5">– ${w.v.de}</span></div><span class="text-[10px] font-bold shrink-0 ${w.wrong > 0 ? 'text-rose-300' : 'text-amber-300'}">${w.wrong > 0 ? `${w.wrong}× Fehler` : 'Noch offen'}</span></div>`).join('')}</div>` : `<p class="text-xs text-emerald-300">Aktuell keine auffälligen Wackelkandidaten – super Stand!</p>`}<div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400"><span>Arcade-Rekord: <b class="text-slate-200">${a.bestArcade.score} Pkt</b> (${a.bestArcade.title})</span><span>Runden heute: ${state.dailyStats.arcadeRoundsToday || 0}</span></div></div>
+          <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">👨‍👩‍👦 Familien-Gutscheine anzeigen</div><div class="text-[11px] text-slate-400">${state.familyModeEnabled ? 'Aktiv (Ranzen, Roblox & Co. sichtbar)' : 'Aus (Klassen-Modus für Mitschüler)'}</div></div><button onclick="state.familyModeEnabled=!state.familyModeEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.familyModeEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">${state.familyModeEnabled ? 'AN' : 'AUS'}</button></div>
+          <div class="card-surface rounded-2xl p-4 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">🪞 Römer-Spiegel freischalten</div><div class="text-[11px] text-slate-400">${state.romanMirrorEnabled ? 'Aktiv (auf der Arena-Startseite sichtbar)' : 'Deaktiviert (muss erst hier freigeschaltet werden)'}</div></div><button onclick="state.romanMirrorEnabled=!state.romanMirrorEnabled; saveState(); renderParents();" class="px-4 py-2 rounded-xl font-bold text-xs ${state.romanMirrorEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}">${state.romanMirrorEnabled ? 'AN' : 'AUS'}</button></div>
+          <div class="card-surface rounded-2xl p-4"><div class="font-bold text-sm text-white mb-1">🔥 Streak-Kulanz wiederherstellen</div><div class="flex gap-2 mt-2"><input id="streak-restore-val" type="number" min="0" value="${state.streak || 11}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" /><button onclick="restoreStreak()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button></div></div>
+          <div class="card-surface rounded-2xl p-4"><div class="font-bold text-sm text-white mb-1">🪙 Denare korrigieren</div><p class="text-[11px] text-slate-400 mb-2">Aktueller Stand: <b>${state.denare} Denare</b></p><div class="flex gap-2 mb-2"><button onclick="adjustDenare(-50)" class="flex-1 py-2 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">-50</button><button onclick="adjustDenare(50)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+50</button><button onclick="adjustDenare(100)" class="flex-1 py-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-bold text-xs">+100</button></div><div class="flex gap-2"><input id="denare-restore-val" type="number" min="0" value="${state.denare}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-bold text-sm" /><button onclick="restoreDenare()" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Speichern</button></div></div>
+          <div class="card-surface rounded-2xl p-4"><div class="flex items-center justify-between mb-2"><div class="font-bold text-sm text-white">🎮 Wochenspiel-Steuerung</div><button onclick="state.dailyStats.arcadeUnlocked=true; saveState(); switchTab('arcade');" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Heute öffnen</button></div><div class="grid grid-cols-5 gap-1.5"><button onclick="state.manualGameWeek=null; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${!state.manualGameWeek ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-slate-700'}">Auto</button>${WEEKLY_GAMES.map(w => `<button onclick="state.manualGameWeek=${w.weekNum}; saveState(); renderParents();" class="py-2 rounded-xl text-[11px] font-bold border ${state.manualGameWeek===w.weekNum ? 'bg-amber-500 border-amber-300 text-slate-950' : 'border-slate-700'}">${w.icon} W${w.weekNum}</button>`).join('')}</div></div>
+          <div class="card-surface rounded-2xl p-4"><h3 class="font-bold text-sm mb-2">💾 Spielstand-Backup</h3><textarea id="backup-json-area" rows="3" class="w-full p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-[10px] font-mono text-slate-300 mb-2">${JSON.stringify(state)}</textarea><div class="flex gap-2"><button onclick="copyBackupCode()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Kopieren</button><button onclick="importBackupCode()" class="flex-1 py-2.5 rounded-xl border border-slate-600 font-bold text-xs">Importieren</button></div></div>
+        </div>`;
+    }
+
+    function checkParentPin() { const inp = document.getElementById('parent-pin-input'); if (inp && inp.value === '2026') { parentUnlocked = true; renderParents(); } else if (inp) { inp.classList.add('animate-shake', 'border-rose-500'); setTimeout(() => inp.classList.remove('animate-shake', 'border-rose-500'), 400); } }
+    function restoreStreak() { const v = parseInt(document.getElementById('streak-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.streak = v; state.lastActiveDate = getTodayStr(); saveState(); renderParents(); } }
+    function restoreDenare() { const v = parseInt(document.getElementById('denare-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.denare = v; saveState(); renderParents(); } }
+    function adjustDenare(delta) { state.denare = Math.max(0, (state.denare || 0) + delta); saveState(); renderParents(); }
+    function copyBackupCode() { const a = document.getElementById('backup-json-area'); if (!a) return; a.select(); document.execCommand('copy'); }
+    function importBackupCode() { const a = document.getElementById('backup-json-area'); if (!a) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(JSON.parse(a.value.trim()))); state = loadState(); saveState(); renderParents(); } catch (e) {} }
+
+    /*************************************************************************
+     * 7. PROFIL, MODALS, KONFETTI & SERVICE WORKER
+     *************************************************************************/
+    const ROMAN_MIRROR_COST = 400;
+    const ROMAN_MIRROR_GALLERY_DB = 'ludi_latini_mirror_gallery_v1';
+    const ROMAN_MIRROR_ROLES = [
+      { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
+      { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
+      { id: 'puer', label: 'Puer (Kind)', bannerTitle: 'CIVIS ROMANUS - PUER', hint: 'Tunica, Bulla, Soleae', prompt: 'Dress the child in authentic ancient Roman boy attire (knee-length linen tunic with red clavus stripe, golden bulla amulet on a cord, soleae sandals).' },
+      { id: 'servus', label: 'Servus (Arbeiter)', bannerTitle: 'SERVUS ROMANUS', hint: 'Kurze Tunica, Soleae', prompt: 'Dress the person in simple ancient Roman laborer/servant attire (short plain linen tunic, rope belt, soleae sandals).' },
+      { id: 'gladiator', label: 'Gladiator', bannerTitle: 'GLADIATOR ROMANUS', hint: 'Galea, Scutum, Gladius', prompt: 'Dress the person in authentic ancient Roman gladiator gear (armored manica, scutum shield, gladius, optional galea helmet).' }
+    ];
+
+    let mirrorDraft = {
+      roleId: 'civis',
+      noHelmet: true,
+      photoDataUrl: null,
+      resultDataUrl: null,
+      statusMsg: '',
+      tab: 'studio', // 'studio' | 'gallery'
+      galleryItems: []
+    };
+
+    function loadMirrorGallery() {
+      try {
+        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveMirrorGalleryItem(item) {
+      let items = loadMirrorGallery();
+      items = [item, ...items].slice(0, 12); // max 12 Bilder lokal speichern (Quota-Schutz)
+      try {
+        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+      } catch (e) {
+        // Falls localStorage voll ist, älteste Einträge entfernen
+        while (items.length > 1) {
+          items.pop();
+          try {
+            localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+            break;
+          } catch (e2) {}
+        }
+      }
+      mirrorDraft.galleryItems = items;
+    }
+
+    function deleteMirrorGalleryItem(id) {
+      let items = loadMirrorGallery().filter(x => x.id !== id);
+      try {
+        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
+      } catch (e) {}
+      mirrorDraft.galleryItems = items;
+      openRomanMirrorModal('gallery');
+    }
+
+    function openMirrorLightbox(id) {
+      const items = loadMirrorGallery();
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === item.roleId);
+      const title = item.bannerTitle || (roleObj ? roleObj.bannerTitle : 'LUDI LATINI');
+      openModal(`
+        <div class="space-y-3 text-center">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-roman text-sm font-bold text-[#e6c36a] truncate">${title}</h3>
+            <span class="text-[10px] text-slate-400 shrink-0">${item.date || ''}</span>
+          </div>
+          <div class="rounded-xl overflow-hidden border-2 border-[#e6c36a]/70 bg-slate-950">
+            <img src="${item.image}" alt="${title}" class="w-full max-h-[65vh] object-contain mx-auto block" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${item.image}" download="ludi-latini-${item.roleId || 'bild'}-${item.date || 'foto'}.png" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1">⬇ Herunterladen</a>
+            <button type="button" onclick="deleteMirrorGalleryItem('${item.id}')" class="py-2.5 rounded-xl border border-rose-500/50 bg-rose-500/15 text-rose-200 font-bold text-xs">🗑 Löschen</button>
+          </div>
+          <button type="button" onclick="openRomanMirrorModal('gallery')" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">← Zurück zur Galerie</button>
+        </div>
+      `);
+    }
+
+    function openRomanMirrorModal(requestedTab) {
+      if (!state.romanMirrorEnabled) {
+        openModal(`<div class="text-center"><div class="text-4xl mb-2">🔒</div><h3 class="font-roman text-lg font-bold text-[#e6c36a] mb-2">Römer-Spiegel deaktiviert</h3><p class="text-xs text-slate-300 mb-4">Dieses Modul ist standardmäßig deaktiviert und muss erst im Eltern-Bereich freigeschaltet werden.</p><button onclick="closeModal()" class="btn-roman-cta">OK</button></div>`);
+        return;
+      }
+      if (requestedTab) mirrorDraft.tab = requestedTab;
+      mirrorDraft.galleryItems = loadMirrorGallery();
+
+      const canAfford = (state.denare || 0) >= ROMAN_MIRROR_COST;
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
+      const galleryCount = mirrorDraft.galleryItems.length;
+
+      const tabsHtml = `
+        <div class="grid grid-cols-2 gap-1.5 mb-2">
+          <button type="button" onclick="openRomanMirrorModal('studio')" class="py-2 rounded-xl text-xs font-bold border ${mirrorDraft.tab === 'studio' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🪞 Neues Bild</button>
+          <button type="button" onclick="openRomanMirrorModal('gallery')" class="py-2 rounded-xl text-xs font-bold border ${mirrorDraft.tab === 'gallery' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">🖼️ Galerie (${galleryCount})</button>
+        </div>
+      `;
+
+      if (mirrorDraft.tab === 'gallery') {
+        const gridHtml = galleryCount > 0
+          ? `<div class="grid grid-cols-2 gap-2.5 max-h-[55vh] overflow-y-auto pr-0.5">
+              ${mirrorDraft.galleryItems.map(item => `
+                <button type="button" onclick="openMirrorLightbox('${item.id}')" class="group text-left rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-900/80 hover:border-[#e6c36a] transition">
+                  <div class="aspect-[3/4] w-full bg-slate-950 overflow-hidden">
+                    <img src="${item.image}" alt="${item.bannerTitle || 'Römer-Bild'}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                  </div>
+                  <div class="p-1.5">
+                    <div class="text-[10px] font-bold text-[#e6c36a] truncate">${item.label || item.roleId}</div>
+                    <div class="text-[9px] text-slate-400">${item.date || ''} • Tippen für Großansicht</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>`
+          : `<div class="p-6 rounded-xl bg-slate-900/60 border border-slate-700 text-center text-xs text-slate-400">Noch keine Bilder in deiner Galerie. Erstelle dein erstes Römer-Foto im Tab <b>Neues Bild</b>!</div>`;
+
+        openModal(`
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-roman text-lg font-bold text-[#e6c36a]">🖼️ Deine Römer-Galerie</h3>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900 border border-[#e6c36a]/40 text-[#e6c36a]">${galleryCount} Bilder</span>
+            </div>
+            ${tabsHtml}
+            ${gridHtml}
+            <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
+          </div>
+        `);
+        return;
+      }
+
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-roman text-lg font-bold text-[#e6c36a]">🪞 Römer-Spiegel</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 border border-[#e6c36a]/60 text-[#e6c36a]">${ROMAN_MIRROR_COST} 🪙 / Bild</span>
+          </div>
+          ${tabsHtml}
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Lade ein Ganzkörperfoto hoch und wähle eine Rolle. Bestehende Kleidung wird vollständig ersetzt und die Person automatisch passend in den Rahmen eingepasst (<b>${state.denare} 🪙</b> verfügbar).
+          </p>
+
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">1. Rolle wählen</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${ROMAN_MIRROR_ROLES.map(r => `
+                <button type="button" onclick="mirrorDraft.roleId='${r.id}'; openRomanMirrorModal('studio');" class="p-2 rounded-xl border text-left transition ${mirrorDraft.roleId === r.id ? 'border-[#e6c36a] bg-amber-500/20 text-white' : 'border-slate-700 bg-slate-900/60 text-slate-300'}">
+                  <div class="text-xs font-bold leading-tight">${r.label}</div>
+                  <div class="text-[10px] text-slate-400">${r.hint}</div>
+                </button>
+              `).join('')}
+            </div>
+            ${mirrorDraft.roleId === 'gladiator' ? `
+              <label class="mt-2 flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" ${mirrorDraft.noHelmet ? 'checked' : ''} onchange="mirrorDraft.noHelmet=this.checked;" class="rounded" />
+                <span>Helm abnehmen (Gesicht gut erkennbar)</span>
+              </label>
+            ` : ''}
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">2. Ganzkörperfoto wählen</div>
+            <input id="mirror-file-inp" type="file" accept="image/*" onchange="onMirrorFileSelected(event)" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
+            ${mirrorDraft.photoDataUrl ? `
+              <div class="grid grid-cols-2 gap-2 mt-2.5">
+                <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-900/70 p-1.5 text-center">
+                  <div class="text-[10px] text-slate-400 mb-1">Original</div>
+                  <img src="${mirrorDraft.photoDataUrl}" alt="Original" class="w-full h-36 object-cover rounded-lg" />
+                </div>
+                <div class="rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-900/70 p-1.5 text-center">
+                  <div class="text-[10px] text-[#e6c36a] mb-1">Römer-Vorschau</div>
+                  ${mirrorDraft.resultDataUrl
+                    ? `<img src="${mirrorDraft.resultDataUrl}" alt="Ergebnis" class="w-full h-36 object-cover rounded-lg" />`
+                    : `<div class="h-36 flex items-center justify-center text-[11px] text-slate-400 px-2">Nach Zahlung von ${ROMAN_MIRROR_COST} 🪙 bereit</div>`
+                  }
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${mirrorDraft.statusMsg ? `<div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-400/40 text-xs text-amber-200">${mirrorDraft.statusMsg}</div>` : ''}
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="runRomanMirrorTransformation()" ${(!mirrorDraft.photoDataUrl || !canAfford) ? 'disabled' : ''} class="flex-1 btn-roman-cta text-xs ${(!mirrorDraft.photoDataUrl || !canAfford) ? 'opacity-50 cursor-not-allowed' : ''}">
+              ${canAfford ? `🪙 Für ${ROMAN_MIRROR_COST} Denare anziehen` : `Zu wenig Denare (${ROMAN_MIRROR_COST} nötig)`}
+            </button>
+          </div>
+          ${mirrorDraft.resultDataUrl ? `
+            <a href="${mirrorDraft.resultDataUrl}" download="roemer-spiegel-${roleObj.id}.png" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">⬇ Bild herunterladen</a>
+          ` : ''}
+          <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
+        </div>
+      `);
+    }
+
+    function onMirrorFileSelected(evt) {
+      const file = evt.target && evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1024;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          mirrorDraft.photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          mirrorDraft.resultDataUrl = null;
+          mirrorDraft.statusMsg = 'Foto geladen. Jetzt Rolle prüfen und für 400 Denare umwandeln.';
+          openRomanMirrorModal('studio');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runRomanMirrorTransformation() {
+      if (!mirrorDraft.photoDataUrl) return;
+      if ((state.denare || 0) < ROMAN_MIRROR_COST) {
+        mirrorDraft.statusMsg = `Nicht genug Denare! Du brauchst ${ROMAN_MIRROR_COST} 🪙.`;
+        openRomanMirrorModal('studio');
+        return;
+      }
+      const roleObj = ROMAN_MIRROR_ROLES.find(r => r.id === mirrorDraft.roleId) || ROMAN_MIRROR_ROLES[0];
+      const prompt = [
+        'IMPORTANT: Completely remove ALL modern clothing (t-shirts, hoodies, pants, trousers, jeans, leggings, socks, modern shoes) first so nothing from the original outfit remains visible anywhere.',
+        roleObj.prompt,
+        roleObj.id === 'gladiator' && mirrorDraft.noHelmet ? 'Keep the face and hair clearly visible without a helmet.' : '',
+        'FRAMING: Use a full-body shot slightly zoomed out with generous headroom above the head and space below the feet and to both sides, so that a decorative picture frame around the edges will never cover the head, shoulders, or feet.',
+        'Preserve the person\'s identity, face, body proportions, pose, and background.'
+      ].filter(Boolean).join(' ');
+
+      const endpoint = 'https://ludi-roma-mirror.doreen-kretzschmar.workers.dev/';
+      mirrorDraft.statusMsg = '⏳ Verbindung zum Römer-Atelier wird aufgebaut...';
+      openRomanMirrorModal('studio');
+
+      try {
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: mirrorDraft.photoDataUrl, roleId: roleObj.id, prompt })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (!data || !data.image) throw new Error('Kein Bild im Proxy-Response');
+
+        const framedImage = await applyRomanFrameAndLogo(data.image, roleObj.bannerTitle || roleObj.label);
+
+        state.denare -= ROMAN_MIRROR_COST;
+        state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
+        saveState();
+
+        // In lokale Galerie speichern
+        saveMirrorGalleryItem({
+          id: `mg_${Date.now()}`,
+          roleId: roleObj.id,
+          label: roleObj.label,
+          bannerTitle: roleObj.bannerTitle || roleObj.label,
+          date: getTodayStr(),
+          image: framedImage
+        });
+
+        mirrorDraft.resultDataUrl = framedImage;
+        mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
+        launchConfetti();
+        openRomanMirrorModal('studio');
+      } catch (err) {
+        mirrorDraft.statusMsg = `Noch kein Backend-Proxy unter <code>${endpoint}</code> verbunden (es wurden <b>keine</b> Denare abgezogen). Für echte Bildbearbeitung einfach einen Cloudflare/Vercel-Worker anbinden.`;
+        openRomanMirrorModal('studio');
+      }
+    }
+
+    function loadImageSafe(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function applyRomanFrameAndLogo(imageDataUrl, bannerTitle) {
+      const baseImg = await loadImageSafe(imageDataUrl);
+
+      // 3:4 Ziel-Canvas (z.B. 900x1200 oder skaliert nach Bildgröße)
+      const targetW = Math.max(900, Math.min(1200, baseImg.width));
+      const targetH = Math.round(targetW * 4 / 3);
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+
+      // Dunkler Hintergrund hinter dem Bild (falls wir leicht rauszoomen)
+      ctx.fillStyle = '#080f1a';
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      // Sichtbarer Innenbereich innerhalb des Rahmens (damit Säulen/Banner oben & unten nichts verdecken)
+      const insetLeft = Math.round(targetW * 0.14);
+      const insetRight = Math.round(targetW * 0.14);
+      const insetTop = Math.round(targetH * 0.165);
+      const insetBottom = Math.round(targetH * 0.125);
+      const safeW = targetW - insetLeft - insetRight;
+      const safeH = targetH - insetTop - insetBottom;
+
+      // Bild mit "contain" in den sicheren Innenbereich einpassen (leichtes Rauszoomen statt Abschneiden!)
+      const imgRatio = baseImg.width / baseImg.height;
+      const safeRatio = safeW / safeH;
+      let drawW, drawH, offsetX, offsetY;
+      if (imgRatio > safeRatio) {
+        drawW = safeW;
+        drawH = drawW / imgRatio;
+        offsetX = insetLeft;
+        offsetY = insetTop + (safeH - drawH) / 2;
+      } else {
+        drawH = safeH;
+        drawW = drawH * imgRatio;
+        offsetX = insetLeft + (safeW - drawW) / 2;
+        offsetY = insetTop;
+      }
+      ctx.drawImage(baseImg, offsetX, offsetY, drawW, drawH);
+
+      // Rahmen-Overlay (./assets/rahmen_ludi_latini.png) mit sauberem Fallback
+      try {
+        const frameImg = await loadImageSafe('./assets/rahmen_ludi_latini.png');
+        ctx.drawImage(frameImg, 0, 0, targetW, targetH);
+      } catch (frameErr) {
+        const pad = Math.round(targetW * 0.045);
+        ctx.strokeStyle = '#e6c36a';
+        ctx.lineWidth = Math.max(4, Math.round(pad * 0.16));
+        ctx.strokeRect(pad * 0.35, pad * 0.35, targetW - pad * 0.7, targetH - pad * 0.7);
+      }
+
+      // Rollen-Bezeichnung unten im Rahmen (z.B. "CIVIS ROMANUS - PUER")
+      if (bannerTitle) {
+        const labelText = bannerTitle.toUpperCase();
+        const fontSize = Math.max(18, Math.round(targetW * 0.028));
+        ctx.font = `700 ${fontSize}px Cinzel, Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const pillW = Math.min(targetW * 0.76, ctx.measureText(labelText).width + 52);
+        const pillH = Math.round(fontSize * 1.9);
+        const pillX = (targetW - pillW) / 2;
+        const pillY = Math.round(targetH * 0.895) - pillH / 2;
+
+        ctx.fillStyle = 'rgba(10, 20, 36, 0.90)';
+        ctx.strokeStyle = '#e6c36a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f3d586';
+        ctx.fillText(labelText, targetW / 2, pillY + pillH / 2 + 1);
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+    function openProfileCustomizer() {
+      openModal(`<h3 class="font-roman text-xl font-bold text-[#e6c36a] mb-3">🎨 Dein Arena-Profil</h3><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-1">Vorname</div><div class="flex gap-2"><input id="prof-name" type="text" value="${state.userName || ''}" class="flex-1 p-2.5 rounded-xl border border-slate-600 bg-slate-900 text-white font-semibold text-sm" /><button onclick="state.userName=document.getElementById('prof-name').value.trim()||'Römer'; saveState(); openProfileCustomizer();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">OK</button></div></div><div class="mb-4"><div class="text-xs font-bold text-slate-400 mb-2">Dark-Theme wählen</div><div class="space-y-2">${PROFILE_THEMES.map(t => `<button onclick="state.activeTheme='${t.id}'; saveState(); openProfileCustomizer();" class="w-full p-3 rounded-xl border-2 text-left ${state.activeTheme===t.id ? 'border-[#e6c36a] bg-amber-500/15' : 'border-slate-700 bg-slate-900/50'}"><div class="font-bold text-sm">${t.name}</div><div class="text-[11px] text-slate-400">${t.desc}</div></button>`).join('')}</div></div><button onclick="closeModal(); switchTab(activeTab);" class="btn-roman-cta">Fertig</button>`);
+    }
+
+    function openModal(html) { const o = document.getElementById('modal-overlay'); document.getElementById('modal-box').innerHTML = html; o.classList.remove('hidden'); o.classList.add('flex'); }
+    function closeModal() { const o = document.getElementById('modal-overlay'); o.classList.add('hidden'); o.classList.remove('flex'); }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 65 }, () => ({ x: Math.random() * canvas.width, y: -20, r: Math.random() * 5 + 3, d: Math.random() * 4 + 2, c: ['#f59e0b', '#10b981', '#38bdf8', '#a855f7'][Math.floor(Math.random() * 4)] }));
+      let f = 0;
+      (function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height); pieces.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.fill(); p.y += p.d; }); if (++f < 90) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height); })();
+    }
+
+    window.onload = function () {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      updateHeaderUI(); renderHome();
+      if (isFirstTimeUser) {
+        openModal(`<div class="text-center"><h2 class="font-roman text-2xl font-bold text-[#e6c36a] mb-2">Salve, junger Römer!</h2><p class="text-xs text-slate-300 mb-4">Verrate deinen Vornamen, um deine Latein-Arena zu starten:</p><input id="welcome-name-inp" type="text" placeholder="Dein Vorname" class="w-full p-3.5 rounded-xl border-2 border-[#e6c36a] bg-slate-900 text-center text-white font-bold mb-4" /><button onclick="state.userName=document.getElementById('welcome-name-inp').value.trim()||'Römer'; isFirstTimeUser=false; saveState(); closeModal(); renderHome();" class="btn-roman-cta"><img src="./assets/icon-swords-gold.webp" alt="" onerror="this.onerror=null;this.src='./assets/icon-swords-gold.png';" /><span>Arena betreten</span></button></div>`);
+      }
+    };
+  </script>
+</body>
+</html>
