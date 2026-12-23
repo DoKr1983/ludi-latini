@@ -2061,7 +2061,7 @@
         launchConfetti();
         openRomanMirrorModal();
       } catch (err) {
-        mirrorDraft.statusMsg = `Noch kein Backend-Proxy unter <code>${endpoint}</code> verbunden (es wurden <b>keine</b> Denare abgezogen). Für echte Bildbearbeitung einfach einen Cloudflare/Vercel-Worker anbinden.`;
+        mirrorDraft.statusMsg = `Fehler bei <code>${endpoint}</code>: <b>${String(err?.message || err)}</b> (keine Denare abgezogen).`;
         openRomanMirrorModal();
       }
     }
