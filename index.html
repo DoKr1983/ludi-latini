@@ -43,8 +43,7 @@
       --border-color: #d4a646;
       --accent-primary: #e2b857;
       --accent-glow: rgba(192, 132, 252, 0.22);
-      --theme-hue: 55deg;
-      --theme-overlay: rgba(88, 24, 110, 0.22);
+      --theme-overlay: rgba(88, 24, 110, 0.12);
     }
 
     body.theme-torchlight {
@@ -56,8 +55,7 @@
       --border-color: #e0a64b;
       --accent-primary: #f59e0b;
       --accent-glow: rgba(245, 158, 11, 0.25);
-      --theme-hue: -18deg;
-      --theme-overlay: rgba(180, 95, 20, 0.16);
+      --theme-overlay: rgba(180, 95, 20, 0.08);
     }
 
     body {
@@ -151,10 +149,7 @@
     .btn-roman-cta:active:not(:disabled) { transform: translateY(2px) scale(0.99); }
     .btn-roman-cta img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
 
-    body.theme-purpur .theme-tinted-asset,
-    body.theme-torchlight .theme-tinted-asset {
-      filter: hue-rotate(var(--theme-hue)) saturate(1.08);
-    }
+
 
     /* === MENTOR-BEREICH === */
     .mentor-section-full { margin-left: -14px; margin-right: -14px; }
@@ -738,8 +733,8 @@
       { id: 'h_l2_2b', lesson: 2, tag: 'Lektion 2 • Namenssystem', question: 'Wofür stand bei einem römischen Mann das Praenomen (z. B. Publius)?', options: ['Für den persönlichen Rufnamen.', 'Für den Stamm der Ehefrau.', 'Für den Geburtsort.', 'Für den Rang im Militär.'], correct: 'Für den persönlichen Rufnamen.', explanation: 'Das Praenomen war der Vorname innerhalb der Familie.' },
       { id: 'h_l2_3', lesson: 2, tag: 'Lektion 2 • Haus & Hof', question: 'Wo befand sich im römischen Haus meist das Wasserbecken (Impluvium)?', options: ['Im Atrium', 'In der Culina', 'Im Schlafzimmer', 'Auf dem Dachboden'], correct: 'Im Atrium', explanation: 'Durch die Dachöffnung fiel Regenwasser ins Impluvium im Atrium.' },
       { id: 'h_l2_4', lesson: 2, tag: 'Lektion 2 • Säulenhof', question: 'Was bezeichnet das Peristylium?', options: ['Einen von Säulen umgebenen Innenhof/Garten.', 'Eine öffentliche Thermenanlage.', 'Den Marktplatz der Stadt.', 'Ein römisches Kriegsschiff.'], correct: 'Einen von Säulen umgebenen Innenhof/Garten.', explanation: 'Das Peristylium war der grüne Säulenhof im hinteren Hausteil.' },
-      { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus mit Atrium?', options: ['domus', 'insula', 'taberna', 'latrina'], correct: 'domus', explanation: 'Die domus war das Stadthaus reicher Römer.' },
-      { id: 'h_l1_2', lesson: 1, tag: 'Lektion 1 • Mietshaus', question: 'Was war eine insula im antiken Rom?', options: ['Ein mehrstöckiges Mietshaus für viele Familien.', 'Eine kleine Insel im Tiber.', 'Ein Tempel für Jupiter.', 'Ein Triumphbogen.'], correct: 'Ein mehrstöckiges Mietshaus für viele Familien.', explanation: 'Insulae waren Wohnblöcke, oft ohne eigenes Wasser.' },
+      { id: 'h_l1_1', lesson: 1, tag: 'Lektion 1 • Wohnen', question: 'Wie nannte man ein vornehmes römisches Einfamilienhaus?', options: ['domus', 'insula', 'taberna', 'fauces'], correct: 'domus', explanation: 'Die domus war das vornehme Einfamilienhaus (auf dem Arbeitsblatt: 12–14 Zimmer).' },
+      { id: 'h_l1_2', lesson: 1, tag: 'Lektion 1 • Mietshaus', question: 'Was war eine insula im Vergleich zur domus?', options: ['Ein Mehrfamilienhaus (oft 1–2 Zimmer, lauter, meist Imbiss statt Küche).', 'Ein Landgut mit Säulenhof.', 'Der Eingangsbereich (fauces).', 'Das Arbeitszimmer (tablinum).'], correct: 'Ein Mehrfamilienhaus (oft 1–2 Zimmer, lauter, meist Imbiss statt Küche).', explanation: 'Auf dem Arbeitsblatt: insula = Mehrfamilienhaus, oft 1–2 Zimmer, weniger sauber.' },
       { id: 'h_l1_3', lesson: 1, tag: 'Lektion 1 • Handel', question: 'Was fand man typischerweise in einer taberna?', options: ['Läden, Werkstätten oder Imbissstände.', 'Gerichtsverhandlungen.', 'Gladiatorenkämpfe.', 'Bibliotheken.'], correct: 'Läden, Werkstätten oder Imbissstände.', explanation: 'Tabernae lagen oft straßenseitig an Häusern.' }
     ];
 
@@ -749,16 +744,15 @@
     const DOMUS_IMAGE_SRC = './assets/historie-domus-grundriss.webp';
 
     const DOMUS_HOTSPOTS = [
-      { id: 'vestibulum', num: 1, x: 25, y: 72, la: 'Vestibulum / Ianua', de: 'Eingang & Haustür', desc: 'Durch die große Haustür (ianua) betrat man das Haus.', quiz: 'Wo betraten Besucher von der Straße aus die Stadtvilla?' },
-      { id: 'taberna', num: 2, x: 18, y: 58, la: 'Taberna', de: 'Laden / Werkstatt', desc: 'Straßenseitige Räume, oft an Händler oder Handwerker vermietet.', quiz: 'Welcher Raum war zur Straße hin als Laden vermietet?' },
-      { id: 'atrium', num: 3, x: 38, y: 60, la: 'Atrium', de: 'Empfangshalle', desc: 'Der große Haupt- und Empfangsraum der Familie mit Dachöffnung.', quiz: 'Wie heißt die große Empfangshalle im vorderen Hausteil?' },
-      { id: 'impluvium', num: 4, x: 43, y: 64, la: 'Impluvium', de: 'Regenwasserbecken', desc: 'Flaches Becken in der Mitte des Atriums zum Auffangen von Regenwasser.', quiz: 'Wo wurde das Regenwasser im Atrium aufgefangen?' },
-      { id: 'tablinum', num: 5, x: 48, y: 47, la: 'Tablinum', de: 'Arbeitszimmer', desc: 'Hier bewahrte der Hausherr (pater familias) wichtige Dokumente auf.', quiz: 'In welchem Raum arbeitete der Hausherr?' },
-      { id: 'peristylium', num: 6, x: 64, y: 38, la: 'Peristylium', de: 'Säulenhof & Garten', desc: 'Ruhiger Innenhof mit Säulen, Garten und Brunnen für die Familie.', quiz: 'Wo liegt der von Säulen umgebene Gartenhof?' },
-      { id: 'cubiculum', num: 7, x: 56, y: 74, la: 'Cubiculum', de: 'Schlafzimmer', desc: 'Kleine, einfache Schlafräume rund um den Innenhof.', quiz: 'Tippe auf ein Schlafzimmer (cubiculum).' },
-      { id: 'triclinium', num: 8, x: 65, y: 57, la: 'Triclinium', de: 'Speisezimmer', desc: 'Hier speiste man auf drei Liegen (clinae) rund um einen Tisch.', quiz: 'Wo aß die Familie im Liegen?' },
-      { id: 'culina', num: 9, x: 78, y: 46, la: 'Culina', de: 'Küche', desc: 'Hier bereiteten die Sklaven die Mahlzeiten (cena) am Herd zu.', quiz: 'In welchem Raum wurde gekocht?' },
-      { id: 'latrina', num: 10, x: 84, y: 36, la: 'Latrina', de: 'Toilette', desc: 'Die private Toilette lag meist direkt neben der Küche (Abwasser).', quiz: 'Wo befand sich die Toilette (latrina)?' }
+      { id: 'taberna', num: 1, x: 18, y: 58, la: 'Taberna', de: 'Ladenlokal', desc: 'Ladenlokal zur Straße hin (auf dem Grundriss mit 1 markiert).', quiz: 'Wie heißt das Ladenlokal zur Straße hin?' },
+      { id: 'fauces', num: 2, x: 25, y: 72, la: 'Fauces', de: 'Eingang', desc: 'Eingangsbereich (fauces) ins Stadthaus.', quiz: 'Wie heißt der Eingangsbereich des Stadthauses?' },
+      { id: 'atrium', num: 3, x: 38, y: 60, la: 'Atrium', de: 'Empfangshalle', desc: 'Große Empfangshalle im vorderen Hausteil (mit Wasserbecken).', quiz: 'Wie heißt die Empfangshalle im vorderen Hausteil?' },
+      { id: 'tablinum', num: 4, x: 48, y: 47, la: 'Tablinum', de: 'Arbeitszimmer', desc: 'Arbeitszimmer des Hausherrn zwischen Atrium und Peristyl.', quiz: 'In welchem Raum arbeitete der Hausherr?' },
+      { id: 'peristylium', num: 5, x: 64, y: 38, la: 'Peristylium', de: 'Peristyl (Säulenhof)', desc: 'Von Säulen umgebener Innenhof (Peristyl / peristylium).', quiz: 'Wie heißt der Säulenhof im hinteren Teil?' },
+      { id: 'triclinium', num: 6, x: 65, y: 57, la: 'Triclinium', de: 'Speisezimmer', desc: 'Speisezimmer, in dem gemeinsam gegessen wurde.', quiz: 'Wie heißt das Speisezimmer?' },
+      { id: 'culina', num: 7, x: 78, y: 46, la: 'Culina', de: 'Küche', desc: 'Küche, in der die Mahlzeiten zubereitet wurden.', quiz: 'In welchem Raum wurde gekocht?' },
+      { id: 'latrina', num: 8, x: 84, y: 36, la: 'Latrina', de: 'Toilette', desc: 'Toilette (latrina) im hinteren Bereich des Hauses.', quiz: 'Wie heißt die Toilette?' },
+      { id: 'cubiculum', num: 9, x: 56, y: 74, la: 'Cubiculum', de: 'Zimmer', desc: 'Zimmer / Wohn- bzw. Schlafraum (cubiculum).', quiz: 'Wie heißt das Zimmer (9)?' }
     ];
 
     const ROMAN_CLOTHING_DB = [
@@ -965,6 +959,8 @@
         activeTheme: 'theme_schiefer',
         vocabProgress: {},
         verbMastery: {},
+        domusMastery: {},
+        clothingMastery: {},
         weekKey: getMondayWeekKey(),
         weeklyStats: { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] },
         dailyStats: { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 },
@@ -992,6 +988,8 @@
           activeTheme: ['theme_schiefer', 'theme_purpur', 'theme_torchlight'].includes(parsed.activeTheme) ? parsed.activeTheme : 'theme_schiefer',
           vocabProgress: parsed.vocabProgress || {},
           verbMastery: parsed.verbMastery || {},
+          domusMastery: parsed.domusMastery || {},
+          clothingMastery: parsed.clothingMastery || {},
           weeklyStats: { ...base.weeklyStats, ...(parsed.weeklyStats || {}) },
           dailyStats: { ...base.dailyStats, ...(parsed.dailyStats || {}) },
           vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : base.vouchers,
@@ -1160,17 +1158,19 @@
 
       const histories = shuffle(HISTORY_QUESTIONS).slice(0, 1).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
 
-      // Domus-Grundriss-Aufgabe (50% Multiple Choice / 50% Freitext DE oder LA)
+      // Domus-Grundriss-Aufgabe (2-stufig: 3x MC -> Freitext)
       const domusTarget = shuffle(DOMUS_HOTSPOTS)[0];
-      const domusIsInput = Math.random() < 0.5;
+      const domusCount = (state.domusMastery && state.domusMastery[domusTarget.id]) || 0;
+      const domusIsInput = domusCount >= 3;
       const domusWrong = shuffle(DOMUS_HOTSPOTS.filter(h => h.id !== domusTarget.id)).slice(0, 3);
       const domusAccepted = [
         ...domusTarget.la.split('/').map(s => s.trim()),
-        ...domusTarget.de.split(/[/&]/).map(s => s.trim())
+        ...domusTarget.de.split(/[/&()]/).map(s => s.trim())
       ].filter(Boolean);
       const domusTask = {
         category: 'domus_pin',
         subType: domusIsInput ? 'input' : 'mc',
+        stageCount: domusCount,
         target: domusTarget,
         options: shuffle([`${domusTarget.la} (${domusTarget.de})`, ...domusWrong.map(w => `${w.la} (${w.de})`)]),
         correct: `${domusTarget.la} (${domusTarget.de})`,
@@ -1178,12 +1178,22 @@
         explanation: `Der markierte Raum ist: <b>${domusTarget.la}</b> (${domusTarget.de}). ${domusTarget.desc}`
       };
 
-      // Kleidung Bild-Beschriftung (großes Bild mit Freitextfeldern)
+      // Kleidung Bild-Aufgabe (2-stufig: 3x MC -> Freitext)
       const clothingType = shuffle(CLOTHING_LABEL_DB)[0];
+      const clothingPart = shuffle(clothingType.parts)[0];
+      const clothingCount = (state.clothingMastery && state.clothingMastery[clothingType.id]) || 0;
+      const clothingIsInput = clothingCount >= 3;
+      const allPartsPool = CLOTHING_LABEL_DB.flatMap(p => p.parts).filter(pt => pt.key !== clothingPart.key);
+      const clothingDistractors = shuffle(allPartsPool).slice(0, 3).map(pt => pt.display);
       const clothingLabelTask = {
         category: 'clothing_label',
+        subType: clothingIsInput ? 'input' : 'mc',
+        stageCount: clothingCount,
         person: clothingType,
-        explanation: `${clothingType.name}: ${clothingType.parts.map(p => `<b>${p.display}</b>`).join(', ')}.`
+        part: clothingPart,
+        options: shuffle([clothingPart.display, ...clothingDistractors]),
+        correct: clothingPart.display,
+        explanation: `${clothingType.name}: Pin ${clothingType.parts.findIndex(x => x.key === clothingPart.key) + 1} ist <b>${clothingPart.display}</b>.`
       };
 
       // Kleidung Textfrage (Mehrfachauswahl: welche Person(en) trugen ...?)
@@ -1258,8 +1268,12 @@
           bodyHtml += `<input id="task-inp" type="text" placeholder="Pronomen eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
         }
       } else if (t.category === 'domus_pin') {
+        const stageBadge = t.subType === 'input' ? 'Stufe 2 • Freitext' : `Stufe 1 • Auswahl (${Math.min(t.stageCount || 0, 3)}/3)`;
         bodyHtml = `
-          <p class="text-xs font-bold uppercase text-amber-400 mb-1">Stadtvilla (Domus) • Raum erkennen</p>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <p class="text-xs font-bold uppercase text-amber-400">Leben im alten Rom • Raum erkennen</p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-amber-200">${stageBadge}</span>
+          </div>
           <h2 class="text-lg font-bold mb-3 text-white">Wie heißt der markierte Raum auf dem Grundriss?</h2>
           <div class="atlas-stage mb-4">
             <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
@@ -1271,19 +1285,24 @@
           bodyHtml += `<input id="task-inp" type="text" placeholder="Deutsch oder Latein eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
         }
       } else if (t.category === 'clothing_label') {
+        const stageBadge = t.subType === 'input' ? 'Stufe 2 • Freitext' : `Stufe 1 • Auswahl (${Math.min(t.stageCount || 0, 3)}/3)`;
+        const pinIdx = t.person.parts.findIndex(x => x.key === t.part.key);
         bodyHtml = `
-          <p class="text-xs font-bold uppercase text-sky-300 mb-1">Kleidung • Bild beschriften</p>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <p class="text-xs font-bold uppercase text-sky-300">Kleidung • Pin bestimmen</p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-sky-200">${stageBadge}</span>
+          </div>
           <h2 class="text-lg font-bold mb-1 text-white">${t.person.name}</h2>
-          <p class="text-xs text-slate-400 mb-3">Trage die passenden Kleidungsstücke (Latein oder Deutsch) direkt in die Felder ein:</p>
+          <p class="text-xs text-slate-400 mb-3">Was zeigt der markierte Pin (${pinIdx + 1})?</p>
           <div class="clothing-stage mb-4">
             <img src="${t.person.img}" alt="${t.person.name}" class="w-full h-auto block" />
-            ${t.person.parts.map((p, idx) => `
-              <div class="clothing-label-wrap" style="left:${p.x}%; top:${p.y}%;">
-                <input id="cl-inp-${idx}" type="text" placeholder="${idx + 1}. ?" class="clothing-label-input" autocomplete="off" />
-              </div>
-            `).join('')}
-          </div>
-          <button onclick="submitClothingLabel()" class="btn-roman-cta">✓ Prüfen</button>`;
+            <div class="hotspot-pin quiz-target" style="left:${t.part.x}%; top:${t.part.y}%;">${pinIdx + 1}</div>
+          </div>`;
+        if (t.subType === 'mc') {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-sky-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        } else {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Lateinischen Begriff eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitClothingInput()" /><button onclick="submitClothingInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        }
       } else if (t.category === 'clothing_multi') {
         bodyHtml = `
           <p class="text-xs font-bold uppercase text-purple-300 mb-1">Kleidung • Wer trug was?</p>
@@ -1344,7 +1363,30 @@
       const ok = t.options[optIdx] === (t.correctAnswer || t.correct);
       if (t.vocabId) recordVocabResult(t.vocabId, ok);
       if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      if (t.category === 'domus_pin' && ok && t.target) {
+        state.domusMastery[t.target.id] = (state.domusMastery[t.target.id] || 0) + 1;
+      }
+      if (t.category === 'clothing_label' && ok && t.person) {
+        state.clothingMastery[t.person.id] = (state.clothingMastery[t.person.id] || 0) + 1;
+      }
       showFeedback(ok, ok ? 'Optime! Richtig!' : 'Nicht ganz richtig', t.explanation);
+    }
+
+    function submitClothingInput() {
+      if (currentSession.answered) return;
+      const inp = document.getElementById('task-inp');
+      if (!inp || !inp.value.trim()) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const val = normalizeLatin(inp.value);
+      const accepted = (t.part && t.part.accepted) ? t.part.accepted : [t.correct];
+      const ok = accepted.some(a => {
+        const na = normalizeLatin(a);
+        return val === na || (na.length >= 4 && levenshtein(val, na) === 1);
+      });
+      if (ok && t.person) {
+        state.clothingMastery[t.person.id] = (state.clothingMastery[t.person.id] || 0) + 1;
+      }
+      showFeedback(ok, ok ? 'Stark! Richtig!' : 'Leider daneben', t.explanation);
     }
 
     function submitTaskInput() {
@@ -1360,6 +1402,9 @@
       }
       if (t.vocabId) recordVocabResult(t.vocabId, ok);
       if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      if (t.category === 'domus_pin' && ok && t.target) {
+        state.domusMastery[t.target.id] = (state.domusMastery[t.target.id] || 0) + 1;
+      }
       showFeedback(ok, ok ? 'Stark! Richtig!' : 'Leider daneben', t.explanation);
     }
 
@@ -1624,10 +1669,10 @@
 
           <!-- NEUER HISTORIE-ATLAS EINSTIEG -->
           <div onclick="switchTab('atlas')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
-            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Historie-Atlas • Neu</div>
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Leben im alten Rom • Neu</div>
             <div class="flex items-center justify-between gap-3 mt-1">
               <div class="flex items-center gap-3 min-w-0">
-                <img src="./assets/icon-historie.webp" alt="Historie-Atlas" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>🏛️</span>'" />
+                <img src="./assets/icon-historie.webp" alt="Leben im alten Rom" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>🏛️</span>'" />
                 <div class="min-w-0">
                   <div class="font-bold text-sm text-white leading-snug">Stadtvilla &amp; Römische Kleidung</div>
                   <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss &amp; Bildkarten zum Entdecken</div>
@@ -1731,7 +1776,7 @@
         <div class="space-y-4 animate-pop pt-2">
           <div class="flex items-center justify-between gap-2">
             <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl card-surface text-xs font-bold">← Arena</button>
-            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Historie-Atlas</h2>
+            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Leben im alten Rom</h2>
             <span class="w-14"></span>
           </div>
 
@@ -2628,7 +2673,7 @@
     window.onload = function () {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
       if (isChristmasWindow() && state.streak > 0) {
-        state.lastActiveDate = getTodayStr();
+        state.streakProtectedUntil = '2026-12-26';
         saveState();
       }
       updateHeaderUI(); renderHome();
