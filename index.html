@@ -760,40 +760,77 @@
         id: 'civis',
         name: 'Römischer Bürger',
         la: 'Civis / Togatus',
-        img: './assets/kleidung-civis.webp',
-        items: 'Toga, Tunica, Calcei',
+        img: './assets/kleidung-civis-toga.webp',
+        layers: [
+          { id: 'base', label: 'Schicht 1: Basis', img: './assets/kleidung-civis-base.webp', desc: 'Direkt auf der Haut trugen Männer den Lendenschurz (subligar).' },
+          { id: 'tunica', label: 'Schicht 2: Tunica', img: './assets/kleidung-civis-tunica.webp', desc: 'Darüber kam die gegürtete Tunica als bequeme Alltagskleidung.' },
+          { id: 'toga', label: 'Schicht 3: Toga', img: './assets/kleidung-civis-toga.webp', desc: 'Bei offiziellen Anlässen legten freie Bürger die große weiße Toga über die Tunica und trugen geschlossene Schuhe (calcei).' }
+        ],
+        items: 'Toga, Tunica, Subligar, Calcei',
         desc: 'Freie römische Bürger trugen bei offiziellen Anlässen die große weiße Toga über der Tunica und geschlossene Schuhe (calcei).'
       },
       {
         id: 'matrona',
         name: 'Römische Frau',
         la: 'Matrona',
-        img: './assets/kleidung-matrona.webp',
-        items: 'Stola, Palla, Tunica',
-        desc: 'Verheiratete Frauen trugen über der Tunica das lange Gewand (stola) und draußen den großen Umhang/Schal (palla).'
+        img: './assets/kleidung-matrona-vestis.webp',
+        layers: [
+          { id: 'base', label: 'Schicht 1: Basis', img: './assets/kleidung-matrona-base.webp', desc: 'Als Unterwäsche trugen Frauen ein Brustband (strophium) und einen Lendenschurz (subligar).' },
+          { id: 'tunica', label: 'Schicht 2: Tunica', img: './assets/kleidung-matrona-tunica.webp', desc: 'Darüber trugen sie eine knöchellange, oft gegürtete Tunica.' },
+          { id: 'vestis', label: 'Schicht 3: Vestis', img: './assets/kleidung-matrona-vestis.webp', desc: 'Das Übergewand (vestis – bei verheirateten Frauen oft auch Stola genannt) wurde mit einem großen Umhang (palla) und einer Fibel (fibula) getragen.' }
+        ],
+        items: 'Vestis (Stola), Palla, Tunica, Fibula',
+        desc: 'Verheiratete Frauen trugen über der Tunica das lange Gewand (vestis, oft auch Stola genannt) und draußen den großen Umhang (palla).'
       },
       {
         id: 'puer',
-        name: 'Römisches Kind',
+        name: 'Römischer Junge',
         la: 'Puer',
-        img: './assets/kleidung-puer.webp',
-        items: 'Tunica, Bulla, Soleae',
-        desc: 'Freigeborene Jungen trugen eine Tunica und das goldene Schutzamulett (bulla) um den Hals.'
+        img: './assets/kleidung-puer-toga.webp',
+        layers: [
+          { id: 'base', label: 'Schicht 1: Basis', img: './assets/kleidung-puer-base.webp', desc: 'Im Sommer oder als Unterwäsche trugen Jungen den Lendenschurz (subligar).' },
+          { id: 'tunica', label: 'Schicht 2: Tunica', img: './assets/kleidung-puer-tunica.webp', desc: 'Im Alltag trugen freigeborene Jungen eine Tunica und das goldene Schutzamulett (bulla) um den Hals.' },
+          { id: 'toga', label: 'Schicht 3: Toga praetexta', img: './assets/kleidung-puer-toga.webp', desc: 'Zu feierlichen Anlässen trugen freigeborene Bürgerkinder die toga praetexta mit Purpurstreifen.' }
+        ],
+        items: 'Toga praetexta, Tunica, Bulla, Soleae',
+        desc: 'Freigeborene Jungen trugen im Alltag eine Tunica mit der goldenen Bulla, an Festtagen die Toga praetexta.'
+      },
+      {
+        id: 'puella',
+        name: 'Römisches Mädchen',
+        la: 'Puella',
+        img: './assets/kleidung-puella-palla.webp',
+        layers: [
+          { id: 'base', label: 'Schicht 1: Basis', img: './assets/kleidung-puella-base.webp', desc: 'Als Unterwäsche dienten Lendenschurz (subligar) und Brustband (strophium), dazu das Schutzamulett.' },
+          { id: 'tunica', label: 'Schicht 2: Tunica', img: './assets/kleidung-puella-tunica.webp', desc: 'Im Alltag trugen Mädchen eine schlichte, gegürtete Tunica und das Schutzamulett.' },
+          { id: 'palla', label: 'Schicht 3: Palla', img: './assets/kleidung-puella-palla.webp', desc: 'Über derselben Tunica trugen sie draußen oder bei Kälte einen Umhang (palla), gehalten von einer Fibel (fibula).' }
+        ],
+        items: 'Tunica, Palla, Fibula, Amulett, Soleae',
+        desc: 'Römische Mädchen trugen im Alltag eine gegürtete Tunica und draußen einen Umhang (palla) – die Stola war verheirateten Frauen vorbehalten.'
       },
       {
         id: 'servus',
         name: 'Sklave / Arbeiter',
         la: 'Servus',
-        img: './assets/kleidung-servus.webp',
-        items: 'Kurze Tunica, Soleae',
+        img: './assets/kleidung-servus-tunica.webp',
+        layers: [
+          { id: 'base', label: 'Schicht 1: Basis', img: './assets/kleidung-servus-base.webp', desc: 'Bei schwerer körperlicher Arbeit trugen Sklaven oft nur den Lendenschurz (subligar).' },
+          { id: 'tunica', label: 'Schicht 2: Arbeits-Tunica', img: './assets/kleidung-servus-tunica.webp', desc: 'Im Alltag trugen Sklaven eine einfache, kurze Arbeits-Tunica und schlichte Sandalen (soleae) – keine Toga!' }
+        ],
+        items: 'Kurze Tunica, Subligar, Soleae',
         desc: 'Sklaven trugen eine einfache, kurze Arbeits-Tunica und schlichte Sandalen (soleae) – keine Toga!'
       },
       {
         id: 'gladiator',
         name: 'Gladiator',
         la: 'Gladiator',
-        img: './assets/kleidung-gladiator.webp',
-        items: 'Galea, Scutum, Gladius',
+        img: './assets/kleidung-gladiator-voll.webp',
+        layers: [
+          { id: 'base', label: 'Schicht 1: Basis', img: './assets/kleidung-gladiator-base.webp', desc: 'Unter der Ausrüstung trug der Gladiator den Lendenschurz (subligar) mit einem breiten Gürtel (balteus).' },
+          { id: 'ruestung', label: 'Schicht 2: Schutz', img: './assets/kleidung-gladiator-ruestung.webp', desc: 'Zur Kampfausrüstung gehörten der Armschutz (manica) und Beinschienen.' },
+          { id: 'voll', label: 'Schicht 3: Vollständig', img: './assets/kleidung-gladiator-voll.webp', desc: 'Voll ausgerüstet kämpfte er mit Helm (galea), großem Schild (scutum) und Kurzschwert (gladius).' }
+        ],
+        items: 'Galea, Manica, Scutum, Gladius',
         desc: 'Kämpfer in der Arena trugen Schutzausrüstung wie Helm (galea), Armschutz (manica), Schild (scutum) und Kurzschwert (gladius).'
       }
     ];
@@ -802,7 +839,7 @@
       {
         id: 'civis',
         name: 'Römischer Bürger (Civis)',
-        img: './assets/kleidung-civis.webp',
+        img: './assets/kleidung-civis-toga.webp',
         parts: [
           { key: 'toga', x: 30, y: 42, display: 'Toga', accepted: ['toga'] },
           { key: 'tunica', x: 68, y: 54, display: 'Tunica', accepted: ['tunica', 'tunika'] },
@@ -812,27 +849,39 @@
       {
         id: 'matrona',
         name: 'Römische Frau (Matrona)',
-        img: './assets/kleidung-matrona.webp',
+        img: './assets/kleidung-matrona-vestis.webp',
         parts: [
           { key: 'palla', x: 30, y: 36, display: 'Palla', accepted: ['palla', 'umhang', 'schal'] },
-          { key: 'stola', x: 66, y: 58, display: 'Stola', accepted: ['stola', 'kleid', 'gewand'] },
+          { key: 'vestis', x: 66, y: 58, display: 'Vestis', accepted: ['vestis', 'stola', 'kleid', 'gewand'] },
           { key: 'tunica', x: 52, y: 84, display: 'Tunica', accepted: ['tunica', 'tunika'] }
         ]
       },
       {
         id: 'puer',
-        name: 'Römisches Kind (Puer)',
-        img: './assets/kleidung-puer.webp',
+        name: 'Römischer Junge (Puer)',
+        img: './assets/kleidung-puer-toga.webp',
         parts: [
-          { key: 'bulla', x: 52, y: 28, display: 'Bulla', accepted: ['bulla', 'amulett', 'schutzamulett'] },
-          { key: 'tunica', x: 50, y: 54, display: 'Tunica', accepted: ['tunica', 'tunika'] },
-          { key: 'soleae', x: 50, y: 88, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
+          { key: 'bulla', x: 50, y: 30, display: 'Bulla', accepted: ['bulla', 'amulett', 'schutzamulett'] },
+          { key: 'toga_praetexta', x: 34, y: 48, display: 'Toga praetexta', accepted: ['toga praetexta', 'toga'] },
+          { key: 'tunica', x: 64, y: 58, display: 'Tunica', accepted: ['tunica', 'tunika'] },
+          { key: 'soleae', x: 50, y: 89, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
+        ]
+      },
+      {
+        id: 'puella',
+        name: 'Römisches Mädchen (Puella)',
+        img: './assets/kleidung-puella-palla.webp',
+        parts: [
+          { key: 'palla', x: 62, y: 38, display: 'Palla', accepted: ['palla', 'umhang', 'schal'] },
+          { key: 'fibula', x: 39, y: 24, display: 'Fibula', accepted: ['fibula', 'fibel', 'spange'] },
+          { key: 'tunica', x: 48, y: 66, display: 'Tunica', accepted: ['tunica', 'tunika'] },
+          { key: 'soleae', x: 50, y: 89, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
         ]
       },
       {
         id: 'servus',
         name: 'Sklave / Arbeiter (Servus)',
-        img: './assets/kleidung-servus.webp',
+        img: './assets/kleidung-servus-tunica.webp',
         parts: [
           { key: 'tunica', x: 52, y: 52, display: 'Tunica', accepted: ['tunica', 'tunika', 'kurze tunica', 'arbeits-tunica'] },
           { key: 'soleae', x: 50, y: 88, display: 'Soleae', accepted: ['soleae', 'sandalen'] }
@@ -841,7 +890,7 @@
       {
         id: 'gladiator',
         name: 'Gladiator',
-        img: './assets/kleidung-gladiator.webp',
+        img: './assets/kleidung-gladiator-voll.webp',
         parts: [
           { key: 'galea', x: 50, y: 18, display: 'Galea', accepted: ['galea', 'helm'] },
           { key: 'manica', x: 26, y: 44, display: 'Manica', accepted: ['manica', 'armschutz'] },
@@ -852,17 +901,18 @@
     ];
 
     const CLOTHING_TEXT_QUESTIONS = [
-      { id: 'ct_toga', item: 'Toga', correctIds: ['civis'], explanation: 'Die weiße Toga durften nur freie römische Bürger (civis) bei offiziellen Anlässen tragen.' },
-      { id: 'ct_stola', item: 'Stola', correctIds: ['matrona'], explanation: 'Die Stola war das lange Gewand der verheirateten römischen Frau (matrona).' },
-      { id: 'ct_palla', item: 'Palla', correctIds: ['matrona'], explanation: 'Die Palla war der große Umhang/Schal der römischen Frau (matrona).' },
-      { id: 'ct_bulla', item: 'Bulla', correctIds: ['puer'], explanation: 'Die goldene Bulla war das Schutzamulett freigeborener römischer Jungen (puer).' },
-      { id: 'ct_calcei', item: 'Calcei', correctIds: ['civis'], explanation: 'Calcei waren die geschlossenen Schuhe freier römischer Bürger zur Toga.' },
-      { id: 'ct_tunica', item: 'Tunica', correctIds: ['civis', 'matrona', 'puer', 'servus'], explanation: 'Die Tunica war das Grundkleidungsstück fast aller Römer (Bürger, Frauen, Kinder und Sklaven).' },
-      { id: 'ct_soleae', item: 'Soleae', correctIds: ['puer', 'servus'], explanation: 'Soleae (schlichte Sandalen) wurden u. a. von Kindern und Sklaven getragen.' },
-      { id: 'ct_galea', item: 'Galea', correctIds: ['gladiator'], explanation: 'Die Galea (Helm) gehörte zur Schutzausrüstung des Gladiators.' },
-      { id: 'ct_manica', item: 'Manica', correctIds: ['gladiator'], explanation: 'Die Manica war der Armschutz des Gladiators.' },
-      { id: 'ct_scutum', item: 'Scutum', correctIds: ['gladiator'], explanation: 'Das Scutum (Schild) nutzte der Gladiator in der Arena.' },
-      { id: 'ct_gladius', item: 'Gladius', correctIds: ['gladiator'], explanation: 'Der Gladius (Kurzschwert) war die Waffe des Gladiators.' }
+      { id: 'ct_toga', item: 'Toga (weiß)', correctIds: ['civis'], explanation: 'Die weiße Toga virilis durften nur freie römische Bürger (civis) bei offiziellen Anlässen tragen.' },
+      { id: 'ct_toga_praetexta', item: 'Toga praetexta (mit Purpurstreifen)', correctIds: ['puer'], explanation: 'Die toga praetexta mit Purpurstreifen trugen freigeborene römische Jungen (puer) zu feierlichen Anlässen.' },
+      { id: 'ct_vestis', item: 'Vestis / Stola', correctIds: ['matrona'], explanation: 'Die Stola (auch allgemein als vestis bezeichnet) war das lange Übergewand der verheirateten römischen Frau (matrona).' },
+      { id: 'ct_palla', item: 'Palla (Umhang)', correctIds: ['matrona', 'puella'], explanation: 'Die Palla war ein großer Umhang/Schal, den Frauen (matrona) und draußen auch Mädchen (puella) trugen.' },
+      { id: 'ct_bulla', item: 'Bulla (goldenes Amulett)', correctIds: ['puer'], explanation: 'Die goldene Bulla war das Schutzamulett freigeborener römischer Jungen (puer).' },
+      { id: 'ct_calcei', item: 'Calcei (geschlossene Schuhe)', correctIds: ['civis'], explanation: 'Calcei waren die geschlossenen Schuhe freier römischer Bürger zur Toga.' },
+      { id: 'ct_tunica', item: 'Tunica', correctIds: ['civis', 'matrona', 'puer', 'puella', 'servus'], explanation: 'Die Tunica war das Grundkleidungsstück fast aller Römer (Bürger, Frauen, Kinder und Sklaven).' },
+      { id: 'ct_soleae', item: 'Soleae (Sandalen)', correctIds: ['puer', 'puella', 'servus'], explanation: 'Soleae (schlichte Sandalen) wurden u. a. von Kindern (puer, puella) und Sklaven (servus) getragen.' },
+      { id: 'ct_galea', item: 'Galea (Helm)', correctIds: ['gladiator'], explanation: 'Die Galea (Helm) gehörte zur Schutzausrüstung des Gladiators.' },
+      { id: 'ct_manica', item: 'Manica (Armschutz)', correctIds: ['gladiator'], explanation: 'Die Manica war der Armschutz des Gladiators.' },
+      { id: 'ct_scutum', item: 'Scutum (Schild)', correctIds: ['gladiator'], explanation: 'Das Scutum (Schild) nutzte der Gladiator in der Arena.' },
+      { id: 'ct_gladius', item: 'Gladius (Kurzschwert)', correctIds: ['gladiator'], explanation: 'Der Gladius (Kurzschwert) war die Waffe des Gladiators.' }
     ];
 
     /*************************************************************************
@@ -1699,7 +1749,7 @@
                 <span class="w-12 h-12 rounded-full bg-amber-500/20 border border-[#e6c36a]/60 flex items-center justify-center text-2xl shrink-0">🪞</span>
                 <div class="min-w-0">
                   <div class="font-bold text-sm text-white leading-snug">Zieh dir römische Kleidung an</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">Ganzkörperfoto hochladen • 5 Rollen • 400 Denare</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Ganzkörperfoto hochladen • 6 Rollen • 400 Denare</div>
                 </div>
               </div>
               <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Öffnen →</span>
@@ -1868,10 +1918,13 @@
 
    const CLOTHING_PART_INFO = {
       toga: { de: 'Weißes Übergewand', desc: 'Die große weiße Toga war das Erkennungszeichen freier römischer Bürger bei offiziellen Anlässen.' },
+      toga_praetexta: { de: 'Festtagstoga mit Purpurstreifen', desc: 'Die toga praetexta war die weiße Toga mit Purpurstreifen, die freigeborene Jungen zu feierlichen Anlässen trugen.' },
       tunica: { de: 'Unter- / Grundgewand', desc: 'Die Tunica war das bequeme Alltagskleidungsstück fast aller Römer (oft mit Gürtel getragen).' },
       calcei: { de: 'Geschlossene Schuhe', desc: 'Feste, geschlossene Lederschuhe, die freie Bürger zur Toga trugen.' },
-      palla: { de: 'Umhang / Schal', desc: 'Ein großer, oft bunt gewebter Umhang, den verheiratete Frauen draußen über Kopf und Schultern legten.' },
+      palla: { de: 'Umhang / Schal', desc: 'Ein großer Umhang, den Frauen und Mädchen draußen über den Schultern oder über dem Kopf trugen.' },
+      vestis: { de: 'Übergewand (oft Stola genannt)', desc: 'Als vestis bezeichnete man allgemein das Gewand. Bei verheirateten Frauen (matronae) trug man darüber die Stola als Zeichen des Ehestands.' },
       stola: { de: 'Langes Kleid / Gewand', desc: 'Das knöchellange, feine Gewand einer verheirateten römischen Frau (matrona).' },
+      fibula: { de: 'Gewandnadel / Spange', desc: 'Eine Metallspange (fibula), mit der der Umhang (palla) an der Schulter zusammengehalten wurde.' },
       bulla: { de: 'Goldenes Schutzamulett', desc: 'Ein rundes Amulett um den Hals, das freigeborene Jungen vor bösen Geistern schützen sollte.' },
       soleae: { de: 'Sandalen', desc: 'Schlichte Ledersandalen, die im Haus oder von Kindern und Sklaven getragen wurden.' },
       galea: { de: 'Helm', desc: 'Der schützende Metallhelm eines Gladiators in der Arena.' },
@@ -1882,9 +1935,10 @@
 
     let clothingModalPersonId = null;
     let clothingModalPartKey = null;
+    let clothingModalLayerIdx = null;
     let clothingModalAnimate = false;
 
-    function openClothingInteractiveModal(personId, partKey = null) {
+    function openClothingInteractiveModal(personId, partKey = null, layerIdx = null) {
       const personMeta = ROMAN_CLOTHING_DB.find(c => c.id === personId);
       const labelMeta = CLOTHING_LABEL_DB.find(c => c.id === personId);
       if (!personMeta || !labelMeta) return;
@@ -1895,45 +1949,73 @@
       clothingModalPartKey = partKey || labelMeta.parts[0].key;
       clothingModalAnimate = !!partChanged;
 
+      const layers = Array.isArray(personMeta.layers) ? personMeta.layers : [];
+      if (personChanged || clothingModalLayerIdx === null) {
+        clothingModalLayerIdx = layers.length ? layers.length - 1 : 0;
+      }
+      if (layerIdx !== null && layerIdx >= 0 && layerIdx < layers.length) {
+        clothingModalLayerIdx = layerIdx;
+      }
+      const activeLayer = layers[clothingModalLayerIdx] || { img: personMeta.img, label: 'Gesamtansicht', desc: personMeta.desc };
+      const isTopLayer = !layers.length || clothingModalLayerIdx === layers.length - 1;
+
       const activeIdx = Math.max(0, labelMeta.parts.findIndex(p => p.key === clothingModalPartKey));
       const activePart = labelMeta.parts[activeIdx];
       const partInfo = CLOTHING_PART_INFO[activePart.key] || { de: 'Kleidungsstück', desc: personMeta.desc };
       const animClass = clothingModalAnimate ? 'room-desc-animate' : '';
       clothingModalAnimate = false;
 
-      const pinsHtml = labelMeta.parts.map((p, idx) => {
+      const pinsHtml = isTopLayer ? labelMeta.parts.map((p, idx) => {
         const isActive = p.key === clothingModalPartKey;
-        return `<button type="button" onclick="openClothingInteractiveModal('${personId}', '${p.key}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${p.x}%; top:${p.y}%;" title="${p.display}">${idx + 1}</button>`;
-      }).join('');
+        return `<button type="button" onclick="openClothingInteractiveModal('${personId}', '${p.key}', ${clothingModalLayerIdx})" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${p.x}%; top:${p.y}%;" title="${p.display}">${idx + 1}</button>`;
+      }).join('') : '';
+
+      const layerTabsHtml = layers.length > 1 ? `
+        <div class="grid grid-cols-${layers.length} gap-1">
+          ${layers.map((l, idx) => `
+            <button type="button" onclick="openClothingInteractiveModal('${personId}', '${clothingModalPartKey}', ${idx})" class="py-1.5 px-1 rounded-lg text-[10px] font-bold border transition ${idx === clothingModalLayerIdx ? 'bg-amber-500 text-slate-950 border-amber-300' : 'bg-slate-900/60 border-slate-700 text-slate-300'}">
+              ${l.label.replace('Schicht ', 'S')}
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
 
       openModal(`
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="font-roman text-base font-bold text-[#e6c36a] leading-tight">${personMeta.name}</h3>
-              <p class="text-[11px] text-slate-400">${personMeta.la} • Tippe auf eine Zahl im Bild</p>
+              <p class="text-[11px] text-slate-400">${personMeta.la} • ${isTopLayer ? 'Tippe auf eine Zahl im Bild' : 'Schichten-Ansicht'}</p>
             </div>
             <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">✕</button>
           </div>
 
+          ${layerTabsHtml}
+
           <div class="clothing-stage">
-            <img src="${personMeta.img}" alt="${personMeta.name}" class="w-full h-auto block" />
+            <img src="${activeLayer.img}" alt="${personMeta.name} – ${activeLayer.label}" class="w-full h-auto block" />
             ${pinsHtml}
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-900/85 border border-[#e6c36a]/40 ${animClass}">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-roman font-bold text-base text-[#e6c36a]">${activeIdx + 1}. ${activePart.display}</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300">${partInfo.de}</span>
+          ${isTopLayer ? `
+            <div class="p-3.5 rounded-xl bg-slate-900/85 border border-[#e6c36a]/40 ${animClass}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-roman font-bold text-base text-[#e6c36a]">${activeIdx + 1}. ${activePart.display}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300">${partInfo.de}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${partInfo.desc}</p>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${partInfo.desc}</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-1.5">
-            ${labelMeta.parts.map((p, idx) => `
-              <button type="button" onclick="openClothingInteractiveModal('${personId}', '${p.key}')" class="text-left px-2.5 py-2 rounded-lg text-[11px] font-semibold border transition ${p.key === clothingModalPartKey ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${idx + 1}. ${p.display}</button>
-            `).join('')}
-          </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${labelMeta.parts.map((p, idx) => `
+                <button type="button" onclick="openClothingInteractiveModal('${personId}', '${p.key}', ${clothingModalLayerIdx})" class="text-left px-2.5 py-2 rounded-lg text-[11px] font-semibold border transition ${p.key === clothingModalPartKey ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${idx + 1}. ${p.display}</button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="p-3.5 rounded-xl bg-slate-900/85 border border-[#e6c36a]/40">
+              <div class="font-roman font-bold text-sm text-[#e6c36a] mb-1">${activeLayer.label}</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${activeLayer.desc}</p>
+            </div>
+          `}
 
           <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
         </div>
@@ -2329,8 +2411,9 @@
     }
     const ROMAN_MIRROR_ROLES = [
       { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
-      { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Stola, Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long stola over a tunic, draped palla shawl).' },
-      { id: 'puer', label: 'Puer (Kind)', bannerTitle: 'CIVIS ROMANUS - PUER', hint: 'Tunica, Bulla, Soleae', prompt: 'Dress the child in authentic ancient Roman boy attire (knee-length linen tunic with red clavus stripe, golden bulla amulet on a cord, soleae sandals).' },
+      { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Vestis (Stola), Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long vestis/stola over a tunic, draped palla shawl with a fibula clasp).' },
+      { id: 'puer', label: 'Puer (Junge)', bannerTitle: 'CIVIS ROMANUS - PUER', hint: 'Tunica, Bulla, Toga praetexta', prompt: 'Dress the child in authentic ancient Roman boy attire (knee-length linen tunic, golden bulla amulet on a cord, optional white toga praetexta with purple border, soleae sandals).' },
+      { id: 'puella', label: 'Puella (Mädchen)', bannerTitle: 'PUELLA ROMANA', hint: 'Tunica, Palla, Fibula', prompt: 'Dress the girl in authentic ancient Roman girl attire (simple belted knee-length tunic, draped palla cloak held by a fibula clasp, soleae sandals, neat braided hair).' },
       { id: 'servus', label: 'Servus (Arbeiter)', bannerTitle: 'SERVUS ROMANUS', hint: 'Kurze Tunica, Soleae', prompt: 'Dress the person in simple ancient Roman laborer/servant attire (short plain linen tunic, rope belt, soleae sandals).' },
       { id: 'gladiator', label: 'Gladiator', bannerTitle: 'GLADIATOR ROMANUS', hint: 'Galea, Scutum, Gladius', prompt: 'Dress the person in authentic ancient Roman gladiator gear (armored manica, scutum shield, gladius, optional galea helmet).' }
     ];
