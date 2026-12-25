@@ -744,15 +744,15 @@
     const DOMUS_IMAGE_SRC = './assets/historie-domus-grundriss.webp';
 
     const DOMUS_HOTSPOTS = [
-      { id: 'taberna', num: 1, x: 18, y: 58, la: 'Taberna', de: 'Ladenlokal', desc: 'Ladenlokal zur Straße hin (auf dem Grundriss mit 1 markiert).', quiz: 'Wie heißt das Ladenlokal zur Straße hin?' },
-      { id: 'fauces', num: 2, x: 25, y: 72, la: 'Fauces', de: 'Eingang', desc: 'Eingangsbereich (fauces) ins Stadthaus.', quiz: 'Wie heißt der Eingangsbereich des Stadthauses?' },
-      { id: 'atrium', num: 3, x: 38, y: 60, la: 'Atrium', de: 'Empfangshalle', desc: 'Große Empfangshalle im vorderen Hausteil (mit Wasserbecken).', quiz: 'Wie heißt die Empfangshalle im vorderen Hausteil?' },
-      { id: 'tablinum', num: 4, x: 48, y: 47, la: 'Tablinum', de: 'Arbeitszimmer', desc: 'Arbeitszimmer des Hausherrn zwischen Atrium und Peristyl.', quiz: 'In welchem Raum arbeitete der Hausherr?' },
-      { id: 'peristylium', num: 5, x: 64, y: 38, la: 'Peristylium', de: 'Peristyl (Säulenhof)', desc: 'Von Säulen umgebener Innenhof (Peristyl / peristylium).', quiz: 'Wie heißt der Säulenhof im hinteren Teil?' },
-      { id: 'triclinium', num: 6, x: 65, y: 57, la: 'Triclinium', de: 'Speisezimmer', desc: 'Speisezimmer, in dem gemeinsam gegessen wurde.', quiz: 'Wie heißt das Speisezimmer?' },
-      { id: 'culina', num: 7, x: 78, y: 46, la: 'Culina', de: 'Küche', desc: 'Küche, in der die Mahlzeiten zubereitet wurden.', quiz: 'In welchem Raum wurde gekocht?' },
-      { id: 'latrina', num: 8, x: 84, y: 36, la: 'Latrina', de: 'Toilette', desc: 'Toilette (latrina) im hinteren Bereich des Hauses.', quiz: 'Wie heißt die Toilette?' },
-      { id: 'cubiculum', num: 9, x: 56, y: 74, la: 'Cubiculum', de: 'Zimmer', desc: 'Zimmer / Wohn- bzw. Schlafraum (cubiculum).', quiz: 'Wie heißt das Zimmer (9)?' }
+      { id: 'taberna', num: 1, x: 18, y: 58, la: 'Taberna', de: 'Ladenlokal', img: './assets/raum-taberna.webp', desc: 'Ladenlokal zur Straße hin (auf dem Grundriss mit 1 markiert).', quiz: 'Wie heißt das Ladenlokal zur Straße hin?' },
+      { id: 'fauces', num: 2, x: 25, y: 72, la: 'Fauces', de: 'Eingang', img: './assets/raum-fauces.webp', desc: 'Eingangsbereich (fauces) ins Stadthaus.', quiz: 'Wie heißt der Eingangsbereich des Stadthauses?' },
+      { id: 'atrium', num: 3, x: 38, y: 60, la: 'Atrium', de: 'Empfangshalle', img: './assets/raum-atrium.webp', desc: 'Große Empfangshalle im vorderen Hausteil (mit Wasserbecken).', quiz: 'Wie heißt die Empfangshalle im vorderen Hausteil?' },
+      { id: 'tablinum', num: 4, x: 48, y: 47, la: 'Tablinum', de: 'Arbeitszimmer', img: './assets/raum-tablinum.webp', desc: 'Arbeitszimmer des Hausherrn zwischen Atrium und Peristyl.', quiz: 'In welchem Raum arbeitete der Hausherr?' },
+      { id: 'peristylium', num: 5, x: 64, y: 38, la: 'Peristylium', de: 'Peristyl (Säulenhof)', img: './assets/raum-peristylium.webp', desc: 'Von Säulen umgebener Innenhof (Peristyl / peristylium).', quiz: 'Wie heißt der Säulenhof im hinteren Teil?' },
+      { id: 'triclinium', num: 6, x: 65, y: 57, la: 'Triclinium', de: 'Speisezimmer', img: './assets/raum-triclinium.webp', desc: 'Speisezimmer, in dem gemeinsam gegessen wurde.', quiz: 'Wie heißt das Speisezimmer?' },
+      { id: 'culina', num: 7, x: 78, y: 46, la: 'Culina', de: 'Küche', img: './assets/raum-culina.webp', desc: 'Küche, in der die Mahlzeiten zubereitet wurden.', quiz: 'In welchem Raum wurde gekocht?' },
+      { id: 'latrina', num: 8, x: 84, y: 36, la: 'Latrina', de: 'Toilette', img: './assets/raum-latrina.webp', desc: 'Toilette (latrina) im hinteren Bereich des Hauses.', quiz: 'Wie heißt die Toilette?' },
+      { id: 'cubiculum', num: 9, x: 56, y: 74, la: 'Cubiculum', de: 'Zimmer', img: './assets/raum-cubiculum.webp', desc: 'Zimmer / Wohn- bzw. Schlafraum (cubiculum).', quiz: 'Wie heißt das Zimmer (9)?' }
     ];
 
     const ROMAN_CLOTHING_DB = [
@@ -1275,9 +1275,17 @@
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-amber-200">${stageBadge}</span>
           </div>
           <h2 class="text-lg font-bold mb-3 text-white">Wie heißt der markierte Raum auf dem Grundriss?</h2>
-          <div class="atlas-stage mb-4">
+          <div class="atlas-stage mb-2.5">
             <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
             <div class="hotspot-pin quiz-target" style="left:${t.target.x}%; top:${t.target.y}%;">?</div>
+          </div>
+          <div class="mb-4">
+            <button type="button" onclick="const box=document.getElementById('domus-hint-img'); if(box) box.classList.toggle('hidden');" class="w-full py-2 px-3 rounded-xl border border-[#e6c36a]/50 bg-slate-900/80 text-xs font-bold text-[#e6c36a] flex items-center justify-center gap-1.5">
+              <span>🔍 Raum-Nahaufnahme als Hinweis ein-/ausblenden</span>
+            </button>
+            <div id="domus-hint-img" class="hidden mt-2 rounded-xl overflow-hidden border border-[#e6c36a]/60 bg-slate-950">
+              <img src="${t.target.img}" alt="Hinweis-Nahaufnahme" class="w-full h-44 object-cover block" onerror="this.parentElement.style.display='none'" />
+            </div>
           </div>`;
         if (t.subType === 'mc') {
           bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-3.5 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
@@ -1797,26 +1805,59 @@
       renderAtlas();
     }
 
+    let domusShowPins = true;
+    let domusShowCloseupModal = false;
+
+    function openDomusCloseupModal(id) {
+      const room = DOMUS_HOTSPOTS.find(h => h.id === id) || DOMUS_HOTSPOTS[0];
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-roman text-base font-bold text-[#e6c36a]">${room.num}. ${room.la}</h3>
+              <p class="text-[11px] text-slate-400">${room.de} • Raum-Nahaufnahme</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg border border-slate-600 text-xs font-bold text-slate-300">✕</button>
+          </div>
+          <div class="rounded-xl overflow-hidden border-2 border-[#e6c36a]/70 bg-slate-950">
+            <img src="${room.img}" alt="${room.la} – ${room.de}" class="w-full h-auto block" onerror="this.style.display='none'" />
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${room.desc}</p>
+          <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl border border-slate-600 text-xs font-bold text-slate-300">Schließen</button>
+        </div>
+      `);
+    }
+
     function renderDomusSection() {
       const sel = DOMUS_HOTSPOTS.find(h => h.id === domusSelectedId) || DOMUS_HOTSPOTS[0];
       const animClass = domusAnimateDesc ? 'room-desc-animate' : '';
       domusAnimateDesc = false;
-      const pinsHtml = DOMUS_HOTSPOTS.map(h => {
+      const pinsHtml = domusShowPins ? DOMUS_HOTSPOTS.map(h => {
         const isActive = h.id === domusSelectedId;
         return `<button type="button" onclick="selectDomusRoom('${h.id}')" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
-      }).join('');
+      }).join('') : '';
 
       return `
         <div class="card-roman-frame p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-300">Grundriss &amp; Raumgestaltung</span>
+            <button type="button" onclick="domusShowPins=!domusShowPins; renderAtlas();" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border border-[#e6c36a]/50 bg-slate-900/80 text-[#e6c36a]">
+              ${domusShowPins ? '📍 Pins ausblenden' : '📍 Pins einblenden'}
+            </button>
+          </div>
           <div class="atlas-stage">
             <img src="${DOMUS_IMAGE_SRC}" alt="Grundriss einer römischen Stadtvilla" class="w-full h-auto block" />
             ${pinsHtml}
           </div>
-          <div id="domus-desc-card" class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40 ${animClass}">
-            <div class="flex items-center justify-between gap-2 mb-1">
+          <div id="domus-desc-card" class="p-3.5 rounded-xl bg-slate-900/80 border border-[#e6c36a]/40 space-y-2.5 ${animClass}">
+            <div class="flex items-center justify-between gap-2">
               <span class="font-roman font-bold text-base text-[#e6c36a]">${sel.num}. ${sel.la}</span>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${sel.de}</span>
             </div>
+            <button type="button" onclick="openDomusCloseupModal('${sel.id}')" class="w-full text-left rounded-xl overflow-hidden border border-[#e6c36a]/50 bg-slate-950 relative group">
+              <img src="${sel.img}" alt="${sel.la} Nahaufnahme" class="w-full h-44 object-cover block group-hover:scale-[1.02] transition" onerror="this.parentElement.style.display='none'" />
+              <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-slate-950/85 border border-[#e6c36a]/60 text-[10px] font-bold text-[#e6c36a]">🔍 Großansicht</span>
+            </button>
             <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
