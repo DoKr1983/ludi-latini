@@ -35,37 +35,37 @@
     }
 
     body.theme-purpur {
-      --bg-main: #12091a;
-      --bg-card: #1f102c;
-      --bg-card-soft: #2e1842;
+      --bg-main: #140821;
+      --bg-card: #220e36;
+      --bg-card-soft: #33174f;
       --text-main: #faf5ff;
-      --text-muted: #d8b4fe;
+      --text-muted: #e9d5ff;
       --gold: #e6c36a;
       --gold-dark: #9e7322;
       --border-color: #d4a646;
       --accent-primary: #e2b857;
-      --accent-glow: rgba(192, 132, 252, 0.28);
+      --accent-glow: rgba(192, 132, 252, 0.35);
       --red-top: #9d174d;
       --red-bottom: #581c87;
-      --card-glass: rgba(31, 16, 44, 0.48);
-      --theme-overlay: rgba(88, 24, 110, 0.22);
+      --card-glass: rgba(34, 14, 54, 0.56);
+      --theme-overlay: rgba(98, 22, 128, 0.34);
     }
 
     body.theme-torchlight {
-      --bg-main: #120d08;
-      --bg-card: #1f160e;
-      --bg-card-soft: #2c2015;
+      --bg-main: #140c06;
+      --bg-card: #24160b;
+      --bg-card-soft: #362212;
       --text-main: #fff7ed;
-      --text-muted: #fdba74;
+      --text-muted: #fed7aa;
       --gold: #f5b942;
       --gold-dark: #b45309;
       --border-color: #f59e0b;
       --accent-primary: #fb923c;
-      --accent-glow: rgba(245, 158, 11, 0.30);
+      --accent-glow: rgba(245, 158, 11, 0.38);
       --red-top: #c2410c;
       --red-bottom: #7c2d12;
-      --card-glass: rgba(31, 22, 14, 0.48);
-      --theme-overlay: rgba(180, 95, 20, 0.16);
+      --card-glass: rgba(36, 22, 11, 0.56);
+      --theme-overlay: rgba(194, 92, 14, 0.28);
     }
 
     body {
@@ -97,13 +97,31 @@
     }
 
     body.theme-purpur .card-surface {
-      background: linear-gradient(180deg, rgba(46, 24, 66, 0.90) 0%, rgba(24, 12, 36, 0.94) 100%);
-      border-color: rgba(216, 180, 254, 0.42);
+      background: linear-gradient(180deg, rgba(51, 23, 79, 0.92) 0%, rgba(24, 10, 38, 0.96) 100%);
+      border-color: rgba(216, 180, 254, 0.50);
     }
 
     body.theme-torchlight .card-surface {
-      background: linear-gradient(180deg, rgba(44, 32, 21, 0.90) 0%, rgba(22, 15, 9, 0.94) 100%);
-      border-color: rgba(245, 158, 11, 0.48);
+      background: linear-gradient(180deg, rgba(54, 34, 18, 0.92) 0%, rgba(24, 14, 7, 0.96) 100%);
+      border-color: rgba(245, 158, 11, 0.56);
+    }
+
+    body.theme-purpur .mentor-niche-wrap.theme-tinted-asset::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(110, 28, 145, 0.24) 0%, rgba(56, 14, 76, 0.34) 100%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    body.theme-torchlight .mentor-niche-wrap.theme-tinted-asset::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(234, 128, 28, 0.26) 0%, rgba(146, 64, 14, 0.32) 100%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
     }
 
     /* === NEUER 3-LINIEN-GOLDRAHMEN (super schmal – schmal – super schmal) === */
@@ -2453,34 +2471,7 @@
       galleryItems: []
     };
 
-    function loadMirrorGallery() {
-      try {
-        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {}
-      return [];
-    }
 
-    function saveMirrorGalleryItem(item) {
-      let items = loadMirrorGallery();
-      items = [item, ...items].slice(0, 12); // max 12 Bilder lokal speichern (Quota-Schutz)
-      try {
-        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
-      } catch (e) {
-        // Falls localStorage voll ist, älteste Einträge entfernen
-        while (items.length > 1) {
-          items.pop();
-          try {
-            localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
-            break;
-          } catch (e2) {}
-        }
-      }
-      mirrorDraft.galleryItems = items;
-    }
 
     function deleteMirrorGalleryItem(id) {
       let items = loadMirrorGallery().filter(x => x.id !== id);
@@ -2689,23 +2680,15 @@
         state.romanMirrorHistory = [{ roleId: roleObj.id, date: getTodayStr() }, ...(state.romanMirrorHistory || [])].slice(0, 6);
         saveState();
 
-        // In lokale Galerie speichern
-        saveMirrorGalleryItem({
+        // In lokale Galerie speichern (einmalig mit ID)
+        mirrorDraft.resultDataUrl = framedImage;
+        mirrorDraft.galleryItems = saveMirrorGalleryItem({
           id: `mg_${Date.now()}`,
           roleId: roleObj.id,
           label: roleObj.label,
           bannerTitle: roleObj.bannerTitle || roleObj.label,
           date: getTodayStr(),
           image: framedImage
-        });
-
-        mirrorDraft.resultDataUrl = framedImage;
-        mirrorDraft.galleryItems = saveMirrorGalleryItem({
-         roleId: roleObj.id,
-         label: roleObj.label,
-         bannerTitle: roleObj.bannerTitle || roleObj.label,
-         date: getTodayStr(),
-         image: framedImage
         });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
