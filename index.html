@@ -57,13 +57,13 @@
       --bg-card-soft: #2c2015;
       --text-main: #fff7ed;
       --text-muted: #fdba74;
-      --gold: #f5b942;
-      --gold-dark: #b45309;
-      --border-color: #f59e0b;
-      --accent-primary: #fb923c;
-      --accent-glow: rgba(245, 158, 11, 0.30);
-      --red-top: #c2410c;
-      --red-bottom: #7c2d12;
+      --gold: #cd7f32;
+      --gold-dark: #7c4a1d;
+      --border-color: #b87333;
+      --accent-primary: #cd7f32;
+      --accent-glow: rgba(205, 127, 50, 0.30);
+      --red-top: #b91c1c;
+      --red-bottom: #6b1111;
       --card-glass: rgba(31, 22, 14, 0.48);
       --theme-overlay: rgba(180, 95, 20, 0.16);
     }
@@ -103,7 +103,7 @@
 
     body.theme-torchlight .card-surface {
       background: linear-gradient(180deg, rgba(44, 32, 21, 0.90) 0%, rgba(22, 15, 9, 0.94) 100%);
-      border-color: rgba(245, 158, 11, 0.48);
+      border-color: rgba(184, 115, 51, 0.55);
     }
 
     /* === NEUER 3-LINIEN-GOLDRAHMEN (super schmal – schmal – super schmal) === */
@@ -145,6 +145,25 @@
       font-size: 10px;
     }
 
+    /* === TORCHLIGHT: BRONZE-RAHMEN & BRONZE-BANNER === */
+    body.theme-torchlight .gold-border-card,
+    body.theme-torchlight .card-roman-frame {
+      border-color: #b87333;
+      outline-color: rgba(205, 127, 50, 0.55);
+      box-shadow:
+        inset 0 0 0 4px transparent,
+        inset 0 0 0 5px rgba(205, 127, 50, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    body.theme-torchlight .roman-banner {
+      color: #1f1208;
+      background: linear-gradient(135deg, #e0a96d 0%, #9c5a21 48%, #d69658 100%);
+      border-color: #e6b885;
+    }
+    body.theme-torchlight .btn-roman-cta {
+      border-color: #b87333;
+    }
+
     /* === STANDARD-PRIMÄRBUTTON (Rot mit Goldrand & Icon) === */
     .btn-roman-cta {
       display: inline-flex;
@@ -173,6 +192,12 @@
 
     /* === MENTOR-BEREICH === */
     .mentor-section-full { margin-left: -14px; margin-right: -14px; }
+    body.theme-purpur .mentor-niche-wrap {
+      background-image: url('./assets/card-mentor-purpur.webp');
+    }
+    body.theme-torchlight .mentor-niche-wrap {
+      background-image: url('./assets/card-mentor-torchlight.webp');
+    }
     .mentor-niche-wrap {
       background: url('./assets/card-mentor-marcus.webp') no-repeat center bottom;
       background-size: cover;
@@ -382,8 +407,13 @@
       display: block; touch-action: none;
     }
 
-    /* === FOOTER KOMPLETT GOLD === */
+    /* === FOOTER KOMPLETT GOLD (BRONZE IN TORCHLIGHT) === */
     #bottom-nav .nav-btn { color: var(--gold); }
+    body.theme-torchlight #bottom-nav .nav-btn { color: #cd7f32 !important; }
+    body.theme-torchlight #bottom-nav .nav-btn.font-bold {
+      background-color: rgba(205, 127, 50, 0.16) !important;
+      border-color: rgba(205, 127, 50, 0.5) !important;
+    }
     #bottom-nav .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; margin-bottom: 2px; flex-shrink: 0; }
   </style>
 </head>
@@ -1727,7 +1757,7 @@
                   </div>
                 </div>
               </div>
-              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 inline-flex items-center gap-1.5 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 inline-flex items-center gap-1.5 ${state.dailyStats.arcadeUnlocked ? 'bg-gradient-to-b from-[var(--red-top)] to-[var(--red-bottom)] border border-[var(--gold)] text-[#fff3d1] shadow' : 'bg-slate-800 border border-slate-600 text-slate-400'}">
                 ${state.dailyStats.arcadeUnlocked ? '▶ Jetzt spielen' : '🔒'}
               </span>
             </div>
@@ -1745,7 +1775,7 @@
                   <div class="text-[11px] text-slate-300 mt-0.5">Interaktives Bild mit 5 Pins • ohne Quiz</div>
                 </div>
               </div>
-              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[var(--red-top)] to-[var(--red-bottom)] border border-[var(--gold)] text-[#fff3d1] shadow">Entdecken →</span>
             </div>
           </div>
           ` : ''}
@@ -1761,7 +1791,7 @@
                   <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss &amp; Bildkarten zum Entdecken</div>
                 </div>
               </div>
-              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Entdecken →</span>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[var(--red-top)] to-[var(--red-bottom)] border border-[var(--gold)] text-[#fff3d1] shadow">Entdecken →</span>
             </div>
           </div>
 
@@ -1777,7 +1807,7 @@
                   <div class="text-[11px] text-slate-300 mt-0.5">Ganzkörperfoto hochladen • 6 Rollen • 400 Denare</div>
                 </div>
               </div>
-              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[#b91c1c] to-[#6b1111] border border-[#e6c36a] text-[#fff3d1] shadow">Öffnen →</span>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[var(--red-top)] to-[var(--red-bottom)] border border-[var(--gold)] text-[#fff3d1] shadow">Öffnen →</span>
             </div>
           </div>
           ` : ''}
