@@ -1566,8 +1566,6 @@ function startNewSession() {
       });
       grammars.push(buildDynamicPronounSentenceTask());
 
-      const histories = shuffle(HISTORY_QUESTIONS).slice(0, 1).map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
-
       // Domus-Grundriss-Aufgabe (2-stufig: 3x MC -> Freitext)
       const domusTarget = shuffle(DOMUS_HOTSPOTS)[0];
       const domusCount = (state.domusMastery && state.domusMastery[domusTarget.id]) || 0;
