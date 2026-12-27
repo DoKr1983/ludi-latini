@@ -793,6 +793,13 @@
       { sg3: 'salūtat', pl3: 'salūtant', sg3De: 'grüßt', pl3De: 'grüßen', sg1: 'salūtō', sg1De: 'grüße' }
     ];
 
+
+    function capitalizeSentence(str) {
+      if (!str) return '';
+      const s = String(str).trim();
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
     function buildDynamicPronounSentenceTask() {
       const obj = shuffle(PRONOUN_VERB_POOL)[0];
       const verb = shuffle(VERB_SENTENCE_POOL)[0];
@@ -803,18 +810,18 @@
       let explanation = '';
 
       if (mode === 'sg3') {
-        laSentence = `${obj.laObj} ${verb.sg3}.`;
+        laSentence = capitalizeSentence(`${obj.laObj} ${verb.sg3}.`);
         correctDe = `Er/Sie ${verb.sg3De} ${obj.deObj}.`;
-        explanation = `${obj.laObj} = ${obj.deObj}, ${verb.sg3} = er/sie ${verb.sg3De}.`;
+        explanation = `${capitalizeSentence(obj.laObj)} = ${obj.deObj}, ${verb.sg3} = er/sie ${verb.sg3De}.`;
       } else if (mode === 'pl3') {
-        laSentence = `${obj.laObj} ${verb.pl3}.`;
+        laSentence = capitalizeSentence(`${obj.laObj} ${verb.pl3}.`);
         correctDe = `Sie ${verb.pl3De} ${obj.deObj}.`;
-        explanation = `${obj.laObj} = ${obj.deObj}, ${verb.pl3} = sie ${verb.pl3De}.`;
+        explanation = `${capitalizeSentence(obj.laObj)} = ${obj.deObj}, ${verb.pl3} = sie ${verb.pl3De}.`;
       } else {
         const safeObj = obj.laObj === 'mē' ? { laObj: 'vōs', deObj: 'euch' } : obj;
-        laSentence = `${safeObj.laObj} ${verb.sg1}.`;
+        laSentence = capitalizeSentence(`${safeObj.laObj} ${verb.sg1}.`);
         correctDe = `Ich ${verb.sg1De} ${safeObj.deObj}.`;
-        explanation = `${safeObj.laObj} = ${safeObj.deObj}, ${verb.sg1} = ich ${verb.sg1De}.`;
+        explanation = `${capitalizeSentence(safeObj.laObj)} = ${safeObj.deObj}, ${verb.sg1} = ich ${verb.sg1De}.`;
       }
 
       const distractors = shuffle([
