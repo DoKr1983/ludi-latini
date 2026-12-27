@@ -824,13 +824,20 @@
         `Wir ${verb.pl3De} ${obj.deObj}.`
       ]).filter(d => d !== correctDe).slice(0, 3);
 
+      const masteryId = `ps_${obj.laObj}_${mode}`;
+      const pCount = (state.pronounMastery && state.pronounMastery[masteryId]) || 0;
+      const isInput = pCount >= 3;
       return {
         category: 'grammar',
-        grammarSubType: 'mc',
-        badge: 'Satz-Variante • Pronomen & Verb',
+        grammarSubType: isInput ? 'input' : 'mc',
+        masteryType: 'pronoun',
+        masteryId,
+        stageCount: pCount,
+        badge: isInput ? 'Satz-Variante • Stufe 2 (Freitext)' : `Satz-Variante • Stufe 1 (${Math.min(pCount, 3)}/3)`,
         question: `„${laSentence}“ – Was heißt das auf Deutsch?`,
         options: shuffle([correctDe, ...distractors]),
         correct: correctDe,
+        acceptedAnswers: [correctDe, correctDe.replace('Er/Sie ', 'Er '), correctDe.replace('Er/Sie ', 'Sie ')],
         explanation
       };
     }
@@ -1292,6 +1299,12 @@
         verbMastery: {},
         domusMastery: {},
         clothingMastery: {},
+        pronounMastery: {},
+        chestMastery: {},
+        shardMastery: {},
+        clauseMastery: {},
+        clothingMultiMastery: {},
+        historyMastery: {},
         weekKey: getMondayWeekKey(),
         weeklyStats: { l3Correct: 0, conjSolved: 0, daysTrained: [], claimedMissions: [] },
         dailyStats: { date: getTodayStr(), sessionsCompleted: 0, dailyCorrect: 0, dailyClaimed: false, arcadeUnlocked: false, arcadeRoundsToday: 0, bestAccuracyToday: 0 },
@@ -1321,6 +1334,12 @@
           verbMastery: parsed.verbMastery || {},
           domusMastery: parsed.domusMastery || {},
           clothingMastery: parsed.clothingMastery || {},
+          pronounMastery: parsed.pronounMastery || {},
+          chestMastery: parsed.chestMastery || {},
+          shardMastery: parsed.shardMastery || {},
+          clauseMastery: parsed.clauseMastery || {},
+          clothingMultiMastery: parsed.clothingMultiMastery || {},
+          historyMastery: parsed.historyMastery || {},
           weeklyStats: { ...base.weeklyStats, ...(parsed.weeklyStats || {}) },
           dailyStats: { ...base.dailyStats, ...(parsed.dailyStats || {}) },
           vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : base.vouchers,
@@ -1480,48 +1499,90 @@
         { nom: 'culīna', acc: 'culīnam', decl: 'a-Dekl. f.', wrong: ['culīnum', 'culīnem', 'culīna'] },
         { nom: 'taberna', acc: 'tabernam', decl: 'a-Dekl. f.', wrong: ['tabernum', 'tabernem', 'taberna'] }
       ];
-      return shuffle(nounPool).slice(0, count).map(n => ({
-        category: 'grammar',
-        grammarSubType: 'mc',
-        badge: 'Truhen-Paar • Akkusativ gesucht',
-        question: `Nominativ: ${n.nom} – Wie lautet der Akkusativ (Wen oder was?)?`,
-        options: shuffle([n.acc, ...n.wrong]),
-        correct: n.acc,
-        explanation: `${n.decl}: ${n.nom} → Akkusativ Singular: ${n.acc}.`
-      }));
+      return shuffle(nounPool).slice(0, count).map(n => {
+        const cCount = (state.chestMastery && state.chestMastery[n.nom]) || 0;
+        const isInput = cCount >= 3;
+        return {
+          category: 'grammar',
+          grammarSubType: isInput ? 'input' : 'mc',
+          masteryType: 'chest',
+          masteryId: n.nom,
+          stageCount: cCount,
+          badge: isInput ? 'Truhen-Paar • Stufe 2 (Freitext)' : `Truhen-Paar • Stufe 1 (${Math.min(cCount, 3)}/3)`,
+          question: `Nominativ: ${n.nom} – Wie lautet der Akkusativ (Wen oder was?)?`,
+          options: shuffle([n.acc, ...n.wrong]),
+          correct: n.acc,
+          acceptedAnswers: [n.acc],
+          explanation: `${n.decl}: ${n.nom} → Akkusativ Singular: ${n.acc}.`
+        };
+      });
     }
 
     function buildDynamicShardTasks(count = 2) {
       const verbStems = [
-        { inf: 'labōrāre', stem: 'labōr', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['labōrō', 'labōrās', 'labōrat', 'labōrāmus', 'labōrātis', 'labōrant'] },
-        { inf: 'rogāre', stem: 'rog', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'] },
-        { inf: 'clāmāre', stem: 'clām', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'] },
-        { inf: 'amāre', stem: 'am', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'] },
-        { inf: 'parāre', stem: 'par', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'] },
-        { inf: 'salūtāre', stem: 'salūt', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['salūtō', 'salūtās', 'salūtat', 'salūtāmus', 'salūtātis', 'salūtant'] },
-        { inf: 'vidēre', stem: 'vid', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'] },
-        { inf: 'tenēre', stem: 'ten', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'] },
-        { inf: 'dēbēre', stem: 'dēb', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'] },
-        { inf: 'audīre', stem: 'aud', endings: ['iō', 'īs', 'it', 'īmus', 'ītis', 'iunt'], forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'] },
-        { inf: 'venīre', stem: 'ven', endings: ['iō', 'īs', 'it', 'īmus', 'ītis', 'iunt'], forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'] },
-        { inf: 'quaerere', stem: 'quaer', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'] },
-        { inf: 'dīcere', stem: 'dīc', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'] },
-        { inf: 'capere', stem: 'cap', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'] },
-        { inf: 'cupere', stem: 'cup', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'] }
+        // a-Konjugation (-ō, -ās, -at, -āmus, -ātis, -ant)
+        { inf: 'clāmāre', stem: 'clām', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'], deForms: ['ich rufe', 'du rufst', 'er/sie/es ruft', 'wir rufen', 'ihr ruft', 'sie rufen'] },
+        { inf: 'labōrāre', stem: 'labōr', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['labōrō', 'labōrās', 'labōrat', 'labōrāmus', 'labōrātis', 'labōrant'], deForms: ['ich arbeite', 'du arbeitest', 'er/sie/es arbeitet', 'wir arbeiten', 'ihr arbeitet', 'sie arbeiten'] },
+        { inf: 'cantāre', stem: 'cant', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['cantō', 'cantās', 'cantat', 'cantāmus', 'cantātis', 'cantant'], deForms: ['ich singe', 'du singst', 'er/sie/es singt', 'wir singen', 'ihr singt', 'sie singen'] },
+        { inf: 'exspectāre', stem: 'exspect', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['exspectō', 'exspectās', 'exspectat', 'exspectāmus', 'exspectātis', 'exspectant'], deForms: ['ich erwarte', 'du erwartest', 'er/sie/es erwartet', 'wir erwarten', 'ihr erwartet', 'sie erwarten'] },
+        { inf: 'rogāre', stem: 'rog', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'], deForms: ['ich frage', 'du fragst', 'er/sie/es fragt', 'wir fragen', 'ihr fragt', 'sie fragen'] },
+        { inf: 'intrāre', stem: 'intr', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['intrō', 'intrās', 'intrat', 'intrāmus', 'intrātis', 'intrant'], deForms: ['ich betrete', 'du betrittst', 'er/sie/es betritt', 'wir betreten', 'ihr betretet', 'sie betreten'] },
+        { inf: 'amāre', stem: 'am', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'], deForms: ['ich liebe', 'du liebst', 'er/sie/es liebt', 'wir lieben', 'ihr liebt', 'sie lieben'] },
+        { inf: 'dēlectāre', stem: 'dēlect', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['dēlectō', 'dēlectās', 'dēlectat', 'dēlectāmus', 'dēlectātis', 'dēlectant'], deForms: ['ich erfreue', 'du erfreust', 'er/sie/es erfreut', 'wir erfreuen', 'ihr erfreut', 'sie erfreuen'] },
+        { inf: 'salūtāre', stem: 'salūt', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['salūtō', 'salūtās', 'salūtat', 'salūtāmus', 'salūtātis', 'salūtant'], deForms: ['ich grüße', 'du grüßt', 'er/sie/es grüßt', 'wir grüßen', 'ihr grüßt', 'sie grüßen'] },
+        { inf: 'parāre', stem: 'par', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'], deForms: ['ich bereite vor', 'du bereitest vor', 'er/sie/es bereitet vor', 'wir bereiten vor', 'ihr bereitet vor', 'sie bereiten vor'] },
+        { inf: 'adiuvāre', stem: 'adiuv', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['adiuvō', 'adiuvās', 'adiuvat', 'adiuvāmus', 'adiuvātis', 'adiuvant'], deForms: ['ich unterstütze', 'du unterstützt', 'er/sie/es unterstützt', 'wir unterstützen', 'ihr unterstützt', 'sie unterstützen'] },
+
+        // e-Konjugation (-eō, -ēs, -et, -ēmus, -ētis, -ent)
+        { inf: 'gaudēre', stem: 'gaud', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['gaudeō', 'gaudēs', 'gaudet', 'gaudēmus', 'gaudētis', 'gaudent'], deForms: ['ich freue mich', 'du freust dich', 'er/sie/es freut sich', 'wir freuen uns', 'ihr freut euch', 'sie freuen sich'] },
+        { inf: 'vidēre', stem: 'vid', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'], deForms: ['ich sehe', 'du siehst', 'er/sie/es sieht', 'wir sehen', 'ihr seht', 'sie sehen'] },
+        { inf: 'rīdēre', stem: 'rīd', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['rīdeō', 'rīdēs', 'rīdet', 'rīdēmus', 'rīdētis', 'rīdent'], deForms: ['ich lache', 'du lachst', 'er/sie/es lacht', 'wir lachen', 'ihr lacht', 'sie lachen'] },
+        { inf: 'tenēre', stem: 'ten', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'], deForms: ['ich halte', 'du hältst', 'er/sie/es hält', 'wir halten', 'ihr haltet', 'sie halten'] },
+        { inf: 'respondēre', stem: 'respond', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['respondeō', 'respondēs', 'respondet', 'respondēmus', 'respondētis', 'respondent'], deForms: ['ich antworte', 'du antwortest', 'er/sie/es antwortet', 'wir antworten', 'ihr antwortet', 'sie antworten'] },
+        { inf: 'dēbēre', stem: 'dēb', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'], deForms: ['ich muss', 'du musst', 'er/sie/es muss', 'wir müssen', 'ihr müsst', 'sie müssen'] },
+        { inf: 'explēre', stem: 'expl', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['expleō', 'explēs', 'explet', 'explēmus', 'explētis', 'explent'], deForms: ['ich erfülle', 'du erfüllst', 'er/sie/es erfüllt', 'wir erfüllen', 'ihr erfüllt', 'sie erfüllen'] },
+        { inf: 'placēre', stem: 'plac', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['placeō', 'placēs', 'placet', 'placēmus', 'placētis', 'placent'], deForms: ['ich gefalle', 'du gefällst', 'er/sie/es gefällt', 'wir gefallen', 'ihr gefallt', 'sie gefallen'] },
+
+        // i-Konjugation (-iō, -īs, -it, -īmus, -ītis, -iunt)
+        { inf: 'venīre', stem: 'ven', endings: ['iō', 'īs', 'it', 'īmus', 'ītis', 'iunt'], forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'], deForms: ['ich komme', 'du kommst', 'er/sie/es kommt', 'wir kommen', 'ihr kommt', 'sie kommen'] },
+        { inf: 'audīre', stem: 'aud', endings: ['iō', 'īs', 'it', 'īmus', 'ītis', 'iunt'], forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'], deForms: ['ich höre', 'du hörst', 'er/sie/es hört', 'wir hören', 'ihr hört', 'sie hören'] },
+
+        // konsonantische Konjugation (-ō, -is, -it, -imus, -itis, -unt)
+        { inf: 'lūdere', stem: 'lūd', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['lūdō', 'lūdis', 'lūdit', 'lūdimus', 'lūditis', 'lūdunt'], deForms: ['ich spiele', 'du spielst', 'er/sie/es spielt', 'wir spielen', 'ihr spielt', 'sie spielen'] },
+        { inf: 'currere', stem: 'curr', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['currō', 'curris', 'currit', 'currimus', 'curritis', 'currunt'], deForms: ['ich laufe', 'du läufst', 'er/sie/es läuft', 'wir laufen', 'ihr lauft', 'sie laufen'] },
+        { inf: 'quaerere', stem: 'quaer', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'], deForms: ['ich suche', 'du suchst', 'er/sie/es sucht', 'wir suchen', 'ihr sucht', 'sie suchen'] },
+        { inf: 'dīcere', stem: 'dīc', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'], deForms: ['ich sage', 'du sagst', 'er/sie/es sagt', 'wir sagen', 'ihr sagt', 'sie sagen'] },
+        { inf: 'pergere', stem: 'perg', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['pergō', 'pergis', 'pergit', 'pergimus', 'pergitis', 'pergunt'], deForms: ['ich fahre fort', 'du fährst fort', 'er/sie/es fährt fort', 'wir fahren fort', 'ihr fahrt fort', 'sie fahren fort'] },
+        { inf: 'alere', stem: 'al', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['alō', 'alis', 'alit', 'alimus', 'alitis', 'alunt'], deForms: ['ich nähre', 'du nährst', 'er/sie/es nährt', 'wir nähren', 'ihr nährt', 'sie nähren'] },
+        { inf: 'īnstruere', stem: 'īnstru', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['īnstruō', 'īnstruis', 'īnstruit', 'īnstruimus', 'īnstruitis', 'īnstruunt'], deForms: ['ich weise an', 'du weist an', 'er/sie/es weist an', 'wir weisen an', 'ihr weist an', 'sie weisen an'] },
+
+        // gemischte Konjugation (-iō, -is, -it, -imus, -itis, -iunt)
+        { inf: 'cōnspicere', stem: 'cōnspic', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['cōnspiciō', 'cōnspicis', 'cōnspicit', 'cōnspicimus', 'cōnspicitis', 'cōnspiciunt'], deForms: ['ich erblicke', 'du erblickst', 'er/sie/es erblickt', 'wir erblicken', 'ihr erblickt', 'sie erblicken'] },
+        { inf: 'fugere', stem: 'fug', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['fugiō', 'fugis', 'fugit', 'fugimus', 'fugitis', 'fugiunt'], deForms: ['ich fliehe', 'du fliehst', 'er/sie/es flieht', 'wir fliehen', 'ihr flieht', 'sie fliehen'] },
+        { inf: 'capere', stem: 'cap', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'], deForms: ['ich fange', 'du fängst', 'er/sie/es fängt', 'wir fangen', 'ihr fangt', 'sie fangen'] },
+        { inf: 'cupere', stem: 'cup', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'], deForms: ['ich wünsche', 'du wünschst', 'er/sie/es wünscht', 'wir wünschen', 'ihr wünscht', 'sie wünschen'] },
+        { inf: 'incipere', stem: 'incip', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['incipiō', 'incipis', 'incipit', 'incipimus', 'incipitis', 'incipiunt'], deForms: ['ich beginne', 'du beginnst', 'er/sie/es beginnt', 'wir beginnen', 'ihr beginnt', 'sie beginnen'] }
       ];
       return shuffle(verbStems).slice(0, count).map(v => {
         const pIdx = Math.floor(Math.random() * 6);
         const correctEnding = v.endings[pIdx];
         const wrongEndings = shuffle(v.endings.filter((_, i) => i !== pIdx)).slice(0, 3);
+        const sKey = `${v.inf}_${pIdx}`;
+        const sCount = (state.shardMastery && state.shardMastery[sKey]) || 0;
+        const isInput = sCount >= 3;
         return {
           category: 'shard_puzzle',
+          subType: isInput ? 'input' : 'mc',
+          masteryId: sKey,
+          stageCount: sCount,
           inf: v.inf,
           stem: v.stem,
           personLabel: PERSON_LABELS[pIdx],
           selectedEnding: null,
           correctEnding,
+          correctForm: v.forms[pIdx],
           options: shuffle([correctEnding, ...wrongEndings]),
-          explanation: `${v.inf}: ${v.stem} + ${correctEnding} = ${v.forms[pIdx]} (${PERSON_LABELS[pIdx]}).`
+          explanation: `${v.inf}: ${v.stem} + ${correctEnding} = ${v.forms[pIdx]} (${PERSON_LABELS[pIdx]}) – „${v.deForms[pIdx]}“.`
         };
       });
     }
@@ -1562,7 +1623,22 @@ function startNewSession() {
       }
 
       shuffle(PRONOUN_TASKS).slice(0, 1).forEach(p => {
-        grammars.push({ category: 'grammar', grammarSubType: p.inputMode ? 'input' : 'mc', badge: p.badge, question: p.question, options: p.options ? shuffle(p.options) : [], correct: p.correct, explanation: p.explanation });
+        const pCount = (state.pronounMastery && state.pronounMastery[p.id]) || 0;
+        const isInput = !!p.inputMode || pCount >= 3;
+        const cleanCorrect = p.correct.split('(')[0].trim();
+        grammars.push({
+          category: 'grammar',
+          grammarSubType: isInput ? 'input' : 'mc',
+          masteryType: 'pronoun',
+          masteryId: p.id,
+          stageCount: pCount,
+          badge: isInput ? `${p.badge} • Stufe 2 (Freitext)` : `${p.badge} • Stufe 1 (${Math.min(pCount, 3)}/3)`,
+          question: p.question,
+          options: p.options ? shuffle(p.options) : [],
+          correct: p.correct,
+          acceptedAnswers: [p.correct, cleanCorrect],
+          explanation: p.explanation
+        });
       });
       grammars.push(buildDynamicPronounSentenceTask());
 
@@ -1606,8 +1682,11 @@ function startNewSession() {
 
       // Kleidung Textfrage (Mehrfachauswahl: welche Person(en) trugen ...?)
       const ctQ = shuffle(CLOTHING_TEXT_QUESTIONS)[0];
+      const cmCount = (state.clothingMultiMastery && state.clothingMultiMastery[ctQ.id]) || 0;
       const clothingMultiTask = {
         category: 'clothing_multi',
+        masteryId: ctQ.id,
+        stageCount: cmCount,
         item: ctQ.item,
         correctIds: ctQ.correctIds,
         selectedIds: [],
@@ -1615,8 +1694,13 @@ function startNewSession() {
       };
 
       const l1Clause = shuffle(L1_CLAUSE_TASKS)[0];
+      const clKey = l1Clause.words.join('_');
+      const clCount = (state.clauseMastery && state.clauseMastery[clKey]) || 0;
       const clauseTask = {
         category: 'clause_pick',
+        masteryId: clKey,
+        stageCount: clCount,
+        subType: clCount >= 3 ? 'input' : 'mc',
         words: l1Clause.words,
         targetIdx: l1Clause.targetIdx,
         role: l1Clause.role,
@@ -1634,7 +1718,22 @@ function startNewSession() {
       });
 
       const l3Histories = shuffle(HISTORY_QUESTIONS.filter(h => h.lesson === 3)).slice(0, 1);
-      const histories = l3Histories.map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
+      const histories = l3Histories.map(h => {
+        const hCount = (state.historyMastery && state.historyMastery[h.id]) || 0;
+        const isInput = hCount >= 3;
+        return {
+          category: 'history',
+          masteryId: h.id,
+          stageCount: hCount,
+          subType: isInput ? 'input' : 'mc',
+          tag: isInput ? `${h.tag} • Stufe 2 (Freitext)` : `${h.tag} • Stufe 1 (${Math.min(hCount, 3)}/3)`,
+          question: h.question,
+          options: shuffle(h.options),
+          correct: h.correct,
+          acceptedAnswers: [h.correct],
+          explanation: h.explanation
+        };
+      });
 
       currentSession = {
         tasks: shuffle([...vocabs, ...l1BonusVocabs, ...grammars, clauseTask, ...chestTasks, ...shardTasks, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
@@ -1758,16 +1857,24 @@ function startNewSession() {
           </div>
           <button onclick="submitClothingMulti()" class="btn-roman-cta">✓ Prüfen</button>`;
       } else if (t.category === 'shard_puzzle') {
+        const stageBadge = t.subType === 'input' ? 'Stufe 2 • Freitext' : `Stufe 1 • Auswahl (${Math.min(t.stageCount || 0, 3)}/3)`;
         const chosen = t.selectedEnding || '___';
         bodyHtml = `
-          <p class="text-xs font-bold uppercase text-purple-300 mb-1">Scherben-Puzzle • Stamm + Endung</p>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <p class="text-xs font-bold uppercase text-purple-300">Scherben-Puzzle • Stamm + Endung</p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-purple-200">${stageBadge}</span>
+          </div>
           <h2 class="text-lg font-bold mb-1 text-white">Bilde die Form für <span class="text-[#e6c36a]">${t.personLabel}</span></h2>
-          <p class="text-xs text-slate-400 mb-4">Infinitiv: ${t.inf} – Wähle die passende Endung:</p>
+          <p class="text-xs text-slate-400 mb-4">Infinitiv: ${t.inf} – ${t.subType === 'input' ? 'Schreibe die passende Endung:' : 'Wähle die passende Endung:'}</p>
           <div class="flex items-center justify-center gap-2 mb-5">
             <div class="px-4 py-3 rounded-xl bg-slate-900 border-2 border-[#e6c36a]/70 font-roman text-xl font-bold text-white">${t.stem}</div>
             <span class="text-amber-300 font-bold text-lg">+</span>
-            <div class="px-4 py-3 rounded-xl bg-amber-500/15 border-2 border-dashed border-[#e6c36a] font-roman text-xl font-bold text-[#e6c36a] min-w-[76px] text-center">${chosen}</div>
-          </div>
+            <div class="px-4 py-3 rounded-xl bg-amber-500/15 border-2 border-dashed border-[#e6c36a] font-roman text-xl font-bold text-[#e6c36a] min-w-[76px] text-center">${t.subType === 'input' ? '...' : chosen}</div>
+          </div>`;
+        if (t.subType === 'input') {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Endung (z.B. at) oder ganze Form..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitShardInput()" /><button type="button" onclick="submitShardInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        } else {
+          bodyHtml += `
           <div class="grid grid-cols-2 gap-2.5 mb-4">
             ${t.options.map(end => {
               const isSel = t.selectedEnding === end;
@@ -1775,15 +1882,32 @@ function startNewSession() {
             }).join('')}
           </div>
           <button type="button" onclick="submitShardPuzzle()" ${!t.selectedEnding ? 'disabled' : ''} class="btn-roman-cta ${!t.selectedEnding ? 'opacity-50 cursor-not-allowed' : ''}">✓ Form zusammensetzen</button>`;
+        }
       } else if (t.category === 'clause_pick') {
+        const stageBadge = t.subType === 'input' ? 'Stufe 2 • Freitext' : `Stufe 1 • Auswahl (${Math.min(t.stageCount || 0, 3)}/3)`;
         bodyHtml = `
-          <p class="text-xs font-bold uppercase text-amber-300 mb-1">Satzglieder • ${t.role}</p>
-          <h2 class="text-lg font-bold mb-4 text-white">${t.question}</h2>
-          <div class="flex flex-wrap gap-2 justify-center mb-2">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <p class="text-xs font-bold uppercase text-amber-300">Satzglieder • ${t.role}</p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-amber-200">${stageBadge}</span>
+          </div>
+          <h2 class="text-lg font-bold mb-4 text-white">${t.question}</h2>`;
+        if (t.subType === 'input') {
+          bodyHtml += `
+            <p class="text-sm font-bold text-center text-[#e6c36a] p-3 rounded-xl bg-slate-900/70 border border-slate-700 mb-3">${t.words.join(' ')}</p>
+            <input id="task-inp" type="text" placeholder="Gesuchtes lateinisches Wort eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitClauseInput()" />
+            <button type="button" onclick="submitClauseInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        } else {
+          bodyHtml += `<div class="flex flex-wrap gap-2 justify-center mb-2">
             ${t.words.map((w, idx) => `<button type="button" onclick="answerClausePick(${idx})" class="clause-chip"><span>${w}</span><span class="role-tag">Wort ${idx + 1}</span></button>`).join('')}
           </div>`;
+        }
       } else {
-        bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2>`;
+        if (t.subType === 'input') {
+          bodyHtml += `<input id="task-inp" type="text" placeholder="Antwort eingeben..." class="w-full p-4 rounded-2xl border-2 border-slate-600 bg-slate-900/70 text-white font-semibold mb-3" onkeydown="if(event.key==='Enter') submitTaskInput()" /><button onclick="submitTaskInput()" class="btn-roman-cta">✓ Prüfen</button>`;
+        } else {
+          bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
+        }
       }
 
       container.innerHTML = `
@@ -1832,17 +1956,53 @@ function startNewSession() {
       const t = currentSession.tasks[currentSession.currentIndex];
       if (!t.selectedEnding) return;
       const ok = t.selectedEnding === t.correctEnding;
-      if (ok) state.weeklyStats.conjSolved += 1;
+      if (ok) {
+        state.weeklyStats.conjSolved += 1;
+        if (t.masteryId) state.shardMastery[t.masteryId] = (state.shardMastery[t.masteryId] || 0) + 1;
+      }
       showFeedback(ok, ok ? 'Optime! Richtig zusammengesetzt!' : 'Nicht ganz richtig', t.explanation);
+    }
+
+    function submitShardInput() {
+      if (currentSession.answered) return;
+      const inp = document.getElementById('task-inp');
+      if (!inp || !inp.value.trim()) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const val = normalizeLatin(inp.value);
+      const ok = val === normalizeLatin(t.correctEnding) || val === normalizeLatin(t.correctForm);
+      if (ok) {
+        state.weeklyStats.conjSolved += 1;
+        if (t.masteryId) state.shardMastery[t.masteryId] = (state.shardMastery[t.masteryId] || 0) + 1;
+      }
+      showFeedback(ok, ok ? 'Stark! Richtig!' : 'Nicht ganz richtig', t.explanation);
     }
 
     function answerClausePick(idx) {
       if (currentSession.answered) return;
       const t = currentSession.tasks[currentSession.currentIndex];
       const ok = idx === t.targetIdx;
-      if (ok) state.weeklyStats.conjSolved += 1;
+      if (ok) {
+        state.weeklyStats.conjSolved += 1;
+        if (t.masteryId) state.clauseMastery[t.masteryId] = (state.clauseMastery[t.masteryId] || 0) + 1;
+      }
       const deInfo = t.deTranslation ? `<br/><span class="text-amber-200 font-semibold">Deutsch: „${t.deTranslation}“</span>` : '';
       showFeedback(ok, ok ? 'Optime! Richtiges Satzglied!' : 'Nicht ganz richtig', `${t.explanation}${deInfo}`);
+    }
+
+    function submitClauseInput() {
+      if (currentSession.answered) return;
+      const inp = document.getElementById('task-inp');
+      if (!inp || !inp.value.trim()) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const targetWord = t.words[t.targetIdx];
+      const val = normalizeLatin(inp.value);
+      const ok = val === normalizeLatin(targetWord);
+      if (ok) {
+        state.weeklyStats.conjSolved += 1;
+        if (t.masteryId) state.clauseMastery[t.masteryId] = (state.clauseMastery[t.masteryId] || 0) + 1;
+      }
+      const deInfo = t.deTranslation ? `<br/><span class="text-amber-200 font-semibold">Deutsch: „${t.deTranslation}“</span>` : '';
+      showFeedback(ok, ok ? 'Stark! Richtiges Satzglied!' : 'Nicht ganz richtig', `${t.explanation}${deInfo}`);
     }
 
     function goToConjStep2() { currentSession.tasks[currentSession.currentIndex].step = 2; renderSessionTask(); }
@@ -1852,7 +2012,14 @@ function startNewSession() {
       const t = currentSession.tasks[currentSession.currentIndex];
       const ok = t.options[optIdx] === (t.correctAnswer || t.correct);
       if (t.vocabId) recordVocabResult(t.vocabId, ok);
-      if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      if (t.category === 'grammar' && ok) {
+        state.weeklyStats.conjSolved += 1;
+        if (t.masteryType === 'pronoun' && t.masteryId) state.pronounMastery[t.masteryId] = (state.pronounMastery[t.masteryId] || 0) + 1;
+        if (t.masteryType === 'chest' && t.masteryId) state.chestMastery[t.masteryId] = (state.chestMastery[t.masteryId] || 0) + 1;
+      }
+      if (t.category === 'history' && ok && t.masteryId) {
+        state.historyMastery[t.masteryId] = (state.historyMastery[t.masteryId] || 0) + 1;
+      }
       if (t.category === 'domus_pin' && ok && t.target) {
         state.domusMastery[t.target.id] = (state.domusMastery[t.target.id] || 0) + 1;
       }
@@ -1891,7 +2058,14 @@ function startNewSession() {
         if (val === na || (na.length >= 4 && levenshtein(val, na) === 1)) { ok = true; break; }
       }
       if (t.vocabId) recordVocabResult(t.vocabId, ok);
-      if (t.category === 'grammar' && ok) state.weeklyStats.conjSolved += 1;
+      if (t.category === 'grammar' && ok) {
+        state.weeklyStats.conjSolved += 1;
+        if (t.masteryType === 'pronoun' && t.masteryId) state.pronounMastery[t.masteryId] = (state.pronounMastery[t.masteryId] || 0) + 1;
+        if (t.masteryType === 'chest' && t.masteryId) state.chestMastery[t.masteryId] = (state.chestMastery[t.masteryId] || 0) + 1;
+      }
+      if (t.category === 'history' && ok && t.masteryId) {
+        state.historyMastery[t.masteryId] = (state.historyMastery[t.masteryId] || 0) + 1;
+      }
       if (t.category === 'domus_pin' && ok && t.target) {
         state.domusMastery[t.target.id] = (state.domusMastery[t.target.id] || 0) + 1;
       }
@@ -1941,6 +2115,9 @@ function startNewSession() {
       const sel = [...t.selectedIds].sort().join(',');
       const cor = [...t.correctIds].sort().join(',');
       const ok = sel === cor;
+      if (ok && t.masteryId) {
+        state.clothingMultiMastery[t.masteryId] = (state.clothingMultiMastery[t.masteryId] || 0) + 1;
+      }
       showFeedback(ok, ok ? 'Optime! Alle richtig!' : 'Nicht ganz richtig', t.explanation);
     }
 
