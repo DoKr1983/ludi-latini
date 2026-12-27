@@ -770,7 +770,7 @@
       { id: 'pr_1', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „ego“ (ich)?', options: ['mē (mich)', 'tē (dich)', 'nōs (uns)', 'eum (ihn)'], correct: 'mē (mich)', explanation: 'ego (ich) → Akkusativ: mē (mich).' },
       { id: 'pr_2', badge: 'Personal- & Objektpronomen', question: 'Welches Objektpronomen (Akkusativ) gehört zu „tū“ (du)?', options: ['tē (dich)', 'mē (mich)', 'vōs (euch)', 'eam (sie)'], correct: 'tē (dich)', explanation: 'tū (du) → Akkusativ: tē (dich).' },
       { id: 'pr_5', badge: 'Objektpronomen', question: 'Wie lautet „sie (Plural feminin)“ im Akkusativ?', options: ['eās', 'eōs', 'eam', 'eum'], correct: 'eās', explanation: '3. Person Akk.: eum (ihn), eam (sie Sg. f.), eōs (sie Pl. m.), eās (sie Pl. f.).' },
-      { id: 'pr_6', badge: 'Formen-Training', inputMode: true, question: 'Schreibe das lateinische Objektpronomen für „uns“:', correct: 'nos', explanation: 'Bei nōs (wir/uns) und vōs (ihr/euch) sind Nom. und Akk. gleich.' }
+      { id: 'pr_6', badge: 'Formen-Training', inputMode: true, question: 'Schreibe das lateinische Objektpronomen für „uns“:', correct: 'nōs', acceptedAnswers: ['nōs', 'nos'], explanation: 'Bei nōs (wir/uns) und vōs (ihr/euch) sind Nom. und Akk. gleich.' }
     ];
 
     const PRONOUN_VERB_POOL = [
@@ -1484,7 +1484,7 @@
         { nom: 'domina', acc: 'dominam', decl: 'a-Dekl. f.', wrong: ['dominum', 'dominem', 'dominae'] },
         { nom: 'servus', acc: 'servum', decl: 'o-Dekl. m.', wrong: ['servam', 'servem', 'servus'] },
         { nom: 'serva', acc: 'servam', decl: 'a-Dekl. f.', wrong: ['servum', 'servem', 'serva'] },
-        { nom: 'fīlius', acc: 'fīlium', decl: 'o-Dekl. m.', wrong: ['fīliam', 'fīlium', 'fīliō'] },
+        { nom: 'fīlius', acc: 'fīlium', decl: 'o-Dekl. m.', wrong: ['fīliam', 'fīliō', 'fīlius'] },
         { nom: 'fīlia', acc: 'fīliam', decl: 'a-Dekl. f.', wrong: ['fīlium', 'fīliem', 'fīlia'] },
         { nom: 'avus', acc: 'avum', decl: 'o-Dekl. m.', wrong: ['avam', 'avem', 'avus'] },
         { nom: 'familia', acc: 'familiam', decl: 'a-Dekl. f.', wrong: ['familium', 'familem', 'familia'] },
@@ -1769,7 +1769,7 @@ function startNewSession() {
       if (t.category === 'vocab') {
         const isLatinPrompt = t.promptTitle !== 'Wie heißt das auf Latein?';
         const safeSpeak = String(t.promptMain || '').replace(/'/g, "");
-        const audioBtnHtml = isLatinPrompt ? `<button type="button" onclick="speakLatin('${safeSpeak}', this)" class="audio-btn" title="Vorlesen">🔊</button>` : '';
+        const audioBtnHtml = isLatinPrompt ? `<button type="button" onclick="speakLatin(decodeURIComponent('${encodeURIComponent(safeSpeak)}'), this)" class="audio-btn" title="Vorlesen">🔊</button>` : '';
         bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><div class="flex items-center justify-between gap-2 mb-5"><h2 class="text-2xl font-bold text-white">${t.promptMain}</h2>${audioBtnHtml}</div>`;
         if (t.subType === 'mc') {
           bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
@@ -2907,6 +2907,13 @@ function startNewSession() {
       };
       canvas.addEventListener('pointerdown', onPointer);
       window.addEventListener('keydown', onKey);
+      const prevStop = stopMiniGameLoop;
+      stopMiniGameLoop = function() {
+        canvas.removeEventListener('pointerdown', onPointer);
+        window.removeEventListener('keydown', onKey);
+        stopMiniGameLoop = prevStop;
+        prevStop();
+      };
 
       miniGameState.timerId = setInterval(() => {
         if (!miniGameState || miniGameState.finished) return;
@@ -3090,10 +3097,23 @@ function startNewSession() {
     }
 
     function checkParentPin() { const inp = document.getElementById('parent-pin-input'); if (inp && inp.value === '2026') { parentUnlocked = true; renderParents(); } else if (inp) { inp.classList.add('animate-shake', 'border-rose-500'); setTimeout(() => inp.classList.remove('animate-shake', 'border-rose-500'), 400); } }
-    function restoreStreak() { const v = parseInt(document.getElementById('streak-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.streak = v; state.lastActiveDate = getTodayStr(); saveState(); renderParents(); } }
+    function restoreStreak() { const v = parseInt(document.getElementById('streak-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.streak = v; if (v > 0) state.lastActiveDate = getTodayStr(); saveState(); renderParents(); } }
     function restoreDenare() { const v = parseInt(document.getElementById('denare-restore-val').value, 10); if (Number.isFinite(v) && v >= 0) { state.denare = v; saveState(); renderParents(); } }
     function adjustDenare(delta) { state.denare = Math.max(0, (state.denare || 0) + delta); saveState(); renderParents(); }
-    function copyBackupCode() { const a = document.getElementById('backup-json-area'); if (!a) return; a.select(); document.execCommand('copy'); }
+    function copyBackupCode() {
+      const a = document.getElementById('backup-json-area');
+      if (!a) return;
+      const text = a.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showAudioToast('Backup kopiert!')).catch(() => {
+          a.select();
+          try { document.execCommand('copy'); showAudioToast('Backup kopiert!'); } catch (e) {}
+        });
+      } else {
+        a.select();
+        try { document.execCommand('copy'); showAudioToast('Backup kopiert!'); } catch (e) {}
+      }
+    }
     function importBackupCode() { const a = document.getElementById('backup-json-area'); if (!a) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(JSON.parse(a.value.trim()))); state = loadState(); saveState(); renderParents(); } catch (e) {} }
 
     /*************************************************************************
@@ -3101,101 +3121,6 @@ function startNewSession() {
      *************************************************************************/
     const ROMAN_MIRROR_COST = 400;
     const ROMAN_MIRROR_GALLERY_DB = 'ludi_latini_mirror_gallery_v1';
-    function loadMirrorGallery() {
-      try {
-        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveMirrorGalleryItem(item) {
-      const img = item && (item.image || item.imageDataUrl);
-      if (!img) return loadMirrorGallery();
-
-      const roleId = item.roleId || item.role || 'civis';
-      const roleObj = (typeof ROMAN_MIRROR_ROLES !== 'undefined'
-        ? ROMAN_MIRROR_ROLES.find(r => r.id === roleId)
-        : null) || {};
-      const label = item.label || roleObj.label || 'Römer';
-      const bannerTitle = item.bannerTitle || roleObj.bannerTitle || label;
-      const dateStr = item.date || (typeof getTodayStr === 'function' ? getTodayStr() : new Date().toISOString().slice(0, 10));
-
-      const gallery = loadMirrorGallery();
-      const entry = {
-        id: item.id || `m_${Date.now()}`,
-        createdAt: item.createdAt || new Date().toISOString(),
-        roleId,
-        role: roleId,
-        label,
-        bannerTitle,
-        date: dateStr,
-        image: img,
-        imageDataUrl: img
-      };
-
-      gallery.unshift(entry);
-      const trimmed = gallery.slice(0, 6);
-      for (let i = trimmed.length; i > 0; i--) {
-        try {
-          localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(trimmed.slice(0, i)));
-          return trimmed.slice(0, i);
-        } catch (e) {
-          // Falls localStorage voll ist, ältesten Eintrag verwerfen
-        }
-      }
-      return [];
-    }
-    const ROMAN_MIRROR_ROLES = [
-      { id: 'civis', label: 'Civis (Bürger)', bannerTitle: 'CIVIS ROMANUS - TOGATUS', hint: 'Toga, Tunica, Calcei', prompt: 'Dress the person in authentic ancient Roman citizen attire (white toga draped over a tunic, closed calcei sandals).' },
-      { id: 'matrona', label: 'Matrona (Frau)', bannerTitle: 'FEMINA ROMANA - MATRONA', hint: 'Vestis (Stola), Palla, Tunica', prompt: 'Dress the person in authentic ancient Roman matron attire (long vestis/stola over a tunic, draped palla shawl with a fibula clasp).' },
-      { id: 'puer', label: 'Puer (Junge)', bannerTitle: 'CIVIS ROMANUS - PUER', hint: 'Tunica, Bulla, Toga praetexta', prompt: 'Dress the child in authentic ancient Roman boy attire (knee-length linen tunic, golden bulla amulet on a cord, optional white toga praetexta with purple border, soleae sandals).' },
-      { id: 'puella', label: 'Puella (Mädchen)', bannerTitle: 'PUELLA ROMANA', hint: 'Tunica, Palla, Fibula', prompt: 'Dress the girl in authentic ancient Roman girl attire (simple belted knee-length tunic, draped palla cloak held by a fibula clasp, soleae sandals, neat braided hair).' },
-      { id: 'servus', label: 'Servus (Arbeiter)', bannerTitle: 'SERVUS ROMANUS', hint: 'Kurze Tunica, Soleae', prompt: 'Dress the person in simple ancient Roman laborer/servant attire (short plain linen tunic, rope belt, soleae sandals).' },
-      { id: 'gladiator', label: 'Gladiator', bannerTitle: 'GLADIATOR ROMANUS', hint: 'Galea, Scutum, Gladius', prompt: 'Dress the person in authentic ancient Roman gladiator gear (armored manica, scutum shield, gladius, optional galea helmet).' }
-    ];
-
-    let mirrorDraft = {
-      roleId: 'civis',
-      noHelmet: true,
-      photoDataUrl: null,
-      resultDataUrl: null,
-      statusMsg: '',
-      tab: 'studio', // 'studio' | 'gallery'
-      galleryItems: []
-    };
-
-    function loadMirrorGallery() {
-      try {
-        const raw = localStorage.getItem(ROMAN_MIRROR_GALLERY_DB);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {}
-      return [];
-    }
-
-    function saveMirrorGalleryItem(item) {
-      let items = loadMirrorGallery();
-      items = [item, ...items].slice(0, 12); // max 12 Bilder lokal speichern (Quota-Schutz)
-      try {
-        localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
-      } catch (e) {
-        // Falls localStorage voll ist, älteste Einträge entfernen
-        while (items.length > 1) {
-          items.pop();
-          try {
-            localStorage.setItem(ROMAN_MIRROR_GALLERY_DB, JSON.stringify(items));
-            break;
-          } catch (e2) {}
-        }
-      }
-      mirrorDraft.galleryItems = items;
-    }
-
     function deleteMirrorGalleryItem(id) {
       let items = loadMirrorGallery().filter(x => x.id !== id);
       try {
@@ -3346,6 +3271,11 @@ function startNewSession() {
     function onMirrorFileSelected(evt) {
       const file = evt.target && evt.target.files && evt.target.files[0];
       if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        mirrorDraft.statusMsg = 'Bitte eine gültige Bilddatei (JPG, PNG, WebP) wählen.';
+        openRomanMirrorModal('studio');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -3353,13 +3283,17 @@ function startNewSession() {
           const maxSide = 1024;
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
           const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           mirrorDraft.photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
           mirrorDraft.resultDataUrl = null;
           mirrorDraft.statusMsg = 'Foto geladen. Jetzt Rolle prüfen und für 400 Denare umwandeln.';
+          openRomanMirrorModal('studio');
+        };
+        img.onerror = () => {
+          mirrorDraft.statusMsg = 'Das Bild konnte nicht gelesen werden.';
           openRomanMirrorModal('studio');
         };
         img.src = reader.result;
@@ -3414,13 +3348,6 @@ function startNewSession() {
         });
 
         mirrorDraft.resultDataUrl = framedImage;
-        mirrorDraft.galleryItems = saveMirrorGalleryItem({
-         roleId: roleObj.id,
-         label: roleObj.label,
-         bannerTitle: roleObj.bannerTitle || roleObj.label,
-         date: getTodayStr(),
-         image: framedImage
-        });
         mirrorDraft.statusMsg = `🎉 Fertig! ${ROMAN_MIRROR_COST} Denare wurden abgezogen und das Bild in deiner Galerie gespeichert.`;
         launchConfetti();
         openRomanMirrorModal('studio');
@@ -3523,7 +3450,7 @@ function startNewSession() {
     }
 
     function openModal(html) { const o = document.getElementById('modal-overlay'); document.getElementById('modal-box').innerHTML = html; o.classList.remove('hidden'); o.classList.add('flex'); }
-    function closeModal() { const o = document.getElementById('modal-overlay'); o.classList.add('hidden'); o.classList.remove('flex'); }
+    function closeModal() { const o = document.getElementById('modal-overlay'); const box = document.getElementById('modal-box'); if (box) box.innerHTML = ''; o.classList.add('hidden'); o.classList.remove('flex'); }
 
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d');
@@ -3533,6 +3460,12 @@ function startNewSession() {
       (function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height); pieces.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.fill(); p.y += p.d; }); if (++f < 90) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height); })();
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const o = document.getElementById('modal-overlay');
+        if (o && !o.classList.contains('hidden')) closeModal();
+      }
+    });
     window.onload = function () {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
       if (isChristmasWindow() && state.streak > 0) {
