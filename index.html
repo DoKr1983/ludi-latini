@@ -407,6 +407,63 @@
       display: block; touch-action: none;
     }
 
+
+    /* === LEKTION 1: REGELWERK, AUDIO & MOBILE-PINS === */
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(230, 195, 106, 0.65);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e6c36a;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .audio-btn:active { transform: scale(0.92); background: rgba(230, 195, 106, 0.2); }
+    .rule-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid rgba(230, 195, 106, 0.45);
+      background: rgba(230, 195, 106, 0.12);
+      color: #e6c36a;
+    }
+    .clause-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .clause-chip.selected {
+      border-color: #e6c36a;
+      background: rgba(234, 179, 8, 0.22);
+      color: #fff3d1;
+      transform: translateY(-1px);
+    }
+    .clause-chip .role-tag {
+      font-size: 9px;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .clause-chip.selected .role-tag { color: #e6c36a; }
+
     /* === FOOTER KOMPLETT GOLD (BRONZE IN TORCHLIGHT) === */
     #bottom-nav .nav-btn { color: var(--gold); }
     body.theme-torchlight #bottom-nav .nav-btn { color: #cd7f32 !important; }
@@ -603,6 +660,13 @@
       { id: 'l1_nunc', lesson: 1, la: 'nunc', displayLa: 'nunc (Adv.)', de: 'nun, jetzt', altDe: ['nun', 'jetzt'] },
       { id: 'l1_etiam', lesson: 1, la: 'etiam', displayLa: 'etiam', de: 'auch', altDe: ['sogar'] },
       { id: 'l1_ridere', lesson: 1, la: 'ridere', displayLa: 'rīdēre (rīdet)', de: 'lachen', altDe: [] },
+      { id: 'l1_domus', lesson: 1, la: 'domus', displayLa: 'domus f.', de: 'Stadthaus, Einfamilienhaus', altDe: ['stadthaus', 'einfamilienhaus', 'haus'] },
+      { id: 'l1_insula', lesson: 1, la: 'insula', displayLa: 'īnsula f.', de: 'Mietshaus, Wohnblock', altDe: ['mietshaus', 'mehrfamilienhaus', 'wohnblock'] },
+      { id: 'l1_taberna', lesson: 1, la: 'taberna', displayLa: 'taberna f.', de: 'Laden, Werkstatt, Imbiss', altDe: ['laden', 'werkstatt', 'imbiss', 'ladenlokal'] },
+      { id: 'l1_cubiculum', lesson: 1, la: 'cubiculum', displayLa: 'cubiculum n.', de: 'Schlaf-/Wohnzimmer', altDe: ['schlafzimmer', 'wohnzimmer', 'zimmer'] },
+      { id: 'l1_triclinium', lesson: 1, la: 'triclinium', displayLa: 'trīclīnium n.', de: 'Speisezimmer', altDe: ['speisezimmer', 'esszimmer'] },
+      { id: 'l1_botellum', lesson: 1, la: 'botellum', displayLa: 'botellum n.', de: 'Würstchen', altDe: ['würstchen', 'wurst'] },
+      { id: 'l1_in_akk', lesson: 1, la: 'in', displayLa: 'in (+ Akk.)', de: 'in (wohin?)', altDe: ['in', 'hinein'] },
       { id: 'l1_tenere', lesson: 1, la: 'tenere', displayLa: 'tenēre (tenet)', de: 'halten', altDe: ['festhalten'] },
 
       // LEKTION 2
@@ -965,6 +1029,167 @@
       { id: 'ct_gladius', item: 'Gladius (Kurzschwert)', correctIds: ['gladiator'], explanation: 'Der Gladius (Kurzschwert) war die Waffe des Gladiators.' }
     ];
 
+
+    /*************************************************************************
+     * 1c. LEKTION 1: FAMILIE DER CORNELIER, INSULA, REGELWERK & AUDIO
+     *************************************************************************/
+    const FAMILIA_IMAGE_SRC = './assets/familia_cornelia.webp';
+    const INSULA_IMAGE_SRC = './assets/insula_romana.webp';
+
+    const FAMILIA_HOTSPOTS = [
+      { id: 'publius', num: 1, x: 14, y: 42, name: 'Pūblius Cornēlius Prīscus', role: 'avus m.', de: 'Großvater', desc: 'Der alte Großvater (avus) trägt die weiße Toga und stützt sich auf seinen Stab. Er genießt hohes Ansehen in der familia.' },
+      { id: 'quintus', num: 2, x: 29, y: 38, name: 'Quīntus Cornēlius Prīscus', role: 'pater m.', de: 'Vater / Hausherr', desc: 'Der Familienvater (pater familias / dominus) ist als Anwalt tätig und trägt eine Schriftrolle.' },
+      { id: 'aulus', num: 3, x: 40, y: 63, name: 'Aulus Cornēlius Prīscus', role: 'fīlius m.', de: 'Sohn', desc: 'Der junge Sohn (fīlius) trägt eine gegürtete Tunica und das goldene Schutzamulett (bulla) um den Hals.' },
+      { id: 'valeria', num: 4, x: 51, y: 37, name: 'Valeria', role: 'māter f.', de: 'Mutter / Herrin', desc: 'Die Mutter (māter / domina) führt den Haushalt und trägt über der Tunica das lange Gewand und die Palla.' },
+      { id: 'cornelia', num: 5, x: 63, y: 49, name: 'Cornēlia', role: 'fīlia f.', de: 'Tochter', desc: 'Die Tochter (fīlia) trägt eine gegürtete Tunica und hält eine kleine Leier (lyra) in den Händen.' },
+      { id: 'issa', num: 6, x: 70, y: 80, name: 'Issa', role: 'catella f.', de: 'Hündchen', desc: 'Das kleine Hündchen (catella) der Familie sorgt im Atrium oft für Trubel und Gelächter.' },
+      { id: 'delia', num: 7, x: 75, y: 45, name: 'Dēlia', role: 'serva f.', de: 'Sklavin', desc: 'Die Sklavin (serva) hilft im Haushalt und trägt hier eine Amphore für Wasser oder Vorräte.' },
+      { id: 'syrus', num: 8, x: 88, y: 44, name: 'Syrus', role: 'servus m.', de: 'Sklave', desc: 'Der Sklave (servus) erledigt Botengänge, Einkäufe und Schreibarbeiten auf seiner Wachstafel.' }
+    ];
+
+    const INSULA_HOTSPOTS = [
+      { id: 'tabernae', num: 1, x: 35, y: 78, la: 'tabernae', de: 'Läden & Werkstätten', desc: 'Im Erdgeschoss lagen straßenseitig kleine Läden, Werkstätten und Garküchen (Imbisse), weil es in den oberen Wohnungen oft keine eigene Küche gab.' },
+      { id: 'brunnen', num: 2, x: 18, y: 85, la: 'fōns', de: 'Wasserholen am Brunnen', desc: 'Die meisten Mietwohnungen hatten keinen eigenen Wasseranschluss. Das Wasser musste mühsam in Eimern und Krügen vom öffentlichen Brunnen hochgetragen werden.' },
+      { id: 'cubicula', num: 3, x: 46, y: 44, la: 'cubicula', de: 'Enge Wohn- & Schlafräume', desc: 'In den oberen Stockwerken lebten viele Familien auf engstem Raum (oft nur 1–2 Zimmer). Es war laut, hellhörig und im Winter kalt.' },
+      { id: 'brand', num: 4, x: 80, y: 20, la: 'incendium', de: 'Brand- & Einsturzgefahr', desc: 'Da viele Insulae hoch (oft 6–7 Stockwerke) und leicht aus Holz und Ziegel gebaut waren, bestand große Gefahr durch Brände und Einstürze.' }
+    ];
+
+    const GRAMMAR_RULES_DB = [
+      {
+        id: 'r_l1_akk',
+        lesson: 1,
+        title: 'Akkusativ (Objekt & Endungen)',
+        badge: 'Lektion 1',
+        summary: 'Mit „Wen oder was?“ fragst du nach dem Akkusativobjekt (AO).',
+        details: 'Typische Endungen im Singular: <b>-am</b> (a-Dekl., z. B. famili<b>am</b>, serv<b>am</b>), <b>-um</b> (o-Dekl., z. B. av<b>um</b>, fīli<b>um</b>) und <b>-em</b> (kons. Dekl., z. B. patr<b>em</b>, māt<b>rem</b>, clāmōr<b>em</b>).'
+      },
+      {
+        id: 'r_l1_satzglieder',
+        lesson: 1,
+        title: 'Satzglieder: S, P & AO',
+        badge: 'Lektion 1',
+        summary: 'Subjekt (S), Prädikat (P) und Akkusativobjekt (AO) bestimmen.',
+        details: 'Beispiel: <b>Māter</b> (S – Wer?) <b>fīlium</b> (AO – Wen?) <b>videt</b> (P – Was tut sie?). Das Prädikat steht im Lateinischen oft am Satzende.'
+      },
+      {
+        id: 'r_l1_genus',
+        lesson: 1,
+        title: 'Genus (m., f., n.)',
+        badge: 'Lektion 1',
+        summary: 'Das grammatische Geschlecht weicht teils vom Deutschen ab.',
+        details: '<b>m.</b> = maskulinum (pater, avus, servus), <b>f.</b> = femininum (māter, familia, taberna), <b>n.</b> = neutrum (cubiculum, trīclīnium, botellum). Lerne das Genus immer direkt mit!'
+      },
+      {
+        id: 'r_l1_versteckt',
+        lesson: 1,
+        title: 'Verstecktes Subjekt & Prädikatsnomen',
+        badge: 'Lektion 1',
+        summary: 'Ein lateinisches Verb allein kann schon ein ganzer Satz sein.',
+        details: '<b>Venit.</b> = Er/sie/es kommt. Bei <b>est</b> steht oft ein Prädikatsnomen im Nominativ: <b>Pūblius avus est.</b> (Publius ist der Großvater.)'
+      },
+      {
+        id: 'r_l1_artikel',
+        lesson: 1,
+        title: 'Artikel im Deutschen',
+        badge: 'Lektion 1',
+        summary: 'Im Lateinischen gibt es keine Artikel (der/die/das).',
+        details: 'Beim Übersetzen ergänzt du sinngemäß <b>der/die/das</b>, <b>ein/eine</b> oder auch <b>sein/ihr/mein</b> (z. B. <i>Cornēlia avum videt</i> → Cornelia sieht <b>ihren</b> Großvater).'
+      },
+      {
+        id: 'r_l1_kleine_woerter',
+        lesson: 1,
+        title: 'Wortarten & „kleine Wörter“',
+        badge: 'Lektion 1',
+        summary: 'Wichtige Adverbien, Konjunktionen und Ausrufe.',
+        details: 'Adverbien: <b>ubi, ibi, tum, nunc, hodiē, subitō</b> • Konjunktionen: <b>et, nam, sed</b> • Verneinung: <b>nōn</b> • Ausruf: <b>ecce!</b> • Partikel: <b>etiam</b>.'
+      },
+      {
+        id: 'r_l2_konj',
+        lesson: 2,
+        title: 'Konjugationen im Präsens',
+        badge: 'Lektion 2',
+        summary: 'a-, e-, i-, konsonantische und gemischte Konjugation.',
+        details: 'Erkenne die Gruppe am Infinitiv: <b>-āre</b> (rogāre), <b>-ēre</b> (vidēre), <b>-īre</b> (audīre), kurzes <b>-ere</b> (quaerere / capere).'
+      },
+      {
+        id: 'r_l3_pron',
+        lesson: 3,
+        title: 'Personal- & Objektpronomen',
+        badge: 'Lektion 3',
+        summary: 'ego/mē, tū/tē, nōs, vōs sowie eum, eam, eōs, eās.',
+        details: 'Im Akkusativ (Objekt) lauten die Formen: <b>mē</b> (mich), <b>tē</b> (dich), <b>nōs</b> (uns), <b>vōs</b> (euch), <b>eum</b> (ihn), <b>eam</b> (sie Sg.), <b>eōs/eās</b> (sie Pl.).'
+      }
+    ];
+
+    const L1_CLAUSE_TASKS = [
+      { words: ['Māter', 'fīlium', 'videt.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen oder was sieht die Mutter?', explanation: 'fīlium ist das Akkusativobjekt (Endung -um): Wen sieht die Mutter? Den Sohn!' },
+      { words: ['Cornēlia', 'avum', 'exspectat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen erwartet Cornelia?', explanation: 'avum ist das Akkusativobjekt (Endung -um): Wen erwartet sie? Den Großvater.' },
+      { words: ['Servus', 'clāmōrem', 'audit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Was hört der Sklave?', explanation: 'clāmōrem ist das Akkusativobjekt (Endung -em): Was hört er? Den Lärm.' },
+      { words: ['Pater', 'familiam', 'quaerit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen sucht der Vater?', explanation: 'familiam ist das Akkusativobjekt (Endung -am): Wen sucht er? Die Familie.' },
+      { words: ['Dēlia', 'botellum', 'tenet.'], targetIdx: 0, role: 'S (Subjekt)', question: 'Markiere das Subjekt (S) – Wer handelt hier?', explanation: 'Dēlia steht im Nominativ und ist das Subjekt (Wer hält das Würstchen?).' },
+      { words: ['Aulus', 'subitō', 'rīdet.'], targetIdx: 2, role: 'P (Prädikat)', question: 'Markiere das Prädikat (P) – Was tut Aulus?', explanation: 'rīdet (lacht) ist das Prädikat des Satzes.' }
+    ];
+
+    const L1_CHEST_TASKS = [
+      { prompt: 'Nominativ: avus', options: ['avum', 'avam', 'avem', 'avus'], correct: 'avum', explanation: 'o-Deklination: avus → Akkusativ Singular: avum.' },
+      { prompt: 'Nominativ: familia', options: ['familiam', 'familium', 'familem', 'familia'], correct: 'familiam', explanation: 'a-Deklination: familia → Akkusativ Singular: familiam.' },
+      { prompt: 'Nominativ: pater', options: ['patrem', 'patrum', 'patram', 'pater'], correct: 'patrem', explanation: 'konsonantische Deklination: pater → Akkusativ Singular: patrem.' },
+      { prompt: 'Akkusativ: clāmōrem', options: ['clāmor', 'clāmōr', 'clāma', 'clāmum'], correct: 'clāmor', explanation: 'clāmōrem ist der Akkusativ von clāmor (Lärm, Geschrei).' },
+      { prompt: 'Nominativ: dominus', options: ['dominum', 'dominam', 'dominem', 'domina'], correct: 'dominum', explanation: 'o-Deklination: dominus → Akkusativ Singular: dominum.' }
+    ];
+
+    const L1_SHARD_TASKS = [
+      { prompt: 'Setze den Stamm + Endung für „er/sie/es arbeitet“ zusammen:', parts: ['labōr-', 'at'], distractors: ['et', 'it', 'ant'], explanation: 'a-Konjugation: labōrāre → labōr-at.' },
+      { prompt: 'Setze den Stamm + Endung für „er/sie/es hält“ zusammen:', parts: ['ten-', 'et'], distractors: ['at', 'it', 'unt'], explanation: 'e-Konjugation: tenēre → ten-et.' },
+      { prompt: 'Setze den Stamm + Endung für „er/sie/es läuft“ zusammen:', parts: ['curr-', 'it'], distractors: ['at', 'et', 'āmus'], explanation: 'konsonantische Konjugation: currere → curr-it.' }
+    ];
+
+    // Störungsfreie Sprachausgabe (lokales speechSynthesis mit Timeout)
+    let currentSpeechTimer = null;
+    function speakLatin(text, btnEl) {
+      const clean = (text || '').replace(/\([^)]*\)/g, '').replace(/[•|]/g, ' ').trim();
+      if (!clean) return;
+      try {
+        if (!('speechSynthesis' in window)) {
+          showAudioToast('Audio auf diesem Gerät nicht verfügbar.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        if (currentSpeechTimer) { clearTimeout(currentSpeechTimer); currentSpeechTimer = null; }
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'it-IT'; // meist sauberste Aussprache für Latein auf Mobilgeräten
+        utter.rate = 0.88;
+        if (btnEl) btnEl.classList.add('opacity-60');
+        const finish = () => {
+          if (currentSpeechTimer) { clearTimeout(currentSpeechTimer); currentSpeechTimer = null; }
+          if (btnEl) btnEl.classList.remove('opacity-60');
+        };
+        utter.onend = finish;
+        utter.onerror = () => { finish(); showAudioToast('Audio konnte nicht abgespielt werden.'); };
+        currentSpeechTimer = setTimeout(() => {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          finish();
+        }, 2500);
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showAudioToast('Audio auf diesem Gerät nicht verfügbar.');
+      }
+    }
+
+    function showAudioToast(msg) {
+      const id = 'll-audio-toast';
+      let el = document.getElementById(id);
+      if (!el) {
+        el = document.createElement('div');
+        el.id = id;
+        el.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3 py-1.5 rounded-full bg-slate-900 border border-[#e6c36a]/60 text-[11px] font-bold text-[#e6c36a] shadow-lg';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => { if (el) el.classList.add('hidden'); }, 2200);
+    }
+
     /*************************************************************************
      * 2. LANGZEIT-XP-RÄNGE, THEMES & UPGRADES
      *************************************************************************/
@@ -1311,8 +1536,45 @@
         explanation: ctQ.explanation
       };
 
+      const l1Clause = shuffle(L1_CLAUSE_TASKS)[0];
+      const clauseTask = {
+        category: 'clause_pick',
+        words: l1Clause.words,
+        targetIdx: l1Clause.targetIdx,
+        role: l1Clause.role,
+        question: l1Clause.question,
+        explanation: l1Clause.explanation
+      };
+
+      const l1Chest = shuffle(L1_CHEST_TASKS)[0];
+      const chestTask = {
+        category: 'grammar',
+        grammarSubType: 'mc',
+        badge: 'Truhen-Paar • Nom. ↔ Akk.',
+        question: `${l1Chest.prompt} – Wie lautet die passende Form?`,
+        options: shuffle(l1Chest.options),
+        correct: l1Chest.correct,
+        explanation: l1Chest.explanation
+      };
+
+      const l1Shard = shuffle(L1_SHARD_TASKS)[0];
+      const shardTask = {
+        category: 'grammar',
+        grammarSubType: 'mc',
+        badge: 'Scherben-Puzzle • Stamm + Endung',
+        question: l1Shard.prompt,
+        options: shuffle([l1Shard.parts.join(''), ...l1Shard.distractors.map(d => l1Shard.parts[0].replace('-', '') + d)]),
+        correct: l1Shard.parts.join(''),
+        explanation: l1Shard.explanation
+      };
+
+      const l1BonusVocabs = shuffle(VOCABULARY_DB.filter(v => v.lesson <= 1)).slice(0, 3).map(v => {
+        const dist = shuffle(VOCABULARY_DB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.de);
+        return { category: 'vocab', subType: 'mc', vocabId: v.id, lesson: v.lesson, promptTitle: 'Lektion 1 • Auffrischung', promptMain: v.displayLa, options: shuffle([v.de, ...dist]), correctAnswer: v.de, explanation: `${v.displayLa} = ${v.de}` };
+      });
+
       currentSession = {
-        tasks: shuffle([...vocabs, ...grammars, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
+        tasks: shuffle([...vocabs, ...l1BonusVocabs, ...grammars, clauseTask, chestTask, shardTask, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
         currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false,
         isBonusRound: state.dailyStats.sessionsCompleted >= 1
       };
@@ -1336,7 +1598,8 @@
 
       let bodyHtml = '';
       if (t.category === 'vocab') {
-        bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><h2 class="text-2xl font-bold mb-5 text-white">${t.promptMain}</h2>`;
+        const safeSpeak = String(t.promptMain || '').replace(/'/g, "");
+        bodyHtml = `<p class="text-xs font-bold uppercase text-sky-400 mb-1">${t.promptTitle}</p><div class="flex items-center justify-between gap-2 mb-5"><h2 class="text-2xl font-bold text-white">${t.promptMain}</h2><button type="button" onclick="speakLatin('${safeSpeak}', this)" class="audio-btn" title="Vorlesen">🔊</button></div>`;
         if (t.subType === 'mc') {
           bodyHtml += `<div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
         } else {
@@ -1431,6 +1694,13 @@
             }).join('')}
           </div>
           <button onclick="submitClothingMulti()" class="btn-roman-cta">✓ Prüfen</button>`;
+      } else if (t.category === 'clause_pick') {
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-amber-300 mb-1">Satzglieder • ${t.role}</p>
+          <h2 class="text-lg font-bold mb-4 text-white">${t.question}</h2>
+          <div class="flex flex-wrap gap-2 justify-center mb-2">
+            ${t.words.map((w, idx) => `<button type="button" onclick="answerClausePick(${idx})" class="clause-chip"><span>${w}</span><span class="role-tag">Wort ${idx + 1}</span></button>`).join('')}
+          </div>`;
       } else {
         bodyHtml = `<p class="text-xs font-bold uppercase text-amber-400 mb-1">${t.tag}</p><h2 class="text-lg font-bold mb-5 text-white">${t.question}</h2><div class="space-y-2.5">${t.options.map((opt, i) => `<button onclick="answerTask(${i})" class="btn-3d w-full text-left p-4 rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-amber-400 font-semibold text-sm">${opt}</button>`).join('')}</div>`;
       }
@@ -1466,6 +1736,15 @@
         fb.classList.remove('hidden');
         fb.innerHTML = `<div class="rounded-2xl p-4 border-2 animate-pop bg-rose-500/15 border-rose-500 text-rose-100"><div class="flex items-center gap-3 mb-2"><img src="./assets/marcus-tip.webp" alt="Marcus" class="w-12 h-12 rounded-xl object-contain bg-slate-900/60 border border-amber-400/30 shrink-0" onerror="this.style.display='none'" /><div class="font-bold text-base">💡 Nicht ganz – es ist die ${grpObj.label}</div></div><p class="text-xs opacity-90 mb-3">${grpObj.clue}</p><button onclick="goToConjStep2()" class="btn-3d w-full py-2.5 rounded-xl font-bold text-white bg-rose-600 text-sm">Weiter zu Schritt 2 →</button></div>`;
       }
+    }
+
+
+    function answerClausePick(idx) {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      const ok = idx === t.targetIdx;
+      if (ok) state.weeklyStats.conjSolved += 1;
+      showFeedback(ok, ok ? 'Optime! Richtiges Satzglied!' : 'Nicht ganz richtig', t.explanation);
     }
 
     function goToConjStep2() { currentSession.tasks[currentSession.currentIndex].step = 2; renderSessionTask(); }
@@ -1672,6 +1951,7 @@
       }
       if (tab === 'home') renderHome();
       if (tab === 'atlas') renderAtlas();
+      if (tab === 'rules') renderRules();
       if (tab === 'saturnalien') renderSaturnalien();
       if (tab === 'arcade') renderArcade();
       if (tab === 'missions') renderMissions();
@@ -1701,7 +1981,7 @@
                     ? `<b>Io Saturnalia &amp; Frohe Weihnachten, ${userName}!</b> 🎁 Als mein Geschenk bleibt dein <b>Streak über alle 3 Feiertage (24.–26.12.) automatisch geschützt</b> – genieß die Zeit mit deiner Familie!`
                     : (state.dailyStats.arcadeUnlocked
                         ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?`
-                        : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben in der Latein-Arena?`)
+                        : `Salve, <b>${userName}</b>! Bereit für deine 28 Aufgaben (~10 Min.) in der Latein-Arena?`)
                   }
                 </p>
               </div>
@@ -1795,6 +2075,21 @@
             </div>
           </div>
 
+          <!-- NEUES REGELWERK (NACHSLAGEWERK) -->
+          <div onclick="switchTab('rules')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Regelwerk • Lektion 1</div>
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="./assets/icon-grammatik.webp" alt="Regelwerk" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>📜</span>'" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white leading-snug">Grammatik-Nachschlagewerk</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Akkusativ, Satzglieder, Genus &amp; kleine Wörter</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[var(--red-top)] to-[var(--red-bottom)] border border-[var(--gold)] text-[#fff3d1] shadow">Öffnen →</span>
+            </div>
+          </div>
+
           <!-- RÖMER-SPIEGEL (FOTO-UMKLEIDE GEGEN DENARE) -->
           ${state.romanMirrorEnabled ? `
           <div onclick="openRomanMirrorModal()" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
@@ -1880,11 +2175,18 @@
         </div>`;
     }
 
-    let atlasTab = 'domus'; // 'domus' | 'kleidung'
+    let atlasTab = 'domus'; // 'domus' | 'familia' | 'insula' | 'kleidung'
     let domusSelectedId = 'atrium';
+    let familiaSelectedId = 'quintus';
+    let insulaSelectedId = 'tabernae';
 
     function renderAtlas() {
-      const domusContent = atlasTab === 'domus' ? renderDomusSection() : renderClothingSection();
+      let body = '';
+      if (atlasTab === 'domus') body = renderDomusSection();
+      else if (atlasTab === 'familia') body = renderFamiliaSection();
+      else if (atlasTab === 'insula') body = renderInsulaSection();
+      else body = renderClothingSection();
+
       document.getElementById('app-content').innerHTML = `
         <div class="space-y-4 animate-pop pt-2">
           <div class="flex items-center justify-between gap-2">
@@ -1894,11 +2196,109 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="atlasTab='domus'; renderAtlas();" class="py-2.5 rounded-xl font-bold text-xs border ${atlasTab === 'domus' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">🏛️ Stadtvilla (Domus)</button>
-            <button onclick="atlasTab='kleidung'; renderAtlas();" class="py-2.5 rounded-xl font-bold text-xs border ${atlasTab === 'kleidung' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">👘 Kleidung</button>
+            <button onclick="atlasTab='domus'; renderAtlas();" class="py-2 rounded-xl font-bold text-xs border ${atlasTab === 'domus' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">🏛️ Stadtvilla (Domus)</button>
+            <button onclick="atlasTab='familia'; renderAtlas();" class="py-2 rounded-xl font-bold text-xs border ${atlasTab === 'familia' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">👨‍👩‍👧‍👦 Familie</button>
+            <button onclick="atlasTab='insula'; renderAtlas();" class="py-2 rounded-xl font-bold text-xs border ${atlasTab === 'insula' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">🏢 Mietshaus (Insula)</button>
+            <button onclick="atlasTab='kleidung'; renderAtlas();" class="py-2 rounded-xl font-bold text-xs border ${atlasTab === 'kleidung' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-200 border-slate-700'}">👘 Kleidung</button>
           </div>
 
-          ${domusContent}
+          ${body}
+        </div>`;
+    }
+
+    function renderFamiliaSection() {
+      const sel = FAMILIA_HOTSPOTS.find(h => h.id === familiaSelectedId) || FAMILIA_HOTSPOTS[0];
+      const pinsHtml = FAMILIA_HOTSPOTS.map(h => {
+        const isActive = h.id === familiaSelectedId;
+        return `<button type="button" onclick="familiaSelectedId='${h.id}'; renderAtlas();" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.name}">${h.num}</button>`;
+      }).join('');
+
+      return `
+        <div class="card-roman-frame p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-300">Familia Cornēlia • um 100 n. Chr.</span>
+            <span class="rule-badge">Lektion 1</span>
+          </div>
+          <div class="atlas-stage bg-[#0b1320]">
+            <img src="${FAMILIA_IMAGE_SRC}" alt="Die Familie der Cornelier" class="w-full h-auto block" />
+            ${pinsHtml}
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/85 border border-[#e6c36a]/45 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-roman font-bold text-sm text-[#e6c36a] leading-tight">${sel.num}. ${sel.name}</div>
+                <div class="text-[11px] text-sky-300 font-bold">${sel.role} – ${sel.de}</div>
+              </div>
+              <button type="button" onclick="speakLatin('${sel.name}', this)" class="audio-btn" title="Vorlesen">🔊</button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${FAMILIA_HOTSPOTS.map(h => `<button type="button" onclick="familiaSelectedId='${h.id}'; renderAtlas();" class="text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border ${h.id === familiaSelectedId ? 'bg-amber-500/20 border-[#e6c36a] text-[#e6c36a]' : 'bg-slate-900/50 border-slate-700 text-slate-300'}">${h.num}. ${h.name.split(' ')[0]} (${h.de})</button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderInsulaSection() {
+      const sel = INSULA_HOTSPOTS.find(h => h.id === insulaSelectedId) || INSULA_HOTSPOTS[0];
+      const pinsHtml = INSULA_HOTSPOTS.map(h => {
+        const isActive = h.id === insulaSelectedId;
+        return `<button type="button" onclick="insulaSelectedId='${h.id}'; renderAtlas();" class="hotspot-pin ${isActive ? 'active' : ''}" style="left:${h.x}%; top:${h.y}%;" title="${h.la}">${h.num}</button>`;
+      }).join('');
+
+      return `
+        <div class="card-roman-frame p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-300">Römisches Mietshaus (īnsula)</span>
+            <span class="rule-badge">Lektion 1</span>
+          </div>
+          <div class="atlas-stage bg-[#f3ead8]">
+            <img src="${INSULA_IMAGE_SRC}" alt="Querschnitt durch eine römische Insula" class="w-full h-auto block" />
+            ${pinsHtml}
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/85 border border-[#e6c36a]/45 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-roman font-bold text-sm text-[#e6c36a]">${sel.num}. ${sel.la}</div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-sky-300">${sel.de}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${sel.desc}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700 text-xs text-slate-300 space-y-1">
+            <div class="font-bold text-[#e6c36a] mb-1">Domus vs. Insula im Vergleich</div>
+            <div>• <b>Domus:</b> Einfamilienhaus, Atrium, Peristyl, fließendes Wasser, ruhig</div>
+            <div>• <b>Insula:</b> 6–7 Stockwerke, enge Kammern, kein Wasseranschluss, Brand- &amp; Einsturzgefahr</div>
+          </div>
+        </div>`;
+    }
+
+    let rulesFilterLesson = 1;
+    function renderRules() {
+      const list = rulesFilterLesson === 'all' ? GRAMMAR_RULES_DB : GRAMMAR_RULES_DB.filter(r => r.lesson === rulesFilterLesson);
+      document.getElementById('app-content').innerHTML = `
+        <div class="space-y-4 animate-pop pt-2">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl card-surface text-xs font-bold">← Arena</button>
+            <h2 class="font-roman text-lg font-bold text-[#e6c36a]">Regelwerk</h2>
+            <span class="w-14"></span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="rulesFilterLesson=1; renderRules();" class="py-2 rounded-xl text-[11px] font-bold border ${rulesFilterLesson === 1 ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-300 border-slate-700'}">Lektion 1</button>
+            <button onclick="rulesFilterLesson=2; renderRules();" class="py-2 rounded-xl text-[11px] font-bold border ${rulesFilterLesson === 2 ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-300 border-slate-700'}">Lektion 2</button>
+            <button onclick="rulesFilterLesson=3; renderRules();" class="py-2 rounded-xl text-[11px] font-bold border ${rulesFilterLesson === 3 ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-300 border-slate-700'}">Lektion 3</button>
+            <button onclick="rulesFilterLesson='all'; renderRules();" class="py-2 rounded-xl text-[11px] font-bold border ${rulesFilterLesson === 'all' ? 'bg-amber-500 text-slate-950 border-amber-300' : 'card-surface text-slate-300 border-slate-700'}">Alle</button>
+          </div>
+          <div class="space-y-2.5">
+            ${list.map(r => `
+              <div class="card-surface rounded-2xl p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-sm text-[#e6c36a]">${r.title}</h3>
+                  <span class="rule-badge">${r.badge}</span>
+                </div>
+                <p class="text-xs font-semibold text-white">${r.summary}</p>
+                <p class="text-xs text-slate-300 leading-relaxed">${r.details}</p>
+              </div>
+            `).join('')}
+          </div>
         </div>`;
     }
 
