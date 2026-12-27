@@ -789,7 +789,7 @@
       { sg3: 'vocat', pl3: 'vocant', sg3De: 'ruft', pl3De: 'rufen', sg1: 'vocō', sg1De: 'rufe' },
       { sg3: 'videt', pl3: 'vident', sg3De: 'sieht', pl3De: 'sehen', sg1: 'videō', sg1De: 'sehe' },
       { sg3: 'amat', pl3: 'amant', sg3De: 'liebt', pl3De: 'lieben', sg1: 'amō', sg1De: 'liebe' },
-      { sg3: 'adiuvat', pl3: 'adiuvant', sg3De: 'hilft', pl3De: 'helfen', sg1: 'adiuvō', sg1De: 'helfe' },
+      { sg3: 'adiuvat', pl3: 'adiuvant', sg3De: 'unterstützt', pl3De: 'unterstützen', sg1: 'adiuvō', sg1De: 'unterstütze' },
       { sg3: 'salūtat', pl3: 'salūtant', sg3De: 'grüßt', pl3De: 'grüßen', sg1: 'salūtō', sg1De: 'grüße' }
     ];
 
@@ -1122,12 +1122,18 @@
     ];
 
     const L1_CLAUSE_TASKS = [
-      { words: ['Māter', 'fīlium', 'videt.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen oder was sieht die Mutter?', explanation: 'fīlium ist das Akkusativobjekt (Endung -um): Wen sieht die Mutter? Den Sohn!' },
-      { words: ['Cornēlia', 'avum', 'exspectat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen erwartet Cornelia?', explanation: 'avum ist das Akkusativobjekt (Endung -um): Wen erwartet sie? Den Großvater.' },
-      { words: ['Servus', 'clāmōrem', 'audit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Was hört der Sklave?', explanation: 'clāmōrem ist das Akkusativobjekt (Endung -em): Was hört er? Den Lärm.' },
-      { words: ['Pater', 'familiam', 'quaerit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen sucht der Vater?', explanation: 'familiam ist das Akkusativobjekt (Endung -am): Wen sucht er? Die Familie.' },
-      { words: ['Dēlia', 'botellum', 'tenet.'], targetIdx: 0, role: 'S (Subjekt)', question: 'Markiere das Subjekt (S) – Wer handelt hier?', explanation: 'Dēlia steht im Nominativ und ist das Subjekt (Wer hält das Würstchen?).' },
-      { words: ['Aulus', 'subitō', 'rīdet.'], targetIdx: 2, role: 'P (Prädikat)', question: 'Markiere das Prädikat (P) – Was tut Aulus?', explanation: 'rīdet (lacht) ist das Prädikat des Satzes.' }
+      { words: ['Māter', 'fīlium', 'videt.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen oder was sieht die Mutter?', deTranslation: 'Die Mutter sieht den Sohn.', explanation: 'fīlium ist das Akkusativobjekt (Endung -um): Wen sieht die Mutter? Den Sohn!' },
+      { words: ['Cornēlia', 'avum', 'exspectat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen erwartet Cornelia?', deTranslation: 'Cornelia erwartet den Großvater.', explanation: 'avum ist das Akkusativobjekt (Endung -um): Wen erwartet sie? Den Großvater.' },
+      { words: ['Servus', 'clāmōrem', 'audit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Was hört der Sklave?', deTranslation: 'Der Sklave hört den Lärm.', explanation: 'clāmōrem ist das Akkusativobjekt (Endung -em): Was hört er? Den Lärm.' },
+      { words: ['Pater', 'familiam', 'quaerit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen sucht der Vater?', deTranslation: 'Der Vater sucht die Familie.', explanation: 'familiam ist das Akkusativobjekt (Endung -am): Wen sucht er? Die Familie.' },
+      { words: ['Dēlia', 'botellum', 'tenet.'], targetIdx: 0, role: 'S (Subjekt)', question: 'Markiere das Subjekt (S) – Wer handelt hier?', deTranslation: 'Delia hält das Würstchen.', explanation: 'Dēlia steht im Nominativ und ist das Subjekt (Wer hält das Würstchen?).' },
+      { words: ['Aulus', 'subitō', 'rīdet.'], targetIdx: 2, role: 'P (Prädikat)', question: 'Markiere das Prädikat (P) – Was tut Aulus?', deTranslation: 'Aulus lacht plötzlich.', explanation: 'rīdet (lacht) ist das Prädikat des Satzes.' },
+      { words: ['Domina', 'servam', 'vocat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen ruft die Herrin?', deTranslation: 'Die Herrin ruft die Sklavin.', explanation: 'servam ist das Akkusativobjekt (Endung -am): Wen ruft sie? Die Sklavin.' },
+      { words: ['Fīlius', 'patrem', 'salūtat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen grüßt der Sohn?', deTranslation: 'Der Sohn grüßt den Vater.', explanation: 'patrem ist das Akkusativobjekt (Endung -em): Wen grüßt er? Den Vater.' },
+      { words: ['Vīlicus', 'equum', 'dūcit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Was führt der Gutsverwalter?', deTranslation: 'Der Gutsverwalter führt das Pferd.', explanation: 'equum ist das Akkusativobjekt (Endung -um): Was führt er? Das Pferd.' },
+      { words: ['Puella', 'cēnam', 'parat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Was bereitet das Mädchen vor?', deTranslation: 'Das Mädchen bereitet die Mahlzeit vor.', explanation: 'cēnam ist das Akkusativobjekt (Endung -am): Was bereitet sie vor? Die Mahlzeit.' },
+      { words: ['Canis', 'leporem', 'capit.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen fängt der Hund?', deTranslation: 'Der Hund fängt den Hasen.', explanation: 'leporem ist das Akkusativobjekt (Endung -em): Wen fängt er? Den Hasen.' },
+      { words: ['Uxor', 'marītum', 'adiuvat.'], targetIdx: 1, role: 'AO (Akkusativobjekt)', question: 'Markiere das Akkusativobjekt (AO) – Wen unterstützt die Ehefrau?', deTranslation: 'Die Ehefrau unterstützt den Ehemann.', explanation: 'marītum ist das Akkusativobjekt (Endung -um): Wen unterstützt sie? Den Ehemann.' }
     ];
 
     const L1_CHEST_TASKS = [
@@ -1446,7 +1452,81 @@
     let currentSession = null;
     let timerInterval = null;
 
-    function startNewSession() {
+        function buildDynamicChestTasks(count = 2) {
+      const nounPool = [
+        { nom: 'dominus', acc: 'dominum', decl: 'o-Dekl. m.', wrong: ['dominam', 'dominem', 'domina'] },
+        { nom: 'domina', acc: 'dominam', decl: 'a-Dekl. f.', wrong: ['dominum', 'dominem', 'dominae'] },
+        { nom: 'servus', acc: 'servum', decl: 'o-Dekl. m.', wrong: ['servam', 'servem', 'servus'] },
+        { nom: 'serva', acc: 'servam', decl: 'a-Dekl. f.', wrong: ['servum', 'servem', 'serva'] },
+        { nom: 'fīlius', acc: 'fīlium', decl: 'o-Dekl. m.', wrong: ['fīliam', 'fīlium', 'fīliō'] },
+        { nom: 'fīlia', acc: 'fīliam', decl: 'a-Dekl. f.', wrong: ['fīlium', 'fīliem', 'fīlia'] },
+        { nom: 'avus', acc: 'avum', decl: 'o-Dekl. m.', wrong: ['avam', 'avem', 'avus'] },
+        { nom: 'familia', acc: 'familiam', decl: 'a-Dekl. f.', wrong: ['familium', 'familem', 'familia'] },
+        { nom: 'pater', acc: 'patrem', decl: 'kons. Dekl. m.', wrong: ['patrum', 'patram', 'pater'] },
+        { nom: 'māter', acc: 'mātrem', decl: 'kons. Dekl. f.', wrong: ['mātrum', 'mātram', 'māter'] },
+        { nom: 'clāmor', acc: 'clāmōrem', decl: 'kons. Dekl. m.', wrong: ['clāmōrum', 'clāmōram', 'clāmor'] },
+        { nom: 'soror', acc: 'sorōrem', decl: 'kons. Dekl. f.', wrong: ['sorōrum', 'sorōram', 'soror'] },
+        { nom: 'frāter', acc: 'frātrem', decl: 'kons. Dekl. m.', wrong: ['frātrum', 'frātram', 'frāter'] },
+        { nom: 'puer', acc: 'puerum', decl: 'o-Dekl. m.', wrong: ['pueram', 'puerem', 'puer'] },
+        { nom: 'puella', acc: 'puellam', decl: 'a-Dekl. f.', wrong: ['puellum', 'puellem', 'puella'] },
+        { nom: 'vir', acc: 'virum', decl: 'o-Dekl. m.', wrong: ['viram', 'virem', 'vir'] },
+        { nom: 'equus', acc: 'equum', decl: 'o-Dekl. m.', wrong: ['equam', 'equem', 'equus'] },
+        { nom: 'lepus', acc: 'leporem', decl: 'kons. Dekl. m.', wrong: ['leporum', 'leporam', 'lepus'] },
+        { nom: 'canis', acc: 'canem', decl: 'kons. Dekl. m.', wrong: ['canum', 'canam', 'canis'] },
+        { nom: 'bōs', acc: 'bovem', decl: 'kons. Dekl. m.', wrong: ['bovum', 'bovam', 'bōs'] },
+        { nom: 'vīlla', acc: 'vīllam', decl: 'a-Dekl. f.', wrong: ['vīllum', 'vīllem', 'vīlla'] },
+        { nom: 'uxor', acc: 'uxōrem', decl: 'kons. Dekl. f.', wrong: ['uxōrum', 'uxōram', 'uxor'] },
+        { nom: 'cēna', acc: 'cēnam', decl: 'a-Dekl. f.', wrong: ['cēnum', 'cēnem', 'cēna'] },
+        { nom: 'culīna', acc: 'culīnam', decl: 'a-Dekl. f.', wrong: ['culīnum', 'culīnem', 'culīna'] },
+        { nom: 'taberna', acc: 'tabernam', decl: 'a-Dekl. f.', wrong: ['tabernum', 'tabernem', 'taberna'] }
+      ];
+      return shuffle(nounPool).slice(0, count).map(n => ({
+        category: 'grammar',
+        grammarSubType: 'mc',
+        badge: 'Truhen-Paar • Akkusativ gesucht',
+        question: `Nominativ: ${n.nom} – Wie lautet der Akkusativ (Wen oder was?)?`,
+        options: shuffle([n.acc, ...n.wrong]),
+        correct: n.acc,
+        explanation: `${n.decl}: ${n.nom} → Akkusativ Singular: ${n.acc}.`
+      }));
+    }
+
+    function buildDynamicShardTasks(count = 2) {
+      const verbStems = [
+        { inf: 'labōrāre', stem: 'labōr', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['labōrō', 'labōrās', 'labōrat', 'labōrāmus', 'labōrātis', 'labōrant'] },
+        { inf: 'rogāre', stem: 'rog', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['rogō', 'rogās', 'rogat', 'rogāmus', 'rogātis', 'rogant'] },
+        { inf: 'clāmāre', stem: 'clām', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['clāmō', 'clāmās', 'clāmat', 'clāmāmus', 'clāmātis', 'clāmant'] },
+        { inf: 'amāre', stem: 'am', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['amō', 'amās', 'amat', 'amāmus', 'amātis', 'amant'] },
+        { inf: 'parāre', stem: 'par', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['parō', 'parās', 'parat', 'parāmus', 'parātis', 'parant'] },
+        { inf: 'salūtāre', stem: 'salūt', endings: ['ō', 'ās', 'at', 'āmus', 'ātis', 'ant'], forms: ['salūtō', 'salūtās', 'salūtat', 'salūtāmus', 'salūtātis', 'salūtant'] },
+        { inf: 'vidēre', stem: 'vid', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['videō', 'vidēs', 'videt', 'vidēmus', 'vidētis', 'vident'] },
+        { inf: 'tenēre', stem: 'ten', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['teneō', 'tenēs', 'tenet', 'tenēmus', 'tenētis', 'tenent'] },
+        { inf: 'dēbēre', stem: 'dēb', endings: ['eō', 'ēs', 'et', 'ēmus', 'ētis', 'ent'], forms: ['dēbeō', 'dēbēs', 'dēbet', 'dēbēmus', 'dēbētis', 'dēbent'] },
+        { inf: 'audīre', stem: 'aud', endings: ['iō', 'īs', 'it', 'īmus', 'ītis', 'iunt'], forms: ['audiō', 'audīs', 'audit', 'audīmus', 'audītis', 'audiunt'] },
+        { inf: 'venīre', stem: 'ven', endings: ['iō', 'īs', 'it', 'īmus', 'ītis', 'iunt'], forms: ['veniō', 'venīs', 'venit', 'venīmus', 'venītis', 'veniunt'] },
+        { inf: 'quaerere', stem: 'quaer', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['quaerō', 'quaeris', 'quaerit', 'quaerimus', 'quaeritis', 'quaerunt'] },
+        { inf: 'dīcere', stem: 'dīc', endings: ['ō', 'is', 'it', 'imus', 'itis', 'unt'], forms: ['dīcō', 'dīcis', 'dīcit', 'dīcimus', 'dīcitis', 'dīcunt'] },
+        { inf: 'capere', stem: 'cap', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['capiō', 'capis', 'capit', 'capimus', 'capitis', 'capiunt'] },
+        { inf: 'cupere', stem: 'cup', endings: ['iō', 'is', 'it', 'imus', 'itis', 'iunt'], forms: ['cupiō', 'cupis', 'cupit', 'cupimus', 'cupitis', 'cupiunt'] }
+      ];
+      return shuffle(verbStems).slice(0, count).map(v => {
+        const pIdx = Math.floor(Math.random() * 6);
+        const correctEnding = v.endings[pIdx];
+        const wrongEndings = shuffle(v.endings.filter((_, i) => i !== pIdx)).slice(0, 3);
+        return {
+          category: 'shard_puzzle',
+          inf: v.inf,
+          stem: v.stem,
+          personLabel: PERSON_LABELS[pIdx],
+          selectedEnding: null,
+          correctEnding,
+          options: shuffle([correctEnding, ...wrongEndings]),
+          explanation: `${v.inf}: ${v.stem} + ${correctEnding} = ${v.forms[pIdx]} (${PERSON_LABELS[pIdx]}).`
+        };
+      });
+    }
+
+function startNewSession() {
       const allStars = isAllStarsModeActive();
       const vocabPool = allStars
         ? shuffle(VOCABULARY_DB).slice(0, 12)
@@ -1543,38 +1623,23 @@
         targetIdx: l1Clause.targetIdx,
         role: l1Clause.role,
         question: l1Clause.question,
+        deTranslation: l1Clause.deTranslation,
         explanation: l1Clause.explanation
       };
 
-      const l1Chest = shuffle(L1_CHEST_TASKS)[0];
-      const chestTask = {
-        category: 'grammar',
-        grammarSubType: 'mc',
-        badge: 'Truhen-Paar • Nom. ↔ Akk.',
-        question: `${l1Chest.prompt} – Wie lautet die passende Form?`,
-        options: shuffle(l1Chest.options),
-        correct: l1Chest.correct,
-        explanation: l1Chest.explanation
-      };
+      const chestTasks = buildDynamicChestTasks(2);
+      const shardTasks = buildDynamicShardTasks(2);
 
-      const l1Shard = shuffle(L1_SHARD_TASKS)[0];
-      const shardTask = {
-        category: 'grammar',
-        grammarSubType: 'mc',
-        badge: 'Scherben-Puzzle • Stamm + Endung',
-        question: l1Shard.prompt,
-        options: shuffle([l1Shard.parts.join(''), ...l1Shard.distractors.map(d => l1Shard.parts[0].replace('-', '') + d)]),
-        correct: l1Shard.parts.join(''),
-        explanation: l1Shard.explanation
-      };
-
-      const l1BonusVocabs = shuffle(VOCABULARY_DB.filter(v => v.lesson <= 1)).slice(0, 3).map(v => {
+      const l1BonusVocabs = shuffle(VOCABULARY_DB.filter(v => v.lesson <= 1)).slice(0, 1).map(v => {
         const dist = shuffle(VOCABULARY_DB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.de);
         return { category: 'vocab', subType: 'mc', vocabId: v.id, lesson: v.lesson, promptTitle: 'Lektion 1 • Auffrischung', promptMain: v.displayLa, options: shuffle([v.de, ...dist]), correctAnswer: v.de, explanation: `${v.displayLa} = ${v.de}` };
       });
 
+      const l3Histories = shuffle(HISTORY_QUESTIONS.filter(h => h.lesson === 3)).slice(0, 1);
+      const histories = l3Histories.map(h => ({ category: 'history', tag: h.tag, question: h.question, options: shuffle(h.options), correct: h.correct, explanation: h.explanation }));
+
       currentSession = {
-        tasks: shuffle([...vocabs, ...l1BonusVocabs, ...grammars, clauseTask, chestTask, shardTask, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
+        tasks: shuffle([...vocabs, ...l1BonusVocabs, ...grammars, clauseTask, ...chestTasks, ...shardTasks, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
         currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false,
         isBonusRound: state.dailyStats.sessionsCompleted >= 1
       };
@@ -1694,6 +1759,24 @@
             }).join('')}
           </div>
           <button onclick="submitClothingMulti()" class="btn-roman-cta">✓ Prüfen</button>`;
+      } else if (t.category === 'shard_puzzle') {
+        const chosen = t.selectedEnding || '___';
+        bodyHtml = `
+          <p class="text-xs font-bold uppercase text-purple-300 mb-1">Scherben-Puzzle • Stamm + Endung</p>
+          <h2 class="text-lg font-bold mb-1 text-white">Bilde die Form für <span class="text-[#e6c36a]">${t.personLabel}</span></h2>
+          <p class="text-xs text-slate-400 mb-4">Infinitiv: ${t.inf} – Wähle die passende Endung:</p>
+          <div class="flex items-center justify-center gap-2 mb-5">
+            <div class="px-4 py-3 rounded-xl bg-slate-900 border-2 border-[#e6c36a]/70 font-roman text-xl font-bold text-white">${t.stem}</div>
+            <span class="text-amber-300 font-bold text-lg">+</span>
+            <div class="px-4 py-3 rounded-xl bg-amber-500/15 border-2 border-dashed border-[#e6c36a] font-roman text-xl font-bold text-[#e6c36a] min-w-[76px] text-center">${chosen}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 mb-4">
+            ${t.options.map(end => {
+              const isSel = t.selectedEnding === end;
+              return `<button type="button" onclick="selectShardEnding('${end}')" class="btn-3d p-3.5 rounded-2xl border-2 font-bold text-base text-center ${isSel ? 'border-[#e6c36a] bg-amber-500/25 text-white' : 'border-slate-600 bg-slate-800/70 text-slate-200'}">${end}</button>`;
+            }).join('')}
+          </div>
+          <button type="button" onclick="submitShardPuzzle()" ${!t.selectedEnding ? 'disabled' : ''} class="btn-roman-cta ${!t.selectedEnding ? 'opacity-50 cursor-not-allowed' : ''}">✓ Form zusammensetzen</button>`;
       } else if (t.category === 'clause_pick') {
         bodyHtml = `
           <p class="text-xs font-bold uppercase text-amber-300 mb-1">Satzglieder • ${t.role}</p>
@@ -1739,12 +1822,29 @@
     }
 
 
+    function selectShardEnding(end) {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      t.selectedEnding = end;
+      renderSessionTask();
+    }
+
+    function submitShardPuzzle() {
+      if (currentSession.answered) return;
+      const t = currentSession.tasks[currentSession.currentIndex];
+      if (!t.selectedEnding) return;
+      const ok = t.selectedEnding === t.correctEnding;
+      if (ok) state.weeklyStats.conjSolved += 1;
+      showFeedback(ok, ok ? 'Optime! Richtig zusammengesetzt!' : 'Nicht ganz richtig', t.explanation);
+    }
+
     function answerClausePick(idx) {
       if (currentSession.answered) return;
       const t = currentSession.tasks[currentSession.currentIndex];
       const ok = idx === t.targetIdx;
       if (ok) state.weeklyStats.conjSolved += 1;
-      showFeedback(ok, ok ? 'Optime! Richtiges Satzglied!' : 'Nicht ganz richtig', t.explanation);
+      const deInfo = t.deTranslation ? `<br/><span class="text-amber-200 font-semibold">Deutsch: „${t.deTranslation}“</span>` : '';
+      showFeedback(ok, ok ? 'Optime! Richtiges Satzglied!' : 'Nicht ganz richtig', `${t.explanation}${deInfo}`);
     }
 
     function goToConjStep2() { currentSession.tasks[currentSession.currentIndex].step = 2; renderSessionTask(); }
@@ -2062,13 +2162,13 @@
 
           <!-- NEUER HISTORIE-ATLAS EINSTIEG -->
           <div onclick="switchTab('atlas')" class="card-roman-frame p-4 pt-6 mt-5 cursor-pointer">
-            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Leben im alten Rom • Neu</div>
+            <div class="roman-banner small uppercase absolute -top-3.5 left-1/2 -translate-x-1/2">Leben im alten Rom</div>
             <div class="flex items-center justify-between gap-3 mt-1">
               <div class="flex items-center gap-3 min-w-0">
                 <img src="./assets/icon-historie.webp" alt="Leben im alten Rom" class="game-medallion" onerror="this.outerHTML='<span class=text-3xl>🏛️</span>'" />
                 <div class="min-w-0">
                   <div class="font-bold text-sm text-white leading-snug">Stadtvilla &amp; Römische Kleidung</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">Interaktiver Grundriss &amp; Bildkarten zum Entdecken</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Stadtvilla (9 Räume), Familie, Insula &amp; Kleidung interaktiv entdecken</div>
                 </div>
               </div>
               <span class="px-3 py-2 rounded-lg text-[11px] font-bold shrink-0 bg-gradient-to-b from-[var(--red-top)] to-[var(--red-bottom)] border border-[var(--gold)] text-[#fff3d1] shadow">Entdecken →</span>
