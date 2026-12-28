@@ -1743,7 +1743,7 @@ function startNewSession() {
       });
 
       currentSession = {
-        tasks: shuffle([...vocabs, ...l1BonusVocabs, ...grammars, clauseTask, ...chestTasks, ...shardTasks, ...histories, domusTask, clothingLabelTask, clothingMultiTask]),
+        tasks: shuffle([...vocabs, ...l1BonusVocabs, ...grammars, clauseTask, ...chestTasks, ...shardTasks, ...histories, domusTask, clothingLabelTask, clothingMultiTask]).slice(0, 22),
         currentIndex: 0, correctCount: 0, secondsRemaining: 600, answered: false,
         isBonusRound: state.dailyStats.sessionsCompleted >= 1
       };
@@ -2265,7 +2265,7 @@ function startNewSession() {
                     ? `<b>Io Saturnalia &amp; Frohe Weihnachten, ${userName}!</b> 🎁 Als mein Geschenk bleibt dein <b>Streak über alle 3 Feiertage (24.–26.12.) automatisch geschützt</b> – genieß die Zeit mit deiner Familie!`
                     : (state.dailyStats.arcadeUnlocked
                         ? `Stark, <b>${userName}</b>! Deine heutige Mission ist gemeistert. Lust auf eine Bonus-Runde?`
-                        : `Salve, <b>${userName}</b>! Bereit für deine 28 Aufgaben (~10 Min.) in der Latein-Arena?`)
+                        : `Salve, <b>${userName}</b>! Bereit für deine 22 Aufgaben (~8 Min.) in der Latein-Arena?`)
                   }
                 </p>
               </div>
